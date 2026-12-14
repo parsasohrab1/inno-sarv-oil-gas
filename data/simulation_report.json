@@ -1,0 +1,300 @@
+{
+  "metrics": {
+    "activity_r2": 0.9838077787162934,
+    "activity_mae": 0.01788911765149113,
+    "selectivity_r2_meoh": 0.9974744073508787,
+    "spec_auroc": 0.9812127976190477,
+    "spec_recall_at_30": 0.8541666666666666,
+    "deact_auroc": 0.9990625,
+    "rul_spearman": 0.7867895230282433,
+    "optimizer_gain": 5.115502695821354,
+    "optimizer_in_envelope": 1.0,
+    "rd_spearman": 0.9826965897105355,
+    "rd_fail_recall_bottom30": 1.0,
+    "regen_agreement": 0.99375,
+    "monitor_recall": 0.975,
+    "monitor_precision": 0.9629629629629629,
+    "rca_supplier_hit": true
+  },
+  "gates": [
+    {
+      "key": "activity_r2",
+      "value": 0.9838077787162934,
+      "mode": "ge",
+      "limit": 0.8,
+      "passed": true
+    },
+    {
+      "key": "activity_mae",
+      "value": 0.01788911765149113,
+      "mode": "le",
+      "limit": 0.06,
+      "passed": true
+    },
+    {
+      "key": "selectivity_r2_meoh",
+      "value": 0.9974744073508787,
+      "mode": "ge",
+      "limit": 0.7,
+      "passed": true
+    },
+    {
+      "key": "spec_auroc",
+      "value": 0.9812127976190477,
+      "mode": "ge",
+      "limit": 0.8,
+      "passed": true
+    },
+    {
+      "key": "spec_recall_at_30",
+      "value": 0.8541666666666666,
+      "mode": "ge",
+      "limit": 0.65,
+      "passed": true
+    },
+    {
+      "key": "deact_auroc",
+      "value": 0.9990625,
+      "mode": "ge",
+      "limit": 0.8,
+      "passed": true
+    },
+    {
+      "key": "rul_spearman",
+      "value": 0.7867895230282433,
+      "mode": "ge",
+      "limit": 0.75,
+      "passed": true
+    },
+    {
+      "key": "optimizer_gain",
+      "value": 5.115502695821354,
+      "mode": "ge",
+      "limit": 0.08,
+      "passed": true
+    },
+    {
+      "key": "optimizer_in_envelope",
+      "value": 1.0,
+      "mode": "ge",
+      "limit": 1.0,
+      "passed": true
+    },
+    {
+      "key": "rd_spearman",
+      "value": 0.9826965897105355,
+      "mode": "ge",
+      "limit": 0.75,
+      "passed": true
+    },
+    {
+      "key": "rd_fail_recall_bottom30",
+      "value": 1.0,
+      "mode": "ge",
+      "limit": 0.65,
+      "passed": true
+    },
+    {
+      "key": "regen_agreement",
+      "value": 0.99375,
+      "mode": "ge",
+      "limit": 0.75,
+      "passed": true
+    },
+    {
+      "key": "monitor_recall",
+      "value": 0.975,
+      "mode": "ge",
+      "limit": 0.7,
+      "passed": true
+    },
+    {
+      "key": "monitor_precision",
+      "value": 0.9629629629629629,
+      "mode": "ge",
+      "limit": 0.6,
+      "passed": true
+    },
+    {
+      "key": "rca_supplier_hit",
+      "value": true,
+      "mode": "bool",
+      "limit": true,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "summary": {
+    "batches_test": 160,
+    "charges_test": 160,
+    "spec_fail_rate": 0.3,
+    "fast_rate": 0.5,
+    "eligible_optimizer": 44,
+    "meoh_snapshots": 160
+  },
+  "seed": 14,
+  "economics": {
+    "unit": "شاخص نسبی شبیه‌سازی در افق ۱۸۰ روز، نه ریال",
+    "families": [
+      {
+        "family": "H2-SR",
+        "fa": "ریفرمینگ بخار هیدروژن",
+        "charges": 32,
+        "mean_activity": 0.6513342048422734,
+        "continue_cost": 531.9631277714948,
+        "policy_cost": 187.65190926281065,
+        "saving_vs_continue": 344.31121850868414,
+        "regen_share": 0.125,
+        "replace_share": 0.4375,
+        "continue_share": 0.4375
+      },
+      {
+        "family": "NH3-SR",
+        "fa": "ریفرمینگ اولیه آمونیاک",
+        "charges": 32,
+        "mean_activity": 0.6390708158395945,
+        "continue_cost": 559.2326681033852,
+        "policy_cost": 209.04289442858175,
+        "saving_vs_continue": 350.18977367480346,
+        "regen_share": 0.125,
+        "replace_share": 0.5,
+        "continue_share": 0.375
+      },
+      {
+        "family": "MEOH",
+        "fa": "سنتز متانول",
+        "charges": 32,
+        "mean_activity": 0.6513203801753397,
+        "continue_cost": 513.4307967732615,
+        "policy_cost": 202.5831989053554,
+        "saving_vs_continue": 310.8475978679061,
+        "regen_share": 0.0,
+        "replace_share": 0.5625,
+        "continue_share": 0.4375
+      },
+      {
+        "family": "HDS",
+        "fa": "هیدرودسولفوریزاسیون",
+        "charges": 32,
+        "mean_activity": 0.6476749054788224,
+        "continue_cost": 542.9937961669503,
+        "policy_cost": 212.93373416268253,
+        "saving_vs_continue": 330.0600620042678,
+        "regen_share": 0.0,
+        "replace_share": 0.59375,
+        "continue_share": 0.40625
+      },
+      {
+        "family": "DRI",
+        "fa": "ریفرمینگ احیای مستقیم",
+        "charges": 32,
+        "mean_activity": 0.6150687548009464,
+        "continue_cost": 578.6997759507896,
+        "policy_cost": 212.3361621446444,
+        "saving_vs_continue": 366.36361380614517,
+        "regen_share": 0.0,
+        "replace_share": 0.59375,
+        "continue_share": 0.40625
+      }
+    ],
+    "saving_vs_continue": 340.35445317236133
+  },
+  "plants": [
+    {
+      "plant_id": "U-NH3-01",
+      "plant_fa": "واحد آمونیاک",
+      "family": "NH3-SR",
+      "fa": "ریفرمینگ اولیه آمونیاک",
+      "charges": 32,
+      "alerts": 17,
+      "fast_observed": 16,
+      "mean_gap": 0.2465323618677902,
+      "mean_activity": 0.6373552002655176,
+      "mean_lab": 0.8838875621333078
+    },
+    {
+      "plant_id": "U-DRI-01",
+      "plant_fa": "واحد احیای مستقیم",
+      "family": "DRI",
+      "fa": "ریفرمینگ احیای مستقیم",
+      "charges": 32,
+      "alerts": 16,
+      "fast_observed": 16,
+      "mean_gap": 0.2349437999019856,
+      "mean_activity": 0.6206659270479942,
+      "mean_lab": 0.8556097269499798
+    },
+    {
+      "plant_id": "U-H2-02",
+      "plant_fa": "واحد هیدروژن ۲",
+      "family": "H2-SR",
+      "fa": "ریفرمینگ بخار هیدروژن",
+      "charges": 18,
+      "alerts": 10,
+      "fast_observed": 11,
+      "mean_gap": 0.27411680928408677,
+      "mean_activity": 0.6102861026746003,
+      "mean_lab": 0.884402911958687
+    },
+    {
+      "plant_id": "U-HDS-02",
+      "plant_fa": "واحد تصفیه هیدروژنی ۲",
+      "family": "HDS",
+      "fa": "هیدرودسولفوریزاسیون",
+      "charges": 16,
+      "alerts": 10,
+      "fast_observed": 10,
+      "mean_gap": 0.26711304117675255,
+      "mean_activity": 0.5676164557116494,
+      "mean_lab": 0.834729496888402
+    },
+    {
+      "plant_id": "U-MEOH-02",
+      "plant_fa": "واحد متانول ۲",
+      "family": "MEOH",
+      "fa": "سنتز متانول",
+      "charges": 13,
+      "alerts": 9,
+      "fast_observed": 8,
+      "mean_gap": 0.2994592295959351,
+      "mean_activity": 0.5959895476759043,
+      "mean_lab": 0.8954487772718394
+    },
+    {
+      "plant_id": "U-MEOH-01",
+      "plant_fa": "واحد متانول ۱",
+      "family": "MEOH",
+      "fa": "سنتز متانول",
+      "charges": 19,
+      "alerts": 8,
+      "fast_observed": 8,
+      "mean_gap": 0.21115993765324076,
+      "mean_activity": 0.6809536553322416,
+      "mean_lab": 0.8921135929854824
+    },
+    {
+      "plant_id": "U-HDS-01",
+      "plant_fa": "واحد تصفیه هیدروژنی ۱",
+      "family": "HDS",
+      "fa": "هیدرودسولفوریزاسیون",
+      "charges": 16,
+      "alerts": 6,
+      "fast_observed": 6,
+      "mean_gap": 0.1829488638947085,
+      "mean_activity": 0.7447195219885211,
+      "mean_lab": 0.9276683858832295
+    },
+    {
+      "plant_id": "U-H2-01",
+      "plant_fa": "واحد هیدروژن ۱",
+      "family": "H2-SR",
+      "fa": "ریفرمینگ بخار هیدروژن",
+      "charges": 14,
+      "alerts": 5,
+      "fast_observed": 5,
+      "mean_gap": 0.16277181482194067,
+      "mean_activity": 0.7486595560613761,
+      "mean_lab": 0.9114313708833167
+    }
+  ]
+}

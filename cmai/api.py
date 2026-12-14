@@ -1,0 +1,256 @@
+"""رابط HTTP کنسول CatalystMind."""
+
+from contextlib import asynccontextmanager
+
+from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+from cmai.domain import ACTION_FA, FAMILIES, FAIL_FA, MODULES, PLANTS, off_window
+from cmai.engine import rationale, recommend, root_causes, scenario
+from cmai.pipeline import prepare
+from cmai.protocol import GATES
+
+STATE = {}
+TOKENS = {}
+USERS = {
+    "researcher": ("sarv-rd", "کارشناس تحقیق و توسعه"),
+    "quality": ("sarv-qc", "کارشناس کنترل کیفیت تولید"),
+    "engineer": ("sarv-ops", "مهندس فرایند"),
+    "analyst": ("sarv-eco", "کارشناس فنی و اقتصادی"),
+}
+
+
+class LoginBody(BaseModel):
+    username: str
+    password: str
+
+
+class ScenarioBody(BaseModel):
+    charge_id: str
+    temperature: float
+    pressure: float
+    ratio: float
+    poison: float = 0.2
+    metals: float = 0.2
+    tos: float = 120
+
+
+class OptimizeBody(BaseModel):
+    charge_id: str
+
+
+def _auth(authorization: str = Header(default="")):
+    token = authorization.removeprefix("Bearer ").strip()
+    user = TOKENS.get(token)
+    if not user:
+        raise HTTPException(status_code=401, detail="auth")
+    return user
+
+
+def _charge(charge_id):
+    for row in STATE["charges"]:
+        if row["id"] == charge_id:
+            return row
+    raise HTTPException(status_code=404, detail="charge")
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    payload = prepare()
+    STATE["model"] = payload["model"]
+    STATE["batches"] = payload["batches"]
+    STATE["charges"] = payload["charges"]
+    STATE["report"] = payload["report"]
+    yield
+
+
+app = FastAPI(title="CatalystMind AI", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/api/health")
+def health():
+    return {"ok": True, "product": "CatalystMind AI"}
+
+
+@app.post("/api/login")
+def login(body: LoginBody):
+    for username, (password, role) in USERS.items():
+        if body.username == username and body.password == password:
+            token = f"cmai-{username}"
+            TOKENS[token] = {"username": username, "role": role}
+            return {"token": token, "username": username, "role": role}
+    raise HTTPException(status_code=401, detail="auth")
+
+
+@app.get("/api/overview")
+def overview(_user=Depends(_auth)):
+    report = STATE["report"]
+    batches = [row for row in STATE["batches"] if row["test"]]
+    charges = [row for row in STATE["charges"] if row["test"]]
+    return {
+        "company": "شرکت توسعه صنایع نفت و گاز سرو",
+        "product": "سامانه هوشمند مدیریت چرخه عمر کاتالیست و بهینه‌سازی عملکرد فرآیندهای صنعتی",
+        "short": "CatalystMind AI",
+        "modules": MODULES,
+        "summary": report["summary"],
+        "metrics": report["metrics"],
+        "passed": report["passed"],
+        "gates_passed": sum(1 for gate in report["gates"] if gate["passed"]),
+        "gates_total": len(report["gates"]),
+        "economics": report["economics"],
+        "kpis": {
+            "batches": len(batches),
+            "charges": len(charges),
+            "spec_fail": sum(1 for row in batches if row["spec_fail"]),
+            "fast": sum(1 for row in charges if row["fast"]),
+            "alerts": sum(1 for row in charges if row["p_fast"] >= 0.5),
+        },
+    }
+
+
+@app.get("/api/catalog")
+def catalog(_user=Depends(_auth)):
+    families = []
+    for key, spec in FAMILIES.items():
+        t_nom, p_nom, ratio_nom = spec["t_nom"], spec["p_nom"], spec["ratio_nom"]
+        families.append({
+            "id": key,
+            "fa": spec["fa"],
+            "domain": spec["domain"],
+            "metal_name": spec["metal_name"],
+            "ratio_fa": spec["ratio_fa"],
+            "t_nom": t_nom,
+            "p_nom": p_nom,
+            "ratio_nom": ratio_nom,
+            "t_min": round(t_nom * 0.97, 1),
+            "t_max": round(t_nom * 1.04, 1),
+            "p_min": round(p_nom * 0.95, 2),
+            "p_max": round(p_nom * 1.06, 2),
+            "ratio_min": round(ratio_nom * 0.98, 3),
+            "ratio_max": round(ratio_nom * 1.20, 3),
+        })
+    return {
+        "families": families,
+        "plants": [{"id": item[0], "fa": item[1], "family": item[2]} for item in PLANTS],
+        "actions": ACTION_FA,
+        "fails": FAIL_FA,
+        "modules": MODULES,
+    }
+
+
+def _match(row, q):
+    if not q:
+        return True
+    blob = " ".join(str(row.get(key, "")) for key in ("id", "family", "plant_id", "plant_fa", "supplier", "batch_id"))
+    return q.strip() in blob
+
+
+@app.get("/api/batches")
+def batches(q: str = "", scope: str = "test", spec: str = "all", _user=Depends(_auth)):
+    rows = []
+    for row in STATE["batches"]:
+        if scope == "test" and not row["test"]:
+            continue
+        if spec == "fail" and not row["spec_fail"]:
+            continue
+        if spec == "pass" and row["spec_fail"]:
+            continue
+        if not _match(row, q):
+            continue
+        rows.append(row)
+    rows.sort(key=lambda item: -item["p_spec"])
+    return {"rows": rows[:240]}
+
+
+@app.get("/api/charges")
+def charges(q: str = "", scope: str = "test", family: str = "", _user=Depends(_auth)):
+    rows = []
+    for row in STATE["charges"]:
+        if scope == "test" and not row["test"]:
+            continue
+        if family and row["family"] != family:
+            continue
+        if not _match(row, q):
+            continue
+        item = dict(row)
+        item["off_window"] = bool(off_window(row["t_rel"], row["ratio_rel"]))
+        rows.append(item)
+    rows.sort(key=lambda item: item["pred_rul"])
+    return {"rows": rows[:300]}
+
+
+@app.post("/api/twin")
+def twin(body: ScenarioBody, _user=Depends(_auth)):
+    charge = _charge(body.charge_id)
+    return scenario(
+        STATE["model"],
+        charge,
+        body.temperature,
+        body.pressure,
+        body.ratio,
+        body.poison,
+        body.metals,
+        body.tos,
+    )
+
+
+@app.post("/api/optimize")
+def optimize(body: OptimizeBody, _user=Depends(_auth)):
+    charge = _charge(body.charge_id)
+    advice = recommend(STATE["model"], charge)
+    advice["notes"] = rationale(charge, advice)
+    advice["family"] = charge["family"]
+    advice["ratio_fa"] = FAMILIES[charge["family"]]["ratio_fa"]
+    advice["current_temperature"] = charge["temperature"]
+    advice["current_pressure"] = charge["pressure"]
+    advice["current_ratio"] = charge["ratio"]
+    advice["current_off_window"] = bool(off_window(charge["t_rel"], charge["ratio_rel"]))
+    return advice
+
+
+@app.get("/api/rca")
+def rca(event: str = "crush", _user=Depends(_auth)):
+    return {"event": event, "rows": root_causes(STATE["batches"], STATE["charges"], event)}
+
+
+@app.get("/api/plants")
+def plants(_user=Depends(_auth)):
+    return {"rows": STATE["report"]["plants"]}
+
+
+@app.get("/api/economics")
+def economics_view(_user=Depends(_auth)):
+    return STATE["report"]["economics"]
+
+
+@app.get("/api/evidence")
+def evidence(_user=Depends(_auth)):
+    return {
+        "report": STATE["report"],
+        "labels": {
+            "activity_r2": "ضریب تعیین فعالیت",
+            "activity_mae": "خطای مطلق فعالیت",
+            "selectivity_r2_meoh": "ضریب تعیین انتخاب‌پذیری متانول",
+            "spec_auroc": "AUROC کیفیت ساخت",
+            "spec_recall_at_30": "بازیابی انحراف در ۳۰٪ بالا",
+            "deact_auroc": "AUROC غیرفعال‌شدن",
+            "rul_spearman": "همبستگی عمر باقی‌مانده",
+            "optimizer_gain": "بهبود نسبی بهینه‌ساز",
+            "optimizer_in_envelope": "پیشنهاد داخل پنجره",
+            "rd_spearman": "همبستگی رتبه‌ای تحقیق و توسعه",
+            "rd_fail_recall_bottom30": "بازیابی فرمولاسیون ضعیف",
+            "regen_agreement": "تطابق تصمیم احیا",
+            "monitor_recall": "بازیابی هشدار پایش",
+            "monitor_precision": "دقت هشدار پایش",
+            "rca_supplier_hit": "شناسایی تأمین‌کننده S-07",
+        },
+        "gates_meta": {key: {"mode": mode, "limit": limit} for key, (mode, limit) in GATES.items()},
+    }

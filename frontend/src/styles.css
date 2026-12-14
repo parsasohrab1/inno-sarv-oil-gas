@@ -88,6 +88,7 @@ input, select {
   position: sticky;
   top: 0;
   height: 100vh;
+  overflow: auto;
 }
 .side .brand small { display: block; color: #b7cfc6; margin-top: 4px; }
 .side nav { display: grid; gap: 4px; }
@@ -114,7 +115,7 @@ input, select {
 }
 .grid { display: grid; gap: 14px; }
 .kpis { grid-template-columns: repeat(4, 1fr); }
-.modules { grid-template-columns: repeat(4, 1fr); margin-top: 14px; }
+.modules { grid-template-columns: repeat(3, 1fr); margin-top: 14px; }
 .card {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -168,6 +169,12 @@ tr.clickable:hover { background: #fff6ec; }
 .scroll { overflow: auto; max-height: 70vh; border: 1px solid var(--line); }
 .scroll table { min-width: 760px; }
 .back { background: transparent; border: 1px solid var(--line); padding: 8px 12px; margin-bottom: 12px; }
+.curve { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+.curve div { background: var(--foam); padding: 8px; }
+.curve strong { font-size: 16px; }
+.stack { display: grid; gap: 14px; }
+.note-list { margin: 8px 0 0; padding-right: 18px; display: grid; gap: 6px; }
+.note-list li { line-height: 1.8; }
 
 @media (max-width: 980px) {
   .shell { grid-template-columns: 1fr; }

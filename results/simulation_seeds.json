@@ -1,0 +1,682 @@
+[
+  {
+    "metrics": {
+      "activity_r2": 0.9838077787162934,
+      "activity_mae": 0.01788911765149113,
+      "selectivity_r2_meoh": 0.9974744073508787,
+      "spec_auroc": 0.9812127976190477,
+      "spec_recall_at_30": 0.8541666666666666,
+      "deact_auroc": 0.9990625,
+      "rul_spearman": 0.7867895230282433,
+      "optimizer_gain": 5.115502695821354,
+      "optimizer_in_envelope": 1.0,
+      "rd_spearman": 0.9826965897105355,
+      "rd_fail_recall_bottom30": 1.0,
+      "regen_agreement": 0.99375,
+      "monitor_recall": 0.975,
+      "monitor_precision": 0.9629629629629629,
+      "rca_supplier_hit": true
+    },
+    "gates": [
+      {
+        "key": "activity_r2",
+        "value": 0.9838077787162934,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "activity_mae",
+        "value": 0.01788911765149113,
+        "mode": "le",
+        "limit": 0.06,
+        "passed": true
+      },
+      {
+        "key": "selectivity_r2_meoh",
+        "value": 0.9974744073508787,
+        "mode": "ge",
+        "limit": 0.7,
+        "passed": true
+      },
+      {
+        "key": "spec_auroc",
+        "value": 0.9812127976190477,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "spec_recall_at_30",
+        "value": 0.8541666666666666,
+        "mode": "ge",
+        "limit": 0.65,
+        "passed": true
+      },
+      {
+        "key": "deact_auroc",
+        "value": 0.9990625,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "rul_spearman",
+        "value": 0.7867895230282433,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "optimizer_gain",
+        "value": 5.115502695821354,
+        "mode": "ge",
+        "limit": 0.08,
+        "passed": true
+      },
+      {
+        "key": "optimizer_in_envelope",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 1.0,
+        "passed": true
+      },
+      {
+        "key": "rd_spearman",
+        "value": 0.9826965897105355,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "rd_fail_recall_bottom30",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.65,
+        "passed": true
+      },
+      {
+        "key": "regen_agreement",
+        "value": 0.99375,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "monitor_recall",
+        "value": 0.975,
+        "mode": "ge",
+        "limit": 0.7,
+        "passed": true
+      },
+      {
+        "key": "monitor_precision",
+        "value": 0.9629629629629629,
+        "mode": "ge",
+        "limit": 0.6,
+        "passed": true
+      },
+      {
+        "key": "rca_supplier_hit",
+        "value": true,
+        "mode": "bool",
+        "limit": true,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "summary": {
+      "batches_test": 160,
+      "charges_test": 160,
+      "spec_fail_rate": 0.3,
+      "fast_rate": 0.5,
+      "eligible_optimizer": 44,
+      "meoh_snapshots": 160
+    },
+    "seed": 14
+  },
+  {
+    "metrics": {
+      "activity_r2": 0.9801176155730839,
+      "activity_mae": 0.016150233235291512,
+      "selectivity_r2_meoh": 0.9973056838082092,
+      "spec_auroc": 0.9810267857142858,
+      "spec_recall_at_30": 0.8541666666666666,
+      "deact_auroc": 1.0,
+      "rul_spearman": 0.814148013594281,
+      "optimizer_gain": 5.343116727777564,
+      "optimizer_in_envelope": 1.0,
+      "rd_spearman": 0.9784132192663776,
+      "rd_fail_recall_bottom30": 1.0,
+      "regen_agreement": 0.99375,
+      "monitor_recall": 1.0,
+      "monitor_precision": 1.0,
+      "rca_supplier_hit": true
+    },
+    "gates": [
+      {
+        "key": "activity_r2",
+        "value": 0.9801176155730839,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "activity_mae",
+        "value": 0.016150233235291512,
+        "mode": "le",
+        "limit": 0.06,
+        "passed": true
+      },
+      {
+        "key": "selectivity_r2_meoh",
+        "value": 0.9973056838082092,
+        "mode": "ge",
+        "limit": 0.7,
+        "passed": true
+      },
+      {
+        "key": "spec_auroc",
+        "value": 0.9810267857142858,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "spec_recall_at_30",
+        "value": 0.8541666666666666,
+        "mode": "ge",
+        "limit": 0.65,
+        "passed": true
+      },
+      {
+        "key": "deact_auroc",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "rul_spearman",
+        "value": 0.814148013594281,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "optimizer_gain",
+        "value": 5.343116727777564,
+        "mode": "ge",
+        "limit": 0.08,
+        "passed": true
+      },
+      {
+        "key": "optimizer_in_envelope",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 1.0,
+        "passed": true
+      },
+      {
+        "key": "rd_spearman",
+        "value": 0.9784132192663776,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "rd_fail_recall_bottom30",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.65,
+        "passed": true
+      },
+      {
+        "key": "regen_agreement",
+        "value": 0.99375,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "monitor_recall",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.7,
+        "passed": true
+      },
+      {
+        "key": "monitor_precision",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.6,
+        "passed": true
+      },
+      {
+        "key": "rca_supplier_hit",
+        "value": true,
+        "mode": "bool",
+        "limit": true,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "summary": {
+      "batches_test": 160,
+      "charges_test": 160,
+      "spec_fail_rate": 0.3,
+      "fast_rate": 0.5,
+      "eligible_optimizer": 44,
+      "meoh_snapshots": 160
+    },
+    "seed": 21
+  },
+  {
+    "metrics": {
+      "activity_r2": 0.9340176778201381,
+      "activity_mae": 0.02240574342604226,
+      "selectivity_r2_meoh": 0.997608380218856,
+      "spec_auroc": 0.96484375,
+      "spec_recall_at_30": 0.8125,
+      "deact_auroc": 0.9989062499999999,
+      "rul_spearman": 0.7866166647134654,
+      "optimizer_gain": 4.720499998389175,
+      "optimizer_in_envelope": 1.0,
+      "rd_spearman": 0.9816067033868511,
+      "rd_fail_recall_bottom30": 1.0,
+      "regen_agreement": 0.975,
+      "monitor_recall": 1.0,
+      "monitor_precision": 0.9411764705882353,
+      "rca_supplier_hit": true
+    },
+    "gates": [
+      {
+        "key": "activity_r2",
+        "value": 0.9340176778201381,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "activity_mae",
+        "value": 0.02240574342604226,
+        "mode": "le",
+        "limit": 0.06,
+        "passed": true
+      },
+      {
+        "key": "selectivity_r2_meoh",
+        "value": 0.997608380218856,
+        "mode": "ge",
+        "limit": 0.7,
+        "passed": true
+      },
+      {
+        "key": "spec_auroc",
+        "value": 0.96484375,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "spec_recall_at_30",
+        "value": 0.8125,
+        "mode": "ge",
+        "limit": 0.65,
+        "passed": true
+      },
+      {
+        "key": "deact_auroc",
+        "value": 0.9989062499999999,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "rul_spearman",
+        "value": 0.7866166647134654,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "optimizer_gain",
+        "value": 4.720499998389175,
+        "mode": "ge",
+        "limit": 0.08,
+        "passed": true
+      },
+      {
+        "key": "optimizer_in_envelope",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 1.0,
+        "passed": true
+      },
+      {
+        "key": "rd_spearman",
+        "value": 0.9816067033868511,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "rd_fail_recall_bottom30",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.65,
+        "passed": true
+      },
+      {
+        "key": "regen_agreement",
+        "value": 0.975,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "monitor_recall",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.7,
+        "passed": true
+      },
+      {
+        "key": "monitor_precision",
+        "value": 0.9411764705882353,
+        "mode": "ge",
+        "limit": 0.6,
+        "passed": true
+      },
+      {
+        "key": "rca_supplier_hit",
+        "value": true,
+        "mode": "bool",
+        "limit": true,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "summary": {
+      "batches_test": 160,
+      "charges_test": 160,
+      "spec_fail_rate": 0.3,
+      "fast_rate": 0.5,
+      "eligible_optimizer": 44,
+      "meoh_snapshots": 160
+    },
+    "seed": 28
+  },
+  {
+    "metrics": {
+      "activity_r2": 0.9730845935990976,
+      "activity_mae": 0.017658235098907578,
+      "selectivity_r2_meoh": 0.9975532009745091,
+      "spec_auroc": 0.9819568452380953,
+      "spec_recall_at_30": 0.8541666666666666,
+      "deact_auroc": 1.0,
+      "rul_spearman": 0.7909615609984765,
+      "optimizer_gain": 5.0454382132115265,
+      "optimizer_in_envelope": 1.0,
+      "rd_spearman": 0.9794532989569905,
+      "rd_fail_recall_bottom30": 1.0,
+      "regen_agreement": 0.99375,
+      "monitor_recall": 1.0,
+      "monitor_precision": 1.0,
+      "rca_supplier_hit": true
+    },
+    "gates": [
+      {
+        "key": "activity_r2",
+        "value": 0.9730845935990976,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "activity_mae",
+        "value": 0.017658235098907578,
+        "mode": "le",
+        "limit": 0.06,
+        "passed": true
+      },
+      {
+        "key": "selectivity_r2_meoh",
+        "value": 0.9975532009745091,
+        "mode": "ge",
+        "limit": 0.7,
+        "passed": true
+      },
+      {
+        "key": "spec_auroc",
+        "value": 0.9819568452380953,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "spec_recall_at_30",
+        "value": 0.8541666666666666,
+        "mode": "ge",
+        "limit": 0.65,
+        "passed": true
+      },
+      {
+        "key": "deact_auroc",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "rul_spearman",
+        "value": 0.7909615609984765,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "optimizer_gain",
+        "value": 5.0454382132115265,
+        "mode": "ge",
+        "limit": 0.08,
+        "passed": true
+      },
+      {
+        "key": "optimizer_in_envelope",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 1.0,
+        "passed": true
+      },
+      {
+        "key": "rd_spearman",
+        "value": 0.9794532989569905,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "rd_fail_recall_bottom30",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.65,
+        "passed": true
+      },
+      {
+        "key": "regen_agreement",
+        "value": 0.99375,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "monitor_recall",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.7,
+        "passed": true
+      },
+      {
+        "key": "monitor_precision",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.6,
+        "passed": true
+      },
+      {
+        "key": "rca_supplier_hit",
+        "value": true,
+        "mode": "bool",
+        "limit": true,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "summary": {
+      "batches_test": 160,
+      "charges_test": 160,
+      "spec_fail_rate": 0.3,
+      "fast_rate": 0.5,
+      "eligible_optimizer": 44,
+      "meoh_snapshots": 160
+    },
+    "seed": 35
+  },
+  {
+    "metrics": {
+      "activity_r2": 0.9980446219341144,
+      "activity_mae": 0.010155354383622783,
+      "selectivity_r2_meoh": 0.9971136431807046,
+      "spec_auroc": 0.9754464285714285,
+      "spec_recall_at_30": 0.8958333333333334,
+      "deact_auroc": 1.0,
+      "rul_spearman": 0.7649185515059183,
+      "optimizer_gain": 5.190322533961014,
+      "optimizer_in_envelope": 1.0,
+      "rd_spearman": 0.9456052970819173,
+      "rd_fail_recall_bottom30": 1.0,
+      "regen_agreement": 1.0,
+      "monitor_recall": 1.0,
+      "monitor_precision": 0.9876543209876543,
+      "rca_supplier_hit": true
+    },
+    "gates": [
+      {
+        "key": "activity_r2",
+        "value": 0.9980446219341144,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "activity_mae",
+        "value": 0.010155354383622783,
+        "mode": "le",
+        "limit": 0.06,
+        "passed": true
+      },
+      {
+        "key": "selectivity_r2_meoh",
+        "value": 0.9971136431807046,
+        "mode": "ge",
+        "limit": 0.7,
+        "passed": true
+      },
+      {
+        "key": "spec_auroc",
+        "value": 0.9754464285714285,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "spec_recall_at_30",
+        "value": 0.8958333333333334,
+        "mode": "ge",
+        "limit": 0.65,
+        "passed": true
+      },
+      {
+        "key": "deact_auroc",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "rul_spearman",
+        "value": 0.7649185515059183,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "optimizer_gain",
+        "value": 5.190322533961014,
+        "mode": "ge",
+        "limit": 0.08,
+        "passed": true
+      },
+      {
+        "key": "optimizer_in_envelope",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 1.0,
+        "passed": true
+      },
+      {
+        "key": "rd_spearman",
+        "value": 0.9456052970819173,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "rd_fail_recall_bottom30",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.65,
+        "passed": true
+      },
+      {
+        "key": "regen_agreement",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "monitor_recall",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.7,
+        "passed": true
+      },
+      {
+        "key": "monitor_precision",
+        "value": 0.9876543209876543,
+        "mode": "ge",
+        "limit": 0.6,
+        "passed": true
+      },
+      {
+        "key": "rca_supplier_hit",
+        "value": true,
+        "mode": "bool",
+        "limit": true,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "summary": {
+      "batches_test": 160,
+      "charges_test": 160,
+      "spec_fail_rate": 0.3,
+      "fast_rate": 0.5,
+      "eligible_optimizer": 44,
+      "meoh_snapshots": 160
+    },
+    "seed": 42
+  }
+]

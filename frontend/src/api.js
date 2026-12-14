@@ -1,4 +1,4 @@
-const TOKEN_KEY = "wdqp_token";
+const TOKEN_KEY = "cmai_token";
 
 export function getSession() {
   const raw = localStorage.getItem(TOKEN_KEY);
@@ -21,7 +21,7 @@ export async function api(path, options = {}) {
   const response = await fetch(path, { ...options, headers });
   if (response.status === 401) {
     clearSession();
-    window.dispatchEvent(new Event("wdqp-logout"));
+    window.dispatchEvent(new Event("cmai-logout"));
     const error = new Error("نشست تمام شد. دوباره وارد شوید.");
     error.status = 401;
     throw error;
