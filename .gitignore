@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/*.db
+data/*.joblib
+frontend/node_modules/
+frontend/dist/
+letter-extract.txt
+.DS_Store

@@ -1,0 +1,218 @@
+{
+  "metrics": {
+    "auroc_test": 0.957275641025641,
+    "auroc_in_wps": 0.9504480286738352,
+    "auroc_wps_baseline_in_wps": 0.4918682795698925,
+    "auroc_in_wps_without_wind": 0.8148521505376345,
+    "wind_ablation_gap": 0.13559587813620066,
+    "recall_at_30": 0.72,
+    "optimizer_reduction": 0.5778986966688288,
+    "optimizer_in_envelope": 1.0,
+    "inspection_recall": 0.8938053097345132,
+    "inspection_weighted": 0.8854232172053828,
+    "inspection_random": 0.39469026548672564,
+    "rca_hit": true,
+    "rca_top": [
+      "heat:low",
+      "pair:W-07|6G",
+      "welder:W-07"
+    ]
+  },
+  "gates": {
+    "auroc_test": {
+      "value": 0.957275641025641,
+      "threshold": 0.8,
+      "mode": "ge",
+      "passed": true
+    },
+    "auroc_in_wps": {
+      "value": 0.9504480286738352,
+      "threshold": 0.72,
+      "mode": "ge",
+      "passed": true
+    },
+    "auroc_wps_baseline_in_wps": {
+      "value": 0.4918682795698925,
+      "threshold": 0.62,
+      "mode": "le",
+      "passed": true
+    },
+    "wind_ablation_gap": {
+      "value": 0.13559587813620066,
+      "threshold": 0.05,
+      "mode": "ge",
+      "passed": true
+    },
+    "recall_at_30": {
+      "value": 0.72,
+      "threshold": 0.65,
+      "mode": "ge",
+      "passed": true
+    },
+    "optimizer_reduction": {
+      "value": 0.5778986966688288,
+      "threshold": 0.08,
+      "mode": "ge",
+      "passed": true
+    },
+    "optimizer_in_envelope": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "mode": "ge",
+      "passed": true
+    },
+    "inspection_recall": {
+      "value": 0.8938053097345132,
+      "threshold": 0.6,
+      "mode": "ge",
+      "passed": true
+    },
+    "inspection_weighted": {
+      "value": 0.8854232172053828,
+      "threshold": 0.72,
+      "mode": "ge",
+      "passed": true
+    },
+    "rca_hit": {
+      "value": true,
+      "threshold": null,
+      "mode": "bool",
+      "passed": true
+    }
+  },
+  "passed": true,
+  "optimizer_examples": [
+    {
+      "material": "SA-516-70",
+      "process": "SMAW",
+      "thickness": 10,
+      "nominal_p": 0.9898,
+      "best_p": 0.0039,
+      "nominal_hi": 1.625,
+      "best_hi": 1.11,
+      "nominal_in_envelope": false
+    },
+    {
+      "material": "SA-516-70",
+      "process": "SMAW",
+      "thickness": 18,
+      "nominal_p": 0.0056,
+      "best_p": 0.0081,
+      "nominal_hi": 1.625,
+      "best_hi": 1.641,
+      "nominal_in_envelope": true
+    },
+    {
+      "material": "SA-516-70",
+      "process": "GTAW",
+      "thickness": 10,
+      "nominal_p": 0.0066,
+      "best_p": 0.0054,
+      "nominal_hi": 0.997,
+      "best_hi": 1.006,
+      "nominal_in_envelope": true
+    },
+    {
+      "material": "SA-516-70",
+      "process": "GTAW",
+      "thickness": 18,
+      "nominal_p": 0.9999,
+      "best_p": 0.0143,
+      "nominal_hi": 0.997,
+      "best_hi": 1.484,
+      "nominal_in_envelope": false
+    },
+    {
+      "material": "SA-516-70",
+      "process": "GMAW",
+      "thickness": 10,
+      "nominal_p": 0.0036,
+      "best_p": 0.0093,
+      "nominal_hi": 0.984,
+      "best_hi": 0.994,
+      "nominal_in_envelope": true
+    },
+    {
+      "material": "SA-516-70",
+      "process": "GMAW",
+      "thickness": 18,
+      "nominal_p": 0.9999,
+      "best_p": 0.0086,
+      "nominal_hi": 0.984,
+      "best_hi": 1.663,
+      "nominal_in_envelope": false
+    }
+  ],
+  "rca_top_detail": [
+    {
+      "id": "heat:low",
+      "label": "حرارت ورودی پایین‌تر از هدف ضخامت",
+      "kind": "heat",
+      "support": 110,
+      "lift": 418.20754716981133,
+      "share_of_defects": 0.5188679245283019,
+      "action": "حرارت ورودی این ترکیب ضخامت و فرآیند به پنجرهٔ هدف برگردد؛ سرعت پیشروی و جریان با هم تنظیم شوند."
+    },
+    {
+      "id": "pair:W-07|6G",
+      "label": "جوشکار W-07 در موقعیت 6G",
+      "kind": "interaction",
+      "support": 106,
+      "lift": 44.77777777777778,
+      "share_of_defects": 0.5,
+      "action": "برای نقص «عدم ذوب»، این جوشکار در وضعیت ذکرشده آزمون تأیید صلاحیت دوباره بدهد و تا قبل از قبولی، درزهای مشابه به جوشکار دیگر سپرده شود."
+    },
+    {
+      "id": "welder:W-07",
+      "label": "جوشکار W-07",
+      "kind": "welder",
+      "support": 117,
+      "lift": 7.943227762803235,
+      "share_of_defects": 0.5518867924528302,
+      "action": "برای نقص «عدم ذوب»، این جوشکار در وضعیت ذکرشده آزمون تأیید صلاحیت دوباره بدهد و تا قبل از قبولی، درزهای مشابه به جوشکار دیگر سپرده شود."
+    },
+    {
+      "id": "position:6G",
+      "label": "موقعیت 6G",
+      "kind": "position",
+      "support": 126,
+      "lift": 5.150943396226415,
+      "share_of_defects": 0.5943396226415094,
+      "action": "پارامتر و زاویهٔ الکترود مخصوص این موقعیت بازنگری شود؛ نمونهٔ آزمایشی قبل از ادامهٔ ساخت جوش داده شود."
+    },
+    {
+      "id": "material:SA-516-70",
+      "label": "SA-516-70",
+      "kind": "material",
+      "support": 69,
+      "lift": 1.1556395977059264,
+      "share_of_defects": 0.32547169811320753,
+      "action": "برگه جوش همین جنس بازبینی شود، به‌ویژه پیش‌گرم، بین پاسی و عملیات حرارتی پس از جوش."
+    }
+  ],
+  "inspection_summary": {
+    "budget": 0.4,
+    "seams": 256,
+    "selected": 102,
+    "defective_seams": 113,
+    "caught": 101,
+    "recall": 0.8938053097345132,
+    "random_recall": 0.39469026548672564,
+    "weighted_capture": 0.8854232172053828
+  },
+  "confusion": {
+    "hit": 101,
+    "false_alarm": 0,
+    "miss": 12,
+    "sound_clear": 143
+  },
+  "test_passes": 512,
+  "test_seams": 256,
+  "train_passes": 1024,
+  "observed_defect_rate": 0.390625,
+  "in_wps_test_passes": 454,
+  "in_wps_defect_rate": 0.31718061674008813,
+  "seed": 14,
+  "test_from_campaign": 8,
+  "cache_version": "wdqp-trl5-3"
+}
