@@ -54,3 +54,18 @@ The repository now includes `cmai/public_datasets.py`, authenticated API routes 
 - These models are reaction-specific research assets. They are not imported into the existing CatalystMind industrial/simulation pipeline and are not validated for Sarv catalysts.
 - ETH higher-alcohol data are not yet modeled because the workbook has multi-level headers and experimental/computational provenance that require manual mapping and separation.
 
+
+## Grouped cross-validation results (research-only)
+
+**Benzene → cyclohexene (170 unique records; 6 reference groups):**
+- Conversion: Extra Trees accepted. Grouped out-of-reference MAE = 10.926 percentage points, RMSE = 15.162 percentage points, R² = 0.630; pooled RMSE improvement over median baseline = 48.33%, and lower RMSE in all 5 folds.
+- Selectivity: no predictive model accepted. Best candidate improved pooled RMSE by only 0.18% and beat the baseline in 2/5 folds.
+- Yield: no predictive model accepted. Best candidate was 1.38% worse in pooled RMSE than the baseline.
+- Only `models/public_research/benzene_cyclohexene/conversion.joblib` is retained.
+
+**ETH higher-alcohol synthesis (135 complete measured rows; 5 campaign-sheet groups):**
+- Target: measured STYHA (mg/(h*gcat)); inputs: actual XRF composition (Zr, Cu, Co, Fe) and actual reaction conditions (temperature, H2/CO, GHSV). Suggested/predicted fields and acquisition-function fields are excluded.
+- Ridge accepted. Grouped out-of-campaign MAE = 112.551 mg/(h*gcat), RMSE = 150.735 mg/(h*gcat), R² = 0.690; pooled RMSE improvement over median baseline = 52.08%, and lower RMSE in all 5 folds.
+- Retained artifact: `models/public_research/eth_higher_alcohols/styha.joblib`.
+
+These are internal grouped cross-validation estimates from small public research datasets. They are not external prospective validation, are not validated for Sarv catalysts, and must not be interpreted as plant performance guarantees. Sarv operational integration remains blocked pending authorized plant data and domain-specific validation.
