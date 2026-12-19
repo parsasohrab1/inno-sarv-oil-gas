@@ -322,3 +322,15 @@ def research_models(_user=Depends(_auth)):
             "message": "مدل پژوهشی هنوز اجرا و اعتبارسنجی نشده است.",
         }
     return json.loads(report_path.read_text(encoding="utf-8"))
+
+
+@app.get("/api/research-models/eth")
+def eth_research_models(_user=Depends(_auth)):
+    report_path = Path(__file__).resolve().parents[1] / "reports" / "eth_higher_alcohol_model_evaluation.json"
+    if not report_path.exists():
+        return {
+            "status": "not_trained",
+            "scope": "higher-alcohol synthesis only",
+            "message": "مدل پژوهشی ETH هنوز اجرا و اعتبارسنجی نشده است.",
+        }
+    return json.loads(report_path.read_text(encoding="utf-8"))
