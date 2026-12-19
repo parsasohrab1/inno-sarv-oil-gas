@@ -36,7 +36,7 @@
 
 ## Honest data status
 
-As of this revision, no real Sarv operational, laboratory or production dataset has been downloaded into this repository. The public research sources above are documented as candidates only. The existing model evidence remains simulation-only.
+No real Sarv operational, laboratory or production dataset has been supplied. Public research data have been downloaded and validated as described below; the existing plant-facing model evidence remains simulation-only.
 
 
 ## New public-dataset dashboard integration (2026-12-19)
