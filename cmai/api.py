@@ -16,6 +16,7 @@ from cmai.domain import ACTION_FA, FAMILIES, FAIL_FA, MODULES, PLANTS, off_windo
 from cmai.engine import rationale, recommend, root_causes, scenario
 from cmai.pipeline import prepare
 from cmai.protocol import GATES
+from cmai.public_datasets import list_datasets, refresh_datasets
 
 STATE = {}
 TOKENS = {}
@@ -296,3 +297,14 @@ def live_status(_user=Depends(_auth)):
         "data_status": "simulated",
         "modules": modules,
     }
+
+
+
+@app.get("/api/datasets")
+def public_datasets(_user=Depends(_auth)):
+    return list_datasets()
+
+
+@app.post("/api/datasets/refresh")
+def refresh_public_datasets(_user=Depends(_auth)):
+    return refresh_datasets()
