@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   download-and-validate:
@@ -40,3 +40,14 @@ jobs:
             data/public_datasets/registry.json
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Commit validated public source workbooks
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/public_datasets/*.xlsx data/public_datasets/registry.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add validated public catalyst datasets"
+            git push
+          fi
