@@ -12,14 +12,12 @@ from pathlib import Path
 import joblib
 import numpy as np
 from openpyxl import load_workbook
-from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor
-from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.feature_extraction import DictVectorizer
 
 ROOT = Path(__file__).resolve().parents[1]
 XLSX = ROOT / "data/public_datasets/benzene_cyclohexene_178_experiments.xlsx"
@@ -50,28 +48,15 @@ def load_records():
     return headers, records, blank, duplicates
 
 def build_pipeline(model_name, numeric, categorical):
-    prep = ColumnTransformer([
-        ("numeric", Pipeline([("impute", SimpleImputer(strategy="median"))]), numeric),
-        ("categorical", Pipeline([
-            ("impute", SimpleImputer(strategy="most_frequent")),
-            ("onehot", OneHotEncoder(handle_unknown="ignore")),
-        ]), categorical),
-    ])
     if model_name == "dummy_median":
         estimator = DummyRegressor(strategy="median")
     elif model_name == "extra_trees":
-        estimator = ExtraTreesRegressor(
-            n_estimators=500, min_samples_leaf=2, max_features=1.0,
-            random_state=SEED, n_jobs=-1
-        )
+        estimator = ExtraTreesRegressor(n_estimators=500, min_samples_leaf=2, max_features=1.0, random_state=SEED, n_jobs=-1)
     elif model_name == "random_forest":
-        estimator = RandomForestRegressor(
-            n_estimators=500, min_samples_leaf=2, max_features=1.0,
-            random_state=SEED, n_jobs=-1
-        )
+        estimator = RandomForestRegressor(n_estimators=500, min_samples_leaf=2, max_features=1.0, random_state=SEED, n_jobs=-1)
     else:
         raise ValueError(model_name)
-    return Pipeline([("preprocess", prep), ("model", estimator)])
+    return Pipeline([("features", DictVectorizer(sparse=True)), ("model", estimator)])
 
 def metrics(y, pred):
     return {
@@ -93,7 +78,7 @@ def main():
     numeric = [h for h in headers if h not in TARGETS + ["Reference"] and
                all((r.get(h) is None or isinstance(r.get(h), (int, float))) for r in records)]
     categorical = [h for h in headers if h not in TARGETS + ["Reference"] and h not in numeric]
-    X = [{h: r.get(h) for h in numeric + categorical} for r in records]
+    X = [{h: r.get(h) for h in numeric + categorical if r.get(h) is not None and not (isinstance(r.get(h), str) and not r.get(h).strip())} for r in records]
     cv = GroupKFold(n_splits=min(5, len(unique_groups)))
     model_names = ["dummy_median", "extra_trees", "random_forest"]
     results, best_models = {}, {}
