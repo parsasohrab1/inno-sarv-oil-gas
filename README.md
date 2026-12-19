@@ -39,14 +39,16 @@ node .\node_modules\vite\bin\vite.js --host 127.0.0.1 --port 5173
 
 `npm run dev` در این مسیر به‌خاطر نویسهٔ `&` پوشهٔ والد روی ویندوز شکسته می‌شود. دستور `node` بالا همان Vite است. مرورگر: http://127.0.0.1:5173
 
-حساب‌های نمایشی، فقط عنوان نقش‌اند:
+گذرواژهٔ حساب‌ها نباید در مخزن ثبت شود. مدیر سامانه باید پیش از اجرا، گذرواژه‌های مستقل را در محیط سرور تنظیم کند:
 
-| کاربر | گذرواژه | نقش |
-| --- | --- | --- |
-| researcher | sarv-rd | کارشناس تحقیق و توسعه |
-| quality | sarv-qc | کارشناس کنترل کیفیت تولید |
-| engineer | sarv-ops | مهندس فرایند |
-| analyst | sarv-eco | کارشناس فنی و اقتصادی |
+```powershell
+$env:CMAI_PASSWORD_RESEARCHER = "set-a-unique-secret"
+$env:CMAI_PASSWORD_QUALITY = "set-a-unique-secret"
+$env:CMAI_PASSWORD_ENGINEER = "set-a-unique-secret"
+$env:CMAI_PASSWORD_ANALYST = "set-a-unique-secret"
+```
+
+حساب‌ها: `researcher`، `quality`، `engineer` و `analyst`. اگر گذرواژهٔ یک حساب تنظیم نشده باشد، ورود آن حساب غیرفعال می‌ماند. توکن نشست تصادفی است و پس از ۸ ساعت منقضی می‌شود. برای استقرار پایدار، این متغیرها را در تنظیمات امن میزبان نگهداری کنید و از قراردادن آنها در فایل‌های commit‌شده خودداری کنید.
 
 اولین بالا آمدن سرویس مدل را می‌سازد و در `data/` نگه می‌دارد.
 
