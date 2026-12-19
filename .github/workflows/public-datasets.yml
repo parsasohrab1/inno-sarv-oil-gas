@@ -1,0 +1,42 @@
+name: Public catalyst dataset ingestion
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cmai/public_datasets.py"
+      - "scripts/ingest_public_datasets.py"
+      - ".github/workflows/public-datasets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Download and inspect source workbooks
+        env:
+          PYTHONPATH: .
+        run: python scripts/ingest_public_datasets.py
+      - name: Upload source workbooks and provenance registry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalyst-public-datasets
+          path: |
+            data/public_datasets/*.xlsx
+            data/public_datasets/registry.json
+          if-no-files-found: warn
+          retention-days: 30
