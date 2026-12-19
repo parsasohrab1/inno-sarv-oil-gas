@@ -703,7 +703,8 @@ function ResearchModels() {
           <article className="card module" key={target}>
             <div className="index">هدف پژوهشی — درصد</div>
             <h3>{target}</h3>
-            <p>مدل منتخب: <Pill kind="low">{item.selected_model}</Pill></p>
+            <p>وضعیت مدل: <Pill kind={item.selected_model ? "low" : "watch"}>{item.selected_model || "بهبود معتبر نسبت به خط مبنا ندارد"}</Pill></p>
+            <p>بهبود RMSE نسبت به خط مبنا: {(item.candidate_rmse_gain_vs_baseline * 100).toFixed(2)}٪ | فولدهای بهتر: {fa(item.folds_better_than_baseline)} از ۵</p>
             <p>تعداد نمونه: {fa(item.n)}</p>
             {Object.entries(item.models).map(([name, result]) => (
               <div className="benchmark-row" key={name}>
