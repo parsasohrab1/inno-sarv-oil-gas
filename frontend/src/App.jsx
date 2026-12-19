@@ -643,7 +643,8 @@ function LiveStatus({ status, error }) {
   );
 }
 
-\nconst PAGES = {
+
+const PAGES = {
   overview: Overview,
   twin: Twin,
   performance: Performance,
@@ -654,18 +655,46 @@ function LiveStatus({ status, error }) {
   regen: Regen,
   plants: Plants,
   economics: Economics,
-  evidence: Evidence,\n  benchmark: Benchmark,
+  evidence: Evidence,
+  benchmark: Benchmark,
 };
 
 export default function App() {
   const [session, setSession] = useState(() => getSession());
-  const [view, setView] = useState("overview");\n  const [liveStatus, setLiveStatus] = useState(null);\n  const [liveError, setLiveError] = useState("");
+  const [view, setView] = useState("overview");
+  const [liveStatus, setLiveStatus] = useState(null);
+  const [liveError, setLiveError] = useState("");
 
   useEffect(() => {
     const onOut = () => setSession(null);
     window.addEventListener("cmai-logout", onOut);
     return () => window.removeEventListener("cmai-logout", onOut);
   }, []);
+
+  useEffect(() => {
+    if (!session) {
+      setLiveStatus(null);
+      return undefined;
+    }
+    let active = true;
+    const refresh = async () => {
+      try {
+        const payload = await api("/api/live-status");
+        if (active) {
+          setLiveStatus(payload);
+          setLiveError("");
+        }
+      } catch (err) {
+        if (active) setLiveError(err.message);
+      }
+    };
+    refresh();
+    const timer = window.setInterval(refresh, 5000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [session]);
 
   if (!session) return <Login onIn={setSession} />;
   const Page = PAGES[view] || Overview;
@@ -692,6 +721,7 @@ export default function App() {
         <div className="top">
           <h1>{title}</h1>
         </div>
+        <LiveStatus status={liveStatus} error={liveError} />
         <Page />
       </main>
     </div>
