@@ -2,6 +2,10 @@
 
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+import hmac
+import os
+import secrets
+import time
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,11 +20,12 @@ from cmai.protocol import GATES
 STATE = {}
 TOKENS = {}
 USERS = {
-    "researcher": ("sarv-rd", "کارشناس تحقیق و توسعه"),
-    "quality": ("sarv-qc", "کارشناس کنترل کیفیت تولید"),
-    "engineer": ("sarv-ops", "مهندس فرایند"),
-    "analyst": ("sarv-eco", "کارشناس فنی و اقتصادی"),
+    "researcher": "کارشناس تحقیق و توسعه",
+    "quality": "کارشناس کنترل کیفیت تولید",
+    "engineer": "مهندس فرایند",
+    "analyst": "کارشناس فنی و اقتصادی",
 }
+TOKEN_TTL_SECONDS = 8 * 60 * 60
 
 
 class LoginBody(BaseModel):
@@ -44,10 +49,11 @@ class OptimizeBody(BaseModel):
 
 def _auth(authorization: str = Header(default="")):
     token = authorization.removeprefix("Bearer ").strip()
-    user = TOKENS.get(token)
-    if not user:
+    session = TOKENS.get(token)
+    if not session or session["expires_at"] <= time.time():
+        TOKENS.pop(token, None)
         raise HTTPException(status_code=401, detail="auth")
-    return user
+    return session["user"]
 
 
 def _charge(charge_id):
@@ -86,12 +92,25 @@ def health():
 
 @app.post("/api/login")
 def login(body: LoginBody):
-    for username, (password, role) in USERS.items():
-        if body.username == username and body.password == password:
-            token = f"cmai-{username}"
-            TOKENS[token] = {"username": username, "role": role}
-            return {"token": token, "username": username, "role": role}
-    raise HTTPException(status_code=401, detail="auth")
+    role = USERS.get(body.username)
+    if role is None:
+        raise HTTPException(status_code=401, detail="auth")
+    password = os.getenv(f"CMAI_PASSWORD_{body.username.upper()}", "")
+    if not password:
+        raise HTTPException(status_code=503, detail="account_not_configured")
+    if not hmac.compare_digest(body.password, password):
+        raise HTTPException(status_code=401, detail="auth")
+    token = secrets.token_urlsafe(32)
+    TOKENS[token] = {
+        "user": {"username": body.username, "role": role},
+        "expires_at": time.time() + TOKEN_TTL_SECONDS,
+    }
+    return {
+        "token": token,
+        "username": body.username,
+        "role": role,
+        "expires_in": TOKEN_TTL_SECONDS,
+    }
 
 
 @app.get("/api/overview")
