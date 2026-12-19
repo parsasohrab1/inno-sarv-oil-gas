@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { api, clearSession, fa, getSession, pct, saveSession } from "./api";
+import ModuleReadiness from "./ModuleReadiness";
 
 const NAV = [
-  ["overview", "نمای کارگاه"],
+  ["overview", "نمای کلی"],
+  ["readiness", "بلوغ و پوشش داده ۹ ماژول"],
   ["twin", "دوقلوی دیجیتال"],
   ["performance", "پیش‌بینی عملکرد"],
   ["deactivation", "غیرفعال‌شدن"],
@@ -788,6 +790,7 @@ function LiveStatus({ status, error }) {
 
 const PAGES = {
   overview: Overview,
+  readiness: ModuleReadiness,
   twin: Twin,
   performance: Performance,
   deactivation: Deactivation,
