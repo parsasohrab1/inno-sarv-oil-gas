@@ -8,6 +8,7 @@ on:
       - "scripts/ingest_public_datasets.py"
       - "scripts/profile_public_datasets.py"
       - "scripts/train_benzene_cyclohexene_models.py"
+      - "scripts/train_eth_higher_alcohol_models.py"
       - ".github/workflows/public-datasets.yml"
   workflow_dispatch:
 
@@ -42,7 +43,12 @@ jobs:
         env:
           PYTHONPATH: .
         run: python scripts/train_benzene_cyclohexene_models.py
-      - name: Upload source workbooks, provenance registry, profile and model report
+      - name: Train ETH higher-alcohol research model with campaign-held-out CV
+        if: success()
+        env:
+          PYTHONPATH: .
+        run: python scripts/train_eth_higher_alcohol_models.py
+      - name: Upload source workbooks, provenance registry, profile and model reports
 
         if: always()
         uses: actions/upload-artifact@v4
@@ -53,6 +59,8 @@ jobs:
             data/public_datasets/registry.json
             reports/public_dataset_profiles.json
             reports/benzene_cyclohexene_model_evaluation.json
+            reports/eth_higher_alcohol_model_evaluation.json
+            models/public_research/eth_higher_alcohols/*.joblib
             models/public_research/benzene_cyclohexene/*.joblib
           if-no-files-found: warn
           retention-days: 30
@@ -62,7 +70,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/public_datasets reports/public_dataset_profiles.json reports/benzene_cyclohexene_model_evaluation.json models/public_research/benzene_cyclohexene
+          git add -A data/public_datasets reports/public_dataset_profiles.json reports/benzene_cyclohexene_model_evaluation.json reports/eth_higher_alcohol_model_evaluation.json models/public_research/benzene_cyclohexene models/public_research/eth_higher_alcohols
           if ! git diff --cached --quiet; then
             git commit -m "Add validated public catalyst datasets"
             git pull --rebase origin main
