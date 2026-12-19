@@ -287,7 +287,7 @@ function Performance() {
         columns={[
           { key: "id", title: "شارژ", render: (row) => row.id },
           { key: "plant", title: "واحد", render: (row) => row.plant_fa },
-          { key: "family", title: "خانواده", render: (row) => row.family },
+          { key: "family", title: "خانواده", render: (row) => familyName(row.family) },
           { key: "lab", title: "فعالیت آزمایشگاه", render: (row) => pct(row.lab_activity) },
           { key: "act", title: "فعالیت واحد", render: (row) => pct(row.activity) },
           { key: "pred", title: "پیش‌بینی فعالیت", render: (row) => pct(row.pred_activity) },
@@ -406,7 +406,7 @@ function Rnd() {
               <tr key={row.id}>
                 <td>{fa(index + 1)}</td>
                 <td>{row.id}</td>
-                <td>{row.family}</td>
+                <td>{familyName(row.family)}</td>
                 <td>{fa(row.calcination_rel, 2)}</td>
                 <td>{fa(row.raw_metal_rel, 2)}</td>
                 <td>{pct(row.pred_lab)}</td>
