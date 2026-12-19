@@ -93,7 +93,7 @@ def refresh_datasets():
     results = []
     for item in DATASETS:
         target = DATA_DIR / item["filename"]
-        temp = target.with_suffix(target.suffix + ".part")
+        temp = target.with_name(f"{target.stem}.part{target.suffix}")
         try:
             request = urllib.request.Request(item["url"], headers={"User-Agent": "CatalystMindAI/1.0"})
             digest = hashlib.md5()
