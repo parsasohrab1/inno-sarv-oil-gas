@@ -1,4 +1,5 @@
 sample_id,treatment,outlet_NOx_average_ppm,outlet_NOx_std_dev_pct,V2O5_wt_pct,TiO2_wt_pct,WO3_wt_pct,Na2O_wt_pct,K2O_wt_pct,PbO_wt_pct,As2O3_wt_pct,Al2O3_wt_pct,SiO2_wt_pct,solid_state_SO3_wt_pct,CaO_wt_pct
+A0,fresh,8.48,1.08,,,,,,,,,,,
 A1,deactivated,109.10,1.03,0.9500,88.3670,4.6150,0.1352,0.1302,1.6900,1.9000,1.5576,2.6330,1.1800,1.1500
 A2,acetic_acid_0.5_mol_L,17.36,1.30,0.9340,88.2000,4.8900,,0.0104,0.0158,0.0266,0.5210,2.5600,0.4360,1.0700
 A3,citric_acid_0.5_mol_L,69.76,1.10,0.5160,88.6000,4.8600,,0.0110,0.0187,0.0316,0.5940,2.6000,0.2910,1.1500
