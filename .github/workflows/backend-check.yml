@@ -1,0 +1,35 @@
+name: Backend API smoke validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cmai/**"
+      - ".github/workflows/backend-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m compileall -q cmai
+      - name: Verify protected research report endpoints are registered
+        run: |
+          python - <<'PY'
+          from cmai.api import app
+          paths = {route.path for route in app.routes}
+          required = {"/api/research-models", "/api/research-models/eth", "/api/datasets"}
+          missing = required - paths
+          if missing:
+              raise SystemExit(f"Missing API routes: {sorted(missing)}")
+          print("API route smoke check passed:", ", ".join(sorted(required)))
+          PY
