@@ -1,50 +1,62 @@
 {
   "eth-higher-alcohols": {
-    "downloaded_at": "2026-12-19T08:34:52.545465+00:00",
+    "downloaded_at": "2026-12-19T08:37:09.219972+00:00",
     "md5": "030937548443760586f5065f78729167",
     "inspection": {
       "sheets": [
         {
           "name": "Phase 1 seed",
-          "rows_excluding_header": 32,
+          "rows_excluding_headers": 31,
+          "header_rows": 2,
+          "blank_rows": 0,
           "columns": 37
         },
         {
           "name": "Phase 1",
-          "rows_excluding_header": 31,
+          "rows_excluding_headers": 30,
+          "header_rows": 2,
+          "blank_rows": 0,
           "columns": 43
         },
         {
           "name": "Phase 2 seed",
-          "rows_excluding_header": 46,
+          "rows_excluding_headers": 20,
+          "header_rows": 2,
+          "blank_rows": 25,
           "columns": 39
         },
         {
           "name": "Phase 2",
-          "rows_excluding_header": 37,
+          "rows_excluding_headers": 36,
+          "header_rows": 2,
+          "blank_rows": 0,
           "columns": 48
         },
         {
           "name": "Phase 3",
-          "rows_excluding_header": 19,
+          "rows_excluding_headers": 18,
+          "header_rows": 2,
+          "blank_rows": 0,
           "columns": 49
         }
       ],
-      "total_data_rows_across_sheets": 165
+      "total_data_rows_across_sheets": 135
     }
   },
   "benzene-cyclohexene": {
-    "downloaded_at": "2026-12-19T08:34:52.626655+00:00",
+    "downloaded_at": "2026-12-19T08:37:09.272035+00:00",
     "md5": "119f8e8fdd6e39a954b8ba30b6aaa277",
     "inspection": {
       "sheets": [
         {
           "name": "Sheet1",
-          "rows_excluding_header": 181,
+          "rows_excluding_headers": 178,
+          "header_rows": 1,
+          "blank_rows": 3,
           "columns": 26
         }
       ],
-      "total_data_rows_across_sheets": 181
+      "total_data_rows_across_sheets": 178
     }
   }
 }

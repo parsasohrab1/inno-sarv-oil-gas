@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T08:35:06.177064+00:00",
+  "generated_at": "2026-12-19T08:37:18.069256+00:00",
   "dataset": "benzene_cyclohexene_178_experiments.xlsx",
   "scope": "benzene-to-cyclohexene selective hydrogenation only",
   "warning": "Research-only literature dataset; not validated for Sarv catalysts or plant operations.",
@@ -112,7 +112,7 @@
         "extra_trees": {
           "out_of_reference_cv": {
             "mae": 10.926077091898902,
-            "rmse": 15.16207314590186,
+            "rmse": 15.162073145901863,
             "r2": 0.6295645565498846
           },
           "folds": [
@@ -127,8 +127,8 @@
               "n_test": 37
             },
             {
-              "mae": 6.798487252899168,
-              "rmse": 9.467290456550668,
+              "mae": 6.798487252899169,
+              "rmse": 9.46729045655067,
               "r2": 0.8188528350177224,
               "fold": 2,
               "test_reference_groups": [
@@ -149,7 +149,7 @@
             {
               "mae": 6.785656953858899,
               "rmse": 8.262132254024213,
-              "r2": -9.291558238499357,
+              "r2": -9.29155823849936,
               "fold": 4,
               "test_reference_groups": [
                 "Reference18"
@@ -172,8 +172,8 @@
         "random_forest": {
           "out_of_reference_cv": {
             "mae": 17.284934435917208,
-            "rmse": 20.892930658114906,
-            "r2": 0.2966134098794059
+            "rmse": 20.892930658114903,
+            "r2": 0.296613409879406
           },
           "folds": [
             {
@@ -198,8 +198,8 @@
             },
             {
               "mae": 22.818878706985966,
-              "rmse": 24.003340727990665,
-              "r2": -17.75370085372184,
+              "rmse": 24.00334072799066,
+              "r2": -17.75370085372183,
               "fold": 3,
               "test_reference_groups": [
                 "Reference8"
@@ -208,8 +208,8 @@
             },
             {
               "mae": 17.64738519579743,
-              "rmse": 19.32555703535795,
-              "r2": -55.30680596398758,
+              "rmse": 19.325557035357946,
+              "r2": -55.30680596398757,
               "fold": 4,
               "test_reference_groups": [
                 "Reference18"
@@ -217,9 +217,9 @@
               "n_test": 28
             },
             {
-              "mae": 14.272661420882706,
-              "rmse": 18.201104445685278,
-              "r2": 0.6096241527440085,
+              "mae": 14.272661420882702,
+              "rmse": 18.201104445685274,
+              "r2": 0.6096241527440086,
               "fold": 5,
               "test_reference_groups": [
                 "Reference20",
@@ -230,7 +230,12 @@
           ]
         }
       },
+      "baseline_rmse": 29.344450965934357,
+      "candidate_rmse_gain_vs_baseline": 0.48330697468140255,
+      "folds_better_than_baseline": 5,
+      "acceptance_rule": "at least 5% pooled RMSE improvement, better RMSE in at least 3/5 folds, and positive pooled R2",
       "selected_model": "extra_trees",
+      "model_status": "accepted_research_model",
       "final_model_file": "models/public_research/benzene_cyclohexene/conversion.joblib"
     },
     "Selectivity (%)": {
@@ -316,8 +321,8 @@
             },
             {
               "mae": 13.83961378711484,
-              "rmse": 15.963851960135157,
-              "r2": 0.3131250617882304,
+              "rmse": 15.963851960135159,
+              "r2": 0.3131250617882303,
               "fold": 2,
               "test_reference_groups": [
                 "Reference19"
@@ -335,7 +340,7 @@
               "n_test": 30
             },
             {
-              "mae": 22.577423417239213,
+              "mae": 22.57742341723922,
               "rmse": 28.50226983947031,
               "r2": -0.17683549038264657,
               "fold": 4,
@@ -345,7 +350,7 @@
               "n_test": 28
             },
             {
-              "mae": 23.72524266375143,
+              "mae": 23.725242663751438,
               "rmse": 26.731104061271473,
               "r2": -1.5490486568306925,
               "fold": 5,
@@ -375,7 +380,7 @@
               "n_test": 37
             },
             {
-              "mae": 18.143567019544168,
+              "mae": 18.143567019544165,
               "rmse": 20.527777621768216,
               "r2": -0.13575891882237,
               "fold": 2,
@@ -395,7 +400,7 @@
               "n_test": 30
             },
             {
-              "mae": 16.996499456895208,
+              "mae": 16.99649945689521,
               "rmse": 19.424522560205077,
               "r2": 0.4534151771301296,
               "fold": 4,
@@ -407,7 +412,7 @@
             {
               "mae": 21.71769252300724,
               "rmse": 23.116027506080833,
-              "r2": -0.90620997332219,
+              "r2": -0.9062099733221896,
               "fold": 5,
               "test_reference_groups": [
                 "Reference20",
@@ -418,8 +423,13 @@
           ]
         }
       },
-      "selected_model": "extra_trees",
-      "final_model_file": "models/public_research/benzene_cyclohexene/selectivity.joblib"
+      "baseline_rmse": 23.70398820289655,
+      "candidate_rmse_gain_vs_baseline": 0.0018090916725577541,
+      "folds_better_than_baseline": 2,
+      "acceptance_rule": "at least 5% pooled RMSE improvement, better RMSE in at least 3/5 folds, and positive pooled R2",
+      "selected_model": null,
+      "model_status": "baseline_only_no_accepted_predictive_gain",
+      "final_model_file": null
     },
     "Yield (%)": {
       "unit": "percent",
@@ -503,8 +513,8 @@
               "n_test": 37
             },
             {
-              "mae": 11.835534367774542,
-              "rmse": 13.875389806224804,
+              "mae": 11.835534367774544,
+              "rmse": 13.875389806224806,
               "r2": -3.7228164382405815,
               "fold": 2,
               "test_reference_groups": [
@@ -515,7 +525,7 @@
             {
               "mae": 6.419329923282536,
               "rmse": 7.639730793134782,
-              "r2": 0.18872585789126195,
+              "r2": 0.18872585789126184,
               "fold": 3,
               "test_reference_groups": [
                 "Reference8"
@@ -523,9 +533,9 @@
               "n_test": 30
             },
             {
-              "mae": 7.314964550647969,
-              "rmse": 10.491316322251087,
-              "r2": -0.5418525161286427,
+              "mae": 7.314964550647966,
+              "rmse": 10.491316322251086,
+              "r2": -0.5418525161286418,
               "fold": 4,
               "test_reference_groups": [
                 "Reference18"
@@ -534,8 +544,8 @@
             },
             {
               "mae": 18.325410352125427,
-              "rmse": 21.820565043294845,
-              "r2": -0.7879429122639596,
+              "rmse": 21.82056504329485,
+              "r2": -0.7879429122639601,
               "fold": 5,
               "test_reference_groups": [
                 "Reference20",
@@ -553,7 +563,7 @@
           },
           "folds": [
             {
-              "mae": 5.580856053585157,
+              "mae": 5.580856053585156,
               "rmse": 7.339403452527629,
               "r2": 0.43881556579181724,
               "fold": 1,
@@ -565,7 +575,7 @@
             {
               "mae": 9.434887966767038,
               "rmse": 12.09863934629604,
-              "r2": -2.5907382032871245,
+              "r2": -2.590738203287125,
               "fold": 2,
               "test_reference_groups": [
                 "Reference19"
@@ -573,9 +583,9 @@
               "n_test": 34
             },
             {
-              "mae": 6.123617203238917,
-              "rmse": 7.350307654823092,
-              "r2": 0.24903005205980466,
+              "mae": 6.1236172032389184,
+              "rmse": 7.350307654823091,
+              "r2": 0.24903005205980489,
               "fold": 3,
               "test_reference_groups": [
                 "Reference8"
@@ -583,9 +593,9 @@
               "n_test": 30
             },
             {
-              "mae": 12.614719895541672,
+              "mae": 12.61471989554167,
               "rmse": 17.53867174665051,
-              "r2": -3.308997781791951,
+              "r2": -3.30899778179195,
               "fold": 4,
               "test_reference_groups": [
                 "Reference18"
@@ -606,17 +616,22 @@
           ]
         }
       },
-      "selected_model": "random_forest",
-      "final_model_file": "models/public_research/benzene_cyclohexene/yield.joblib"
+      "baseline_rmse": 14.02997219399953,
+      "candidate_rmse_gain_vs_baseline": -0.01378938436331257,
+      "folds_better_than_baseline": 3,
+      "acceptance_rule": "at least 5% pooled RMSE improvement, better RMSE in at least 3/5 folds, and positive pooled R2",
+      "selected_model": null,
+      "model_status": "baseline_only_no_accepted_predictive_gain",
+      "final_model_file": null
     }
   },
   "model_artifacts": [
-    "models/public_research/benzene_cyclohexene/conversion.joblib",
-    "models/public_research/benzene_cyclohexene/selectivity.joblib",
-    "models/public_research/benzene_cyclohexene/yield.joblib"
+    "models/public_research/benzene_cyclohexene/conversion.joblib"
   ],
+  "model_acceptance_policy": "A model is saved only when it improves pooled grouped-CV RMSE by at least 5%, beats baseline RMSE in at least 3 of 5 folds, and has positive pooled R2.",
   "limitations": [
     "Only six reference groups are available; metrics have high sampling uncertainty.",
+    "Targets that fail the predeclared acceptance rule remain baseline-only; no predictive model artifact is retained for them.",
     "Exact duplicates were removed; near-duplicates and repeated experimental conditions require scientific review.",
     "Model selection uses grouped out-of-reference RMSE; reported scores are internal research estimates, not external validation.",
     "No transfer to other catalyst chemistries or Sarv plant operation is authorized."
