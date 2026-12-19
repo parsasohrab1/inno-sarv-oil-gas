@@ -69,6 +69,7 @@ async def lifespan(_app):
 
 
 app = FastAPI(title="CatalystMind AI", lifespan=lifespan)
+app.include_router(benchmark_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4173"],
@@ -256,4 +257,23 @@ def evidence(_user=Depends(_auth)):
             "rca_supplier_hit": "شناسایی تأمین‌کننده S-07",
         },
         "gates_meta": {key: {"mode": mode, "limit": limit} for key, (mode, limit) in GATES.items()},
+    }
+
+
+@app.get("/api/live-status")
+def live_status(_user=Depends(_auth)):
+    checked_at = datetime.now(timezone.utc).isoformat()
+    modules = [{
+        "id": item["id"],
+        "title": item["title"],
+        "source_label": "کارگاه شبیه‌سازی؛ بدون اتصال به سرو",
+        "connection_status": "not_connected",
+        "data_status": "simulated",
+    } for item in MODULES]
+    return {
+        "checked_at": checked_at,
+        "data_generated_at": STATE.get("loaded_at"),
+        "connection_status": "not_connected",
+        "data_status": "simulated",
+        "modules": modules,
     }
