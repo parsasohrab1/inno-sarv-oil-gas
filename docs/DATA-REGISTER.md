@@ -44,3 +44,13 @@ No real Sarv operational, laboratory or production dataset has been supplied. Pu
 The repository now includes `cmai/public_datasets.py`, authenticated API routes `GET /api/datasets` and `POST /api/datasets/refresh`, and the frontend page «داده‌های مرجع کاتالیست». The refresh action downloads the two Excel workbooks to `data/public_datasets/`, checks the Zenodo MD5 where published, inspects workbook sheets and row counts, and records the refresh timestamp and checksum in a local registry.
 
 **Execution status:** Code is committed, but the downloads have not yet been executed in this environment. The current execution container could not resolve external DNS. The dashboard will show «هنوز دانلود نشده» until the refresh action succeeds on a host with outbound HTTPS access. No model training or performance claims have been made from these datasets.
+
+
+## Research-only model development (2026-12-19)
+
+- `scripts/profile_public_datasets.py` profiles workbook schemas, missingness and exact duplicate rows. ETH sheets use two header rows; the profiler now excludes both and preserves a preview for manual header mapping.
+- `scripts/train_benzene_cyclohexene_models.py` evaluates conversion, selectivity and yield independently on the benzene-to-cyclohexene literature dataset. It removes exact duplicate records and uses GroupKFold by the six source-reference groups to reduce leakage.
+- Candidate algorithms: median baseline, Extra Trees and Random Forest. A predictive model is retained only if it improves pooled grouped-CV RMSE by at least 5%, beats the baseline in at least 3 of 5 folds, and has positive pooled R².
+- These models are reaction-specific research assets. They are not imported into the existing CatalystMind industrial/simulation pipeline and are not validated for Sarv catalysts.
+- ETH higher-alcohol data are not yet modeled because the workbook has multi-level headers and experimental/computational provenance that require manual mapping and separation.
+
