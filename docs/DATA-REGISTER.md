@@ -69,3 +69,32 @@ The repository now includes `cmai/public_datasets.py`, authenticated API routes 
 - Retained artifact: `models/public_research/eth_higher_alcohols/styha.joblib`.
 
 These are internal grouped cross-validation estimates from small public research datasets. They are not external prospective validation, are not validated for Sarv catalysts, and must not be interpreted as plant performance guarantees. Sarv operational integration remains blocked pending authorized plant data and domain-specific validation.
+
+
+## تکمیل نقشه داده برای ۹ ماژول — ۲۰۲۶-۱۲-۱۹
+
+این بخش وضعیت جاری را روشن می‌کند؛ «شناسایی منبع» به معنی دانلود، پاک‌سازی، آموزش یا اعتبارسنجی آن نیست.
+
+| ماژول | داده/منبع واقعی مرتبط شناسایی‌شده | وضعیت جانمایی در مخزن | شکاف باقی‌مانده |
+|---|---|---|---|
+| ۱. دوقلوی دیجیتال | CatTestHub: بیش از ۲۵۰ داده آزمایشی، ۲۴ کاتالیست و ۳ واکنش، همراه اطلاعات مواد و شرایط واکنش | فقط منبع بنچمارک؛ ingest نشده | داده هم‌زمان کاتالیست/خوراک/راکتور/خروجی برای دامنه هدف و اعتبارسنجی کور |
+| ۲. پیش‌بینی عملکرد | ETH higher-alcohols و benzene→cyclohexene | هر دو فایل و مدل‌های پژوهشی در مخزن؛ دامنه واکنش محدود | داده آزمایشگاهی و عملیاتی کاتالیست‌های سرو؛ انتقال دامنه تأیید نشده |
+| ۳. غیرفعال‌شدن و RUL | داده زمان‌مند آزمایش سنتز متانول در راکتور Berty؛ گزارش داده‌های long-time-on-stream | منبع شناسایی شده؛ ingest و ممیزی نشده | تاریخچه چندچرخه‌ای و طولانی از خانواده کاتالیست هدف، تعویض/احیا و برچسب RUL |
+| ۴. بهینه‌سازی | مجموعه پژوهشی WGS با ۸٬۷۱۵ رکورد گزارش‌شده در مقاله ۲۰۲۶ | منبع شناسایی شده؛ فایل خام/مجوز هنوز بررسی نشده | قیود مصوب فرایند، انرژی/خوراک/محصول و آزمون replay یا shadow روی داده هدف |
+| ۵. تحقیق و توسعه | ETH higher-alcohols؛ ۱۳۵ ردیف اندازه‌گیری‌شده و مدل Ridge پژوهشی | فایل و مدل پژوهشی در مخزن | داده طراحی آزمایش و نتایج آزمایشگاهی واقعی سرو؛ اعتبارسنجی prospective |
+| ۶. کنترل کیفیت ساخت | RWGS XRD و SEM-EDS؛ داده مشخصه‌یابی Pd شامل BET/TGA/XPS/SEM/TEM | منابع شناسایی شده؛ ingest نشده | داده بچ تولیدی با برچسب قبول/رد و اندازه‌گیری‌های QC و آزمون مستقل بچ |
+| ۷. احیا و جایگزینی | داده/جداول آزمایشگاهی fresh/spent/regenerated با XRF، BET و فعالیت | منبع شناسایی شده؛ داده ساختاریافته هنوز ingest نشده | سوابق واقعی هزینه، توقف، احیا و بازیابی فعالیت کاتالیست هدف |
+| ۸. پایش واحد مشتری | منبع عمومی نمی‌تواند جایگزین تله‌متری زنده مشتری شود | هیچ Historian/DCS/LIMS متصل نیست | داده مجاز مشتری، فرهنگ تگ، timestamp و آزمون read-only در محیط مرتبط |
+| ۹. هوشمندی فنی و اقتصادی | داده عمومی قابل تطبیق با ساختار هزینه واقعی سرو احراز نشد | محاسبات فعلی صرفاً شاخص شبیه‌سازی‌اند | داده مالی/تولیدی واقعی و تأیید واحد مالی و فرایند |
+
+### منابع جدید شناسایی‌شده
+
+- CatTestHub، بنچمارک آزمایشی کاتالیز ناهمگن: https://www.sciencedirect.com/science/article/pii/S0021951724006158
+- داده زمان‌مند سنتز متانول در راکتور Berty: https://b2find.eudat.eu/dataset/3bf1f6b9-856f-54b0-b7ec-627a04fde32e
+- مجموعه داده WGS با ۸٬۷۱۵ رکورد گزارش‌شده: https://www.sciencedirect.com/science/article/pii/S1226086X2600345X
+- مشخصه‌یابی کاتالیست‌های RWGS: https://zenodo.org/records/13474908
+- مشخصه‌یابی کاتالیست Pd/کربن فعال: https://data.mendeley.com/datasets/v38nbb9rtp/3
+- داده fresh/spent/regenerated و تحلیل XRF/BET در احیای کاتالیست: https://pmc.ncbi.nlm.nih.gov/articles/PMC7301543/
+- داده‌های زمان‌روی‌جریان و گذراهای کاتالیز: https://www.sciencedirect.com/science/article/abs/pii/S0021951725000405
+
+**قاعده بلوغ:** در تاریخ این ثبت، هیچ‌یک از ۹ ماژول شواهد کامل TRL 5 ندارد. وجود داده عمومی یا مدل پژوهشی به‌تنهایی کافی نیست. ماژول‌های ۲ و ۵ داده و مدل پژوهشی ingestشده دارند؛ منابع دیگر هنوز فقط شناسایی شده‌اند، مگر آنکه وضعیت ingest در این سند صریحاً تغییر کند. ماژول‌های ۸ و ۹ به داده مشتری/مالی واقعی نیاز دارند و با دیتاست عمومی قابل جایگزینی نیستند.
