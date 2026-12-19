@@ -710,7 +710,7 @@ function ResearchModels() {
           <article className="card module" key={target}>
             <div className="index">هدف پژوهشی — درصد</div>
             <h3>{TARGET_FA[target] || target}</h3>
-            <p>وضعیت مدل: <Pill kind={item.selected_model ? "low" : "watch"}>{item.selected_model || "بهبود معتبر نسبت به خط مبنا ندارد"}</Pill></p>
+            <p>وضعیت مدل: <Pill kind={item.selected_model ? "low" : "watch"}>{MODEL_FA[item.selected_model] || item.selected_model || "بهبود معتبر نسبت به خط مبنا ندارد"}</Pill></p>
             <p>بهبود RMSE نسبت به خط مبنا: {(item.candidate_rmse_gain_vs_baseline * 100).toFixed(2)}٪ | فولدهای بهتر: {fa(item.folds_better_than_baseline)} از ۵</p>
             <p>تعداد نمونه: {fa(item.n)}</p>
             {Object.entries(item.models).map(([name, result]) => (
@@ -747,7 +747,7 @@ function EthResearchModels() {
         <p>رکورد کامل: {fa(data.complete_measured_records_used)} | گروه‌های کمپین: {fa(data.campaign_groups.length)} | ردیف خالی: {fa(data.blank_rows_skipped)}</p>
         <p>هدف: {data.target}</p>
         <p>اعتبارسنجی: {data.validation}</p>
-        <p>مدل منتخب: <Pill kind={data.selected_model ? "low" : "watch"}>{data.selected_model || "بهبود معتبر نسبت به خط مبنا ندارد"}</Pill></p>
+        <p>مدل منتخب: <Pill kind={data.selected_model ? "low" : "watch"}>{MODEL_FA[data.selected_model] || data.selected_model || "بهبود معتبر نسبت به خط مبنا ندارد"}</Pill></p>
         <p>بهبود RMSE نسبت به خط مبنا: {(data.candidate_rmse_gain_vs_baseline * 100).toFixed(2)}٪ | فولدهای بهتر: {fa(data.folds_better_than_baseline)} از ۵</p>
       </div>
       <div className="card stack">
