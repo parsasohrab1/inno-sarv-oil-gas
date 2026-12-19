@@ -83,6 +83,8 @@ def main():
     model_names = ["dummy_median", "extra_trees", "random_forest"]
     results, best_models = {}, {}
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    for old_model in MODEL_DIR.glob("*.joblib"):
+        old_model.unlink()
 
     for target in TARGETS:
         y = np.asarray([float(r[target]) for r in records], dtype=float)
@@ -109,15 +111,36 @@ def main():
                 "out_of_reference_cv": overall,
                 "folds": folds,
             }
+        baseline = target_result["models"]["dummy_median"]
         candidate_names = ["extra_trees", "random_forest"]
         best = min(candidate_names, key=lambda n: target_result["models"][n]["out_of_reference_cv"]["rmse"])
-        final_model = build_pipeline(best, numeric, categorical)
-        final_model.fit(X, y)
-        model_path = MODEL_DIR / (target.lower().replace(" (%)", "").replace(" ", "_") + ".joblib")
-        joblib.dump(final_model, model_path)
-        target_result["selected_model"] = best
-        target_result["final_model_file"] = str(model_path.relative_to(ROOT))
-        best_models[target] = best
+        best_result = target_result["models"][best]
+        baseline_rmse = baseline["out_of_reference_cv"]["rmse"]
+        candidate_rmse = best_result["out_of_reference_cv"]["rmse"]
+        relative_rmse_gain = (baseline_rmse - candidate_rmse) / baseline_rmse if baseline_rmse else 0.0
+        baseline_folds = {fold["fold"]: fold["rmse"] for fold in baseline["folds"]}
+        folds_better = sum(
+            1 for fold in best_result["folds"]
+            if fold["rmse"] < baseline_folds.get(fold["fold"], float("inf"))
+        )
+        accepted = relative_rmse_gain >= 0.05 and folds_better >= 3 and best_result["out_of_reference_cv"]["r2"] > 0
+        target_result["baseline_rmse"] = baseline_rmse
+        target_result["candidate_rmse_gain_vs_baseline"] = relative_rmse_gain
+        target_result["folds_better_than_baseline"] = folds_better
+        target_result["acceptance_rule"] = "at least 5% pooled RMSE improvement, better RMSE in at least 3/5 folds, and positive pooled R2"
+        if accepted:
+            final_model = build_pipeline(best, numeric, categorical)
+            final_model.fit(X, y)
+            model_path = MODEL_DIR / (target.lower().replace(" (%)", "").replace(" ", "_") + ".joblib")
+            joblib.dump(final_model, model_path)
+            target_result["selected_model"] = best
+            target_result["model_status"] = "accepted_research_model"
+            target_result["final_model_file"] = str(model_path.relative_to(ROOT))
+            best_models[target] = best
+        else:
+            target_result["selected_model"] = None
+            target_result["model_status"] = "baseline_only_no_accepted_predictive_gain"
+            target_result["final_model_file"] = None
         results[target] = target_result
 
     report = {
@@ -134,8 +157,10 @@ def main():
         "features": {"numeric": numeric, "categorical": categorical},
         "targets": results,
         "model_artifacts": [str(p.relative_to(ROOT)) for p in sorted(MODEL_DIR.glob("*.joblib"))],
+        "model_acceptance_policy": "A model is saved only when it improves pooled grouped-CV RMSE by at least 5%, beats baseline RMSE in at least 3 of 5 folds, and has positive pooled R2.",
         "limitations": [
             "Only six reference groups are available; metrics have high sampling uncertainty.",
+            "Targets that fail the predeclared acceptance rule remain baseline-only; no predictive model artifact is retained for them.",
             "Exact duplicates were removed; near-duplicates and repeated experimental conditions require scientific review.",
             "Model selection uses grouped out-of-reference RMSE; reported scores are internal research estimates, not external validation.",
             "No transfer to other catalyst chemistries or Sarv plant operation is authorized."
