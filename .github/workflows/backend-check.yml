@@ -31,5 +31,11 @@ jobs:
           missing = required - paths
           if missing:
               raise SystemExit(f"Missing API routes: {sorted(missing)}")
-          print("API route smoke check passed:", ", ".join(sorted(required)))
+          from cmai.public_datasets import list_datasets
+          dataset_ids = {item["id"] for item in list_datasets()["datasets"]}
+          expected_datasets = {"eth-higher-alcohols", "benzene-cyclohexene", "rwgs-characterization", "scr-regeneration-case-study"}
+          missing_datasets = expected_datasets - dataset_ids
+          if missing_datasets:
+              raise SystemExit(f"Missing dataset registry entries: {sorted(missing_datasets)}")
+          print("API routes and all four ingested public dataset entries passed.")
           PY
