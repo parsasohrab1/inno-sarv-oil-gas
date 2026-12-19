@@ -1,0 +1,280 @@
+{
+  "generated_at": "2026-12-19T08:39:02.959810+00:00",
+  "dataset": "eth_full_catalytic_performance.xlsx",
+  "scope": "higher-alcohol synthesis only",
+  "warning": "Research-only public catalyst dataset; not validated for Sarv catalysts or plant operations.",
+  "raw_nonblank_records": 135,
+  "blank_rows_skipped": 25,
+  "exact_duplicate_rows_removed": 0,
+  "complete_measured_records_used": 135,
+  "campaign_groups": [
+    "Phase 1",
+    "Phase 1 seed",
+    "Phase 2",
+    "Phase 2 seed",
+    "Phase 3"
+  ],
+  "validation": "GroupKFold; entire workbook campaign sheets held out",
+  "features": [
+    "Actual composition (XRF) — Zr",
+    "Actual composition (XRF) — Cu",
+    "Actual composition (XRF) — Co",
+    "Actual composition (XRF) — Fe",
+    "Actual reaction conditions — T [°C]",
+    "Actual reaction conditions — H2/CO",
+    "Actual reaction conditions — GHSV [cm3/(h*gcat)]"
+  ],
+  "target": "Measured activity — STYHA [mg/(h*gcat)]",
+  "unit": "mg/(h*gcat)",
+  "models": {
+    "dummy_median": {
+      "out_of_campaign_cv": {
+        "mae": 242.9195480564938,
+        "rmse": 314.5296770118173,
+        "r2": -0.3507502911287903
+      },
+      "folds": [
+        {
+          "mae": 434.62403215128546,
+          "rmse": 491.5188507339097,
+          "r2": -3.2197113189484634,
+          "fold": 1,
+          "held_out_campaign": [
+            "Phase 2"
+          ],
+          "n_test": 36
+        },
+        {
+          "mae": 203.06277004546385,
+          "rmse": 225.6812618508927,
+          "r2": -4.25205508204053,
+          "fold": 2,
+          "held_out_campaign": [
+            "Phase 1 seed"
+          ],
+          "n_test": 31
+        },
+        {
+          "mae": 121.1495890274736,
+          "rmse": 157.22915346691093,
+          "r2": -0.7039482269351487,
+          "fold": 3,
+          "held_out_campaign": [
+            "Phase 1"
+          ],
+          "n_test": 30
+        },
+        {
+          "mae": 129.20345741958357,
+          "rmse": 149.86632763407232,
+          "r2": -0.43129881844666307,
+          "fold": 4,
+          "held_out_campaign": [
+            "Phase 2 seed"
+          ],
+          "n_test": 20
+        },
+        {
+          "mae": 257.4539521975073,
+          "rmse": 323.9010715871172,
+          "r2": -0.7880867992460288,
+          "fold": 5,
+          "held_out_campaign": [
+            "Phase 3"
+          ],
+          "n_test": 18
+        }
+      ]
+    },
+    "extra_trees": {
+      "out_of_campaign_cv": {
+        "mae": 131.78565494304812,
+        "rmse": 183.62823775415646,
+        "r2": 0.5396048449831261
+      },
+      "folds": [
+        {
+          "mae": 215.7829679477032,
+          "rmse": 257.4527789398071,
+          "r2": -0.1577040473808744,
+          "fold": 1,
+          "held_out_campaign": [
+            "Phase 2"
+          ],
+          "n_test": 36
+        },
+        {
+          "mae": 59.902311905873475,
+          "rmse": 73.43802234931125,
+          "r2": 0.4438650161536367,
+          "fold": 2,
+          "held_out_campaign": [
+            "Phase 1 seed"
+          ],
+          "n_test": 31
+        },
+        {
+          "mae": 52.44566708391359,
+          "rmse": 59.23207204687833,
+          "r2": 0.7581733869643998,
+          "fold": 3,
+          "held_out_campaign": [
+            "Phase 1"
+          ],
+          "n_test": 30
+        },
+        {
+          "mae": 96.28495965951859,
+          "rmse": 113.94887049753027,
+          "r2": 0.17254910253869205,
+          "fold": 4,
+          "held_out_campaign": [
+            "Phase 2 seed"
+          ],
+          "n_test": 20
+        },
+        {
+          "mae": 259.26864980024015,
+          "rmse": 301.2780570917903,
+          "r2": -0.5470303406577925,
+          "fold": 5,
+          "held_out_campaign": [
+            "Phase 3"
+          ],
+          "n_test": 18
+        }
+      ]
+    },
+    "random_forest": {
+      "out_of_campaign_cv": {
+        "mae": 144.98684863984127,
+        "rmse": 202.37502415105044,
+        "r2": 0.44080196189668697
+      },
+      "folds": [
+        {
+          "mae": 240.81306330732573,
+          "rmse": 285.17357673323033,
+          "r2": -0.4204336400538291,
+          "fold": 1,
+          "held_out_campaign": [
+            "Phase 2"
+          ],
+          "n_test": 36
+        },
+        {
+          "mae": 61.668319050487234,
+          "rmse": 77.58114590033433,
+          "r2": 0.37934444134158607,
+          "fold": 2,
+          "held_out_campaign": [
+            "Phase 1 seed"
+          ],
+          "n_test": 31
+        },
+        {
+          "mae": 58.87230257020955,
+          "rmse": 67.55298185521882,
+          "r2": 0.6854575316394007,
+          "fold": 3,
+          "held_out_campaign": [
+            "Phase 1"
+          ],
+          "n_test": 30
+        },
+        {
+          "mae": 104.45032432209946,
+          "rmse": 126.45878793096018,
+          "r2": -0.019108002457162376,
+          "fold": 4,
+          "held_out_campaign": [
+            "Phase 2 seed"
+          ],
+          "n_test": 20
+        },
+        {
+          "mae": 285.39226851119247,
+          "rmse": 329.8170707640019,
+          "r2": -0.8540015281343023,
+          "fold": 5,
+          "held_out_campaign": [
+            "Phase 3"
+          ],
+          "n_test": 18
+        }
+      ]
+    },
+    "ridge": {
+      "out_of_campaign_cv": {
+        "mae": 112.55098290683648,
+        "rmse": 150.73533015179515,
+        "r2": 0.6897713343366387
+      },
+      "folds": [
+        {
+          "mae": 151.40660635375548,
+          "rmse": 183.13042483881915,
+          "r2": 0.41423503924767857,
+          "fold": 1,
+          "held_out_campaign": [
+            "Phase 2"
+          ],
+          "n_test": 36
+        },
+        {
+          "mae": 85.90743243156427,
+          "rmse": 105.59886944324104,
+          "r2": -0.1498913487514999,
+          "fold": 2,
+          "held_out_campaign": [
+            "Phase 1 seed"
+          ],
+          "n_test": 31
+        },
+        {
+          "mae": 47.51729619329094,
+          "rmse": 57.17970844873382,
+          "r2": 0.774641410444327,
+          "fold": 3,
+          "held_out_campaign": [
+            "Phase 1"
+          ],
+          "n_test": 30
+        },
+        {
+          "mae": 75.13851256152557,
+          "rmse": 93.40924347131582,
+          "r2": 0.44396530465772466,
+          "fold": 4,
+          "held_out_campaign": [
+            "Phase 2 seed"
+          ],
+          "n_test": 20
+        },
+        {
+          "mae": 230.68474007111095,
+          "rmse": 262.65257067424693,
+          "r2": -0.1757828975413398,
+          "fold": 5,
+          "held_out_campaign": [
+            "Phase 3"
+          ],
+          "n_test": 18
+        }
+      ]
+    }
+  },
+  "baseline_rmse": 314.5296770118173,
+  "candidate_rmse_gain_vs_baseline": 0.5207595938677296,
+  "folds_better_than_baseline": 5,
+  "acceptance_rule": "at least 5% pooled RMSE improvement, better RMSE in at least 3/5 campaign folds, and positive pooled R2",
+  "selected_model": "ridge",
+  "model_status": "accepted_research_model",
+  "model_file": "models/public_research/eth_higher_alcohols/styha.joblib",
+  "limitations": [
+    "Only five campaign sheets are available; fold estimates have high uncertainty.",
+    "Campaign-sheet grouping is a conservative proxy for experiment grouping, not external prospective validation.",
+    "Predicted/suggested composition and acquisition-function fields are excluded to avoid target leakage.",
+    "No transfer to other catalyst chemistries or Sarv plant operation is authorized."
+  ]
+}
