@@ -720,7 +720,7 @@ function ResearchModels() {
       <div className="notice">
         محدودیت: فقط شش گروه مرجع در مجموعه داده وجود دارد؛ بنابراین عدم‌قطعیت ارزیابی بالاست. این نتایج برآورد پژوهشی داخلی‌اند، نه اعتبارسنجی مستقل یا تضمین تعمیم به واحد صنعتی.
       </div>
-      <p><a href="/reports/benzene_cyclohexene_model_evaluation.json" target="_blank" rel="noreferrer">گزارش کامل ارزیابی مدل‌ها</a></p>
+      <p><a href="https://github.com/parsasohrab1/inno-sarv-oil-gas/blob/main/reports/benzene_cyclohexene_model_evaluation.json" target="_blank" rel="noreferrer">گزارش کامل ارزیابی مدل‌ها در GitHub</a></p>
     </div>
   );
 }
