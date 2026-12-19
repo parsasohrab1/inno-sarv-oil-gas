@@ -1,6 +1,7 @@
 """دریافت و ثبت داده‌های عمومی کاتالیست با منشأ و دامنه کاربرد مستقل."""
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import urllib.request
@@ -97,6 +98,54 @@ def list_datasets():
             "status": "downloaded" if path.is_file() else "not_downloaded",
         })
         result.append(entry)
+    # Supplemental datasets are ingested by dedicated, checksum-verified workflows
+    # or manually transcribed from an openly accessible paper; they are not XLSX.
+    rwgs_dir = DATA_DIR / "rwgs_characterization"
+    rwgs_manifest_path = rwgs_dir / "manifest.json"
+    if rwgs_manifest_path.is_file():
+        try:
+            manifest = json.loads(rwgs_manifest_path.read_text(encoding="utf-8"))
+            files = manifest.get("files", [])
+            all_present = bool(files) and all((rwgs_dir / item["filename"]).is_file() for item in files)
+            result.append({
+                "id": "rwgs-characterization",
+                "title": "مشخصه‌یابی کاتالیست‌های RWGS — XRD و SEM-EDS",
+                "kind": "داده مشخصه‌یابی آزمایشگاهی",
+                "domain": "کاتالیست‌های تبدیل معکوس گاز آب (RWGS)؛ داده ساختاری و تصویری، نه برچسب عملکرد صنعتی",
+                "target_use": "پژوهش مشخصه‌یابی مواد و توسعه خط لوله تحلیل تصاویر/الگوها؛ بدون ادعای کنترل کیفیت بچ تولیدی",
+                "source": manifest.get("source", "https://zenodo.org/records/13474908"),
+                "license": manifest.get("license", "CC-BY-4.0"),
+                "citation": "Zenodo record 13474908, Characterization datasets of RWGS catalysts",
+                "downloaded": all_present,
+                "bytes": sum(item.get("bytes", 0) for item in files),
+                "downloaded_at": manifest.get("downloaded_at"),
+                "inspection": None,
+                "status": "downloaded" if all_present else "incomplete",
+                "files": files,
+            })
+        except (ValueError, OSError, KeyError):
+            pass
+
+    regeneration_csv = DATA_DIR / "scr_regeneration_case_study.csv"
+    if regeneration_csv.is_file():
+        with regeneration_csv.open("r", encoding="utf-8-sig", newline="") as stream:
+            row_count = sum(1 for _ in csv.DictReader(stream))
+        result.append({
+            "id": "scr-regeneration-case-study",
+            "title": "مطالعه موردی احیای کاتالیست SCR",
+            "kind": "داده آزمایشگاهی استخراج‌شده از مقاله",
+            "domain": "کاتالیست SCR مسموم‌شده با Pb/As/فلزات قلیایی؛ شش وضعیت مرجع عملکرد و ترکیب اکسیدی",
+            "target_use": "بنچمارک پژوهشی غیرتجاری برای مقایسه کاتالیست تازه/غیرفعال/احیاشده؛ نه مدل عمومی احیا",
+            "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7301543/",
+            "license": "محدود به استفاده غیرتجاری طبق مجوز اعلام‌شده مقاله؛ استفاده تجاری نیازمند بررسی/اجازه",
+            "citation": "Li et al., ACS Omega (2020), DOI: 10.1021/acsomega.0c01283, Tables 2–3",
+            "downloaded": True,
+            "bytes": regeneration_csv.stat().st_size,
+            "downloaded_at": None,
+            "inspection": {"total_data_rows_across_sheets": row_count},
+            "status": "downloaded",
+        })
+
     return {
         "datasets": result,
         "directory": "data/public_datasets/",
