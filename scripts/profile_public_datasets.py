@@ -29,19 +29,29 @@ def profile(path: Path) -> dict:
                 break
         if not preview:
             continue
-        header = preview[0]
-        headers = [str(v).strip() if v is not None else f"column_{i+1}" for i, v in enumerate(header)]
+        is_eth = path.name.startswith("eth_")
+        if is_eth and len(preview) > 1:
+            top, sub = preview[0], preview[1]
+            headers = []
+            parent = None
+            for i in range(max(len(top), len(sub))):
+                top_value = top[i] if i < len(top) else None
+                sub_value = sub[i] if i < len(sub) else None
+                if top_value is not None and str(top_value).strip():
+                    parent = str(top_value).strip()
+                if sub_value is not None and str(sub_value).strip():
+                    label = f"{parent} — {str(sub_value).strip()}" if parent else str(sub_value).strip()
+                else:
+                    label = str(top_value).strip() if top_value is not None and str(top_value).strip() else f"column_{i+1}"
+                headers.append(label)
+            first_data_rows = list(preview[2:])
+        else:
+            headers = [str(v).strip() if v is not None else f"column_{i+1}" for i, v in enumerate(preview[0])]
+            first_data_rows = list(preview[1:])
         stats = [{"name": h, "non_empty": 0, "numeric": 0, "text": 0, "unique_preview": []} for h in headers]
         seen = [set() for _ in headers]
         n = blank = duplicates = 0
         fingerprints = set()
-        # A leading "Seed" row in ETH sheets is a second header/metadata row,
-        # not a measured catalyst experiment. Preserve it in preview and exclude it.
-        first_data_rows = list(preview[1:])
-        if path.name.startswith("eth_") and first_data_rows:
-            first = first_data_rows[0]
-            if first and any(isinstance(v, str) and v.strip().lower() == "seed" for v in first[:2]):
-                first_data_rows = first_data_rows[1:]
         def consume(row):
             nonlocal n, blank, duplicates
             if not any(v is not None for v in row):
@@ -75,7 +85,7 @@ def profile(path: Path) -> dict:
             "duplicate_rows": duplicates, "blank_rows": blank,
             "columns_profile": stats,
             "first_rows_preview": [[_cell(v) for v in row] for row in preview],
-            "header_review": "manual_review_required_for_multilevel_headers" if path.name.startswith("eth_") else "single_header_row"
+            "header_review": "two_row_header_merged; verify domain labels before modeling" if is_eth else "single_header_row"
         })
     wb.close()
     return result
