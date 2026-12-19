@@ -668,7 +668,7 @@ function PublicDatasets() {
             <h3>{item.title}</h3>
             <p>{item.domain}</p>
             <p>وضعیت: <Pill kind={item.downloaded ? "low" : "watch"}>{item.downloaded ? "دانلود شده" : "هنوز دانلود نشده"}</Pill></p>
-            <p>تعداد ردیف‌های داده: {item.inspection ? fa(item.inspection.total_data_rows_across_sheets) : "پس از دانلود مشخص می‌شود"}</p>
+            <p>تعداد ردیف‌های داده: {item.inspection ? fa(item.inspection.total_data_rows_across_sheets) : item.files ? `${fa(item.files.length)} فایل خام` : "پس از دریافت مشخص می‌شود"}</p>
             <p>حجم: {item.bytes ? fa(item.bytes) + " بایت" : "—"}</p>
             <p>آخرین دریافت: {item.downloaded_at ? new Date(item.downloaded_at).toLocaleString("fa-IR") : "—"}</p>
             <p>کاربرد مجاز مدل‌سازی: {item.target_use}</p>
