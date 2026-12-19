@@ -201,3 +201,7 @@ tr.clickable:hover { background: #fff6ec; }
 .live-banner { padding: 10px 12px; background: #f8efd8; border: 1px solid #e6d5aa; margin-bottom: 14px; font-size: 13px; }
 .live-error { background: #f8e4e2; border-color: #edc9c5; color: #9d2c2c; }
 @media (max-width: 980px) { .live-grid { grid-template-columns: 1fr; } }
+
+.dataset-card { min-width: 0; }
+.dataset-card p { overflow-wrap: anywhere; }
+button:disabled { opacity: .6; cursor: wait; }
