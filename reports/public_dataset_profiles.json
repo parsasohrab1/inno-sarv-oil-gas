@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T08:32:41.823153+00:00",
+  "generated_at": "2026-12-19T08:34:52.812036+00:00",
   "purpose": "schema and data-quality profiling only; not model validation",
   "datasets": [
     {
@@ -568,7 +568,7 @@
       "sheets": [
         {
           "name": "Phase 1 seed",
-          "rows": 32,
+          "rows": 31,
           "columns": 37,
           "duplicate_rows": 0,
           "blank_rows": 0,
@@ -581,7 +581,7 @@
               "unique_preview": [
                 "Seed"
               ],
-              "missing": 31
+              "missing": 30
             },
             {
               "name": "Exp",
@@ -600,14 +600,15 @@
                 "17",
                 "18"
               ],
-              "missing": 1
+              "missing": 0
             },
             {
-              "name": "Actual composition (XRF)",
-              "non_empty": 32,
+              "name": "Actual composition (XRF) — Zr",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
+                "0.064",
                 "0.10400000000000001",
                 "0.109",
                 "0.113",
@@ -616,16 +617,15 @@
                 "0.11699999999999999",
                 "0.11800000000000001",
                 "0.11900000000000001",
-                "0.121",
-                "0.122"
+                "0.121"
               ],
               "missing": 0
             },
             {
-              "name": "column_4",
-              "non_empty": 32,
+              "name": "Actual composition (XRF) — Cu",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.16399999999999998",
@@ -641,29 +641,29 @@
               "missing": 0
             },
             {
-              "name": "column_5",
-              "non_empty": 32,
+              "name": "Actual composition (XRF) — Co",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.102",
+                "0.12",
                 "0.172",
                 "0.177",
                 "0.185",
                 "0.2",
                 "0.22",
                 "0.265",
-                "0.31",
-                "0.315"
+                "0.31"
               ],
               "missing": 0
             },
             {
-              "name": "column_6",
-              "non_empty": 32,
+              "name": "Actual composition (XRF) — Fe",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.162",
@@ -671,51 +671,48 @@
                 "0.268",
                 "0.29100000000000004",
                 "0.423",
+                "0.442",
                 "0.446",
                 "0.544",
-                "0.57",
-                "0.621"
+                "0.57"
               ],
               "missing": 0
             },
             {
-              "name": "Actual reaction conditions",
-              "non_empty": 32,
+              "name": "Actual reaction conditions — T [°C]",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
-                "260",
-                "T [°C]"
+                "260"
               ],
               "missing": 0
             },
             {
-              "name": "column_8",
-              "non_empty": 32,
+              "name": "Actual reaction conditions — H2/CO",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
-                "2",
-                "H2/CO"
+                "2"
               ],
               "missing": 0
             },
             {
-              "name": "column_9",
-              "non_empty": 32,
+              "name": "Actual reaction conditions — GHSV [cm3/(h*gcat)]",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
-                "24000",
-                "GHSV [cm3/(h*gcat)]"
+                "24000"
               ],
               "missing": 0
             },
             {
-              "name": "Measured activity",
-              "non_empty": 32,
+              "name": "Measured activity — STYHA [mg/(h*gcat)]",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "134.09232664932793",
@@ -731,10 +728,10 @@
               "missing": 0
             },
             {
-              "name": "column_11",
-              "non_empty": 32,
+              "name": "Measured activity — XCO",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.002140610876882517",
                 "0.10326930061743955",
@@ -745,15 +742,15 @@
                 "0.1545339023637053",
                 "0.18365361789501666",
                 "0.3035831488304696",
-                "0.34218126756069134"
+                "0.33939242252019214"
               ],
               "missing": 0
             },
             {
-              "name": "Measured selectivity",
-              "non_empty": 32,
+              "name": "Measured selectivity — CO2",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.014021174078706898",
                 "0.026235350860207122",
@@ -769,29 +766,29 @@
               "missing": 0
             },
             {
-              "name": "column_13",
-              "non_empty": 32,
+              "name": "Measured selectivity — CH4",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.1425130925577507",
                 "0.14715461003952354",
                 "0.15431310934393844",
+                "0.15640509006160097",
                 "0.16324171385407357",
                 "0.16565883141158463",
                 "0.1682291931683377",
                 "0.19526116311411013",
                 "0.20879499613753408",
-                "0.22154667711512394",
-                "0.22839830301643882"
+                "0.22154667711512394"
               ],
               "missing": 0
             },
             {
-              "name": "column_14",
-              "non_empty": 32,
+              "name": "Measured selectivity — C-",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.012997094786395984",
                 "0.26262491420202344",
@@ -799,18 +796,18 @@
                 "0.2772980382759545",
                 "0.279283636483894",
                 "0.2808290480919618",
+                "0.28776340238957376",
                 "0.2905077004605965",
                 "0.3317837978650097",
-                "0.33219272209391",
-                "0.3396676151682151"
+                "0.33219272209391"
               ],
               "missing": 0
             },
             {
-              "name": "column_15",
-              "non_empty": 32,
+              "name": "Measured selectivity — C=",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.017164119331146983",
                 "0.022853078248697832",
@@ -826,10 +823,10 @@
               "missing": 0
             },
             {
-              "name": "column_16",
-              "non_empty": 32,
+              "name": "Measured selectivity — MeOH",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.005105751918190274",
@@ -840,15 +837,15 @@
                 "0.025158795874169484",
                 "0.0260485604721169",
                 "0.029696777983919412",
-                "0.0418104708584409"
+                "0.03891921568075986"
               ],
               "missing": 0
             },
             {
-              "name": "column_17",
-              "non_empty": 32,
+              "name": "Measured selectivity — HA",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.023584630274555318",
@@ -857,74 +854,74 @@
                 "0.07308248119914268",
                 "0.08018548644466372",
                 "0.08211915768531076",
+                "0.08231306121020582",
                 "0.08282386171476584",
-                "0.0829916329242193",
-                "0.08709341487158243"
+                "0.0829916329242193"
               ],
               "missing": 0
             },
             {
-              "name": "→",
-              "non_empty": 32,
+              "name": "→ — C1",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.27100371059624984",
                 "0.3039832940687406",
                 "0.3148699542773924",
+                "0.32524367102564733",
                 "0.344506317033179",
                 "0.34593886971409804",
                 "0.34741660534414676",
                 "0.3559046868840141",
                 "0.3595267600532312",
-                "0.35958635742090034",
-                "0.3740541905023632"
+                "0.35958635742090034"
               ],
               "missing": 0
             },
             {
-              "name": "C-",
-              "non_empty": 32,
+              "name": "C- — C2",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.012997094786395984",
                 "0.04851370111673155",
                 "0.05983779488584471",
                 "0.060814880048596365",
                 "0.06757679874455132",
+                "0.0713216587023639",
                 "0.08290119115466715",
                 "0.08316470781840504",
                 "0.08517871239198926",
-                "0.08883783029165841",
-                "0.08966535023300745"
+                "0.08883783029165841"
               ],
               "missing": 0
             },
             {
-              "name": "column_20",
-              "non_empty": 32,
+              "name": "C- — C3",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.04247848079914438",
+                "0.045916027026058494",
                 "0.056374313468158146",
                 "0.05699043147073392",
                 "0.057809322709991305",
                 "0.0586873858676391",
                 "0.05938464195679879",
                 "0.06180385622542398",
-                "0.06606633972383733",
-                "0.0681945122836756"
+                "0.06606633972383733"
               ],
               "missing": 0
             },
             {
-              "name": "column_21",
-              "non_empty": 32,
+              "name": "C- — C4",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.008796289867184686",
@@ -933,17 +930,17 @@
                 "0.04239937919206821",
                 "0.04251081987386063",
                 "0.04454493341547111",
+                "0.04460431825985359",
                 "0.04497032934468868",
-                "0.04772456310895244",
-                "0.055351310927018"
+                "0.04772456310895244"
               ],
               "missing": 0
             },
             {
-              "name": "column_22",
-              "non_empty": 32,
+              "name": "C- — C5",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.02540139395072306",
@@ -952,17 +949,17 @@
                 "0.029151509047045332",
                 "0.03209473041289741",
                 "0.03632967611272575",
+                "0.037624152455171755",
                 "0.03912520817861324",
-                "0.041862204496688885",
-                "0.041989114346941685"
+                "0.041862204496688885"
               ],
               "missing": 0
             },
             {
-              "name": "column_23",
-              "non_empty": 32,
+              "name": "C- — C6",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.016748234340862377",
@@ -973,15 +970,15 @@
                 "0.025679312933065107",
                 "0.028538801165344446",
                 "0.030559263085557238",
-                "0.03189456743615484"
+                "0.03057295873982424"
               ],
               "missing": 0
             },
             {
-              "name": "column_24",
-              "non_empty": 32,
+              "name": "C- — C7",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.011393797450559712",
@@ -997,10 +994,10 @@
               "missing": 0
             },
             {
-              "name": "column_25",
-              "non_empty": 32,
+              "name": "C- — C8",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.008019762981675586",
@@ -1016,10 +1013,10 @@
               "missing": 0
             },
             {
-              "name": "column_26",
-              "non_empty": 32,
+              "name": "C- — C9+",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.003076071991690543",
@@ -1035,10 +1032,10 @@
               "missing": 0
             },
             {
-              "name": "C=",
-              "non_empty": 32,
+              "name": "C= — C2",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0005425919165441493",
                 "0.002027643875012163",
@@ -1054,10 +1051,10 @@
               "missing": 0
             },
             {
-              "name": "column_28",
-              "non_empty": 32,
+              "name": "C= — C3",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.004610402865797161",
                 "0.010637007447890019",
@@ -1073,10 +1070,10 @@
               "missing": 0
             },
             {
-              "name": "column_29",
-              "non_empty": 32,
+              "name": "C= — C4",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0044604428485679835",
@@ -1092,10 +1089,10 @@
               "missing": 0
             },
             {
-              "name": "column_30",
-              "non_empty": 32,
+              "name": "C= — C5",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.004090796505353644",
@@ -1111,10 +1108,10 @@
               "missing": 0
             },
             {
-              "name": "column_31",
-              "non_empty": 32,
+              "name": "C= — C6",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.002252296548940478",
@@ -1130,29 +1127,29 @@
               "missing": 0
             },
             {
-              "name": "column_32",
-              "non_empty": 32,
+              "name": "C= — C7",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0021223312950502168",
                 "0.0023380410550693643",
                 "0.0028530183244504293",
+                "0.0031765823492760207",
                 "0.003467339503606732",
                 "0.003933922460195556",
                 "0.004069342841727377",
                 "0.004207127780836933",
-                "0.004294547331915496",
-                "0.0048182512464341595"
+                "0.004294547331915496"
               ],
               "missing": 0
             },
             {
-              "name": "column_33",
-              "non_empty": 32,
+              "name": "C= — C8+",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0014020148226524184",
@@ -1168,10 +1165,10 @@
               "missing": 0
             },
             {
-              "name": "HA",
-              "non_empty": 32,
+              "name": "HA — C2",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.011606755284031876",
@@ -1187,10 +1184,10 @@
               "missing": 0
             },
             {
-              "name": "column_35",
-              "non_empty": 32,
+              "name": "HA — C3",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.005961061370787858",
@@ -1206,29 +1203,29 @@
               "missing": 0
             },
             {
-              "name": "column_36",
-              "non_empty": 32,
+              "name": "HA — C4",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.003896959396894342",
                 "0.004055912950810348",
+                "0.005316889223570396",
                 "0.006908410145695537",
                 "0.007161179506901586",
                 "0.007863493693379436",
                 "0.008053279895276648",
                 "0.008130830391372471",
-                "0.008689680674771966",
-                "0.010071106497228359"
+                "0.008689680674771966"
               ],
               "missing": 0
             },
             {
-              "name": "column_37",
-              "non_empty": 32,
+              "name": "HA — C5+",
+              "non_empty": 31,
               "numeric": 31,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.001241065724083796",
@@ -1238,8 +1235,8 @@
                 "0.003309266363974035",
                 "0.0035705050030304885",
                 "0.0039029079919723065",
-                "0.005362271364369836",
-                "0.005634448161093094"
+                "0.004918566987414628",
+                "0.005362271364369836"
               ],
               "missing": 0
             }
@@ -1402,11 +1399,11 @@
               0.006442564630788124
             ]
           ],
-          "header_review": "manual_review_required_for_multilevel_headers"
+          "header_review": "two_row_header_merged; verify domain labels before modeling"
         },
         {
           "name": "Phase 1",
-          "rows": 31,
+          "rows": 30,
           "columns": 43,
           "duplicate_rows": 0,
           "blank_rows": 0,
@@ -1423,7 +1420,7 @@
                 "Cycle 4",
                 "Cycle 5"
               ],
-              "missing": 26
+              "missing": 25
             },
             {
               "name": "Exp",
@@ -1438,13 +1435,13 @@
                 "5",
                 "6"
               ],
-              "missing": 1
+              "missing": 0
             },
             {
-              "name": "Suggested composition",
-              "non_empty": 31,
+              "name": "Suggested composition — Zr",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05",
                 "0.07",
@@ -1460,10 +1457,10 @@
               "missing": 0
             },
             {
-              "name": "column_4",
-              "non_empty": 31,
+              "name": "Suggested composition — Cu",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05",
                 "0.072",
@@ -1479,29 +1476,29 @@
               "missing": 0
             },
             {
-              "name": "column_5",
-              "non_empty": 31,
+              "name": "Suggested composition — Co",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05",
                 "0.073",
                 "0.1",
                 "0.11",
                 "0.12",
+                "0.126",
                 "0.148",
                 "0.15",
                 "0.161",
-                "0.171",
-                "0.174"
+                "0.171"
               ],
               "missing": 0
             },
             {
-              "name": "column_6",
-              "non_empty": 31,
+              "name": "Suggested composition — Fe",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05",
                 "0.21",
@@ -1517,10 +1514,10 @@
               "missing": 0
             },
             {
-              "name": "Predicted STY",
-              "non_empty": 31,
+              "name": "Predicted STY — STYHA [mg/(h*gcat)]",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "105.304",
                 "133.01",
@@ -1544,13 +1541,13 @@
                 "EI",
                 "PV"
               ],
-              "missing": 21
+              "missing": 20
             },
             {
-              "name": "Actual composition (XRF)",
-              "non_empty": 31,
+              "name": "Actual composition (XRF) — Zr",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.051380669999999996",
                 "0.07538944",
@@ -1560,54 +1557,54 @@
                 "0.101",
                 "0.10739945",
                 "0.1077496",
-                "0.117",
-                "0.128"
+                "0.1098723",
+                "0.117"
               ],
               "missing": 0
             },
             {
-              "name": "column_10",
-              "non_empty": 31,
+              "name": "Actual composition (XRF) — Cu",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05017676",
                 "0.050839964999999994",
+                "0.051249715",
                 "0.05240792000000001",
                 "0.0559162",
                 "0.05599201499999999",
                 "0.057397515",
                 "0.07431673500000001",
                 "0.099045755",
-                "0.10231284500000001",
-                "0.107"
+                "0.10231284500000001"
               ],
               "missing": 0
             },
             {
-              "name": "column_11",
-              "non_empty": 31,
+              "name": "Actual composition (XRF) — Co",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.04950895",
                 "0.05435974",
                 "0.05458767",
+                "0.056565455",
                 "0.056604695",
                 "0.06055321",
                 "0.104",
                 "0.11668064999999998",
                 "0.1289884",
-                "0.161",
-                "0.183033"
+                "0.161"
               ],
               "missing": 0
             },
             {
-              "name": "column_12",
-              "non_empty": 31,
+              "name": "Actual composition (XRF) — Fe",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.048462725",
                 "0.052002305",
@@ -1623,43 +1620,40 @@
               "missing": 0
             },
             {
-              "name": "Actual reaction conditions",
-              "non_empty": 31,
+              "name": "Actual reaction conditions — T [°C]",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
-                "260",
-                "T [°C]"
+                "260"
               ],
               "missing": 0
             },
             {
-              "name": "column_14",
-              "non_empty": 31,
+              "name": "Actual reaction conditions — H2/CO",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
-                "2",
-                "H2/CO"
+                "2"
               ],
               "missing": 0
             },
             {
-              "name": "column_15",
-              "non_empty": 31,
+              "name": "Actual reaction conditions — GHSV [cm3/(h*gcat)]",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
-                "24000",
-                "GHSV [cm3/(h*gcat)]"
+                "24000"
               ],
               "missing": 0
             },
             {
-              "name": "Measured activity",
-              "non_empty": 31,
+              "name": "Measured activity — STYHA [mg/(h*gcat)]",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "104.60860101807447",
                 "123.07537267381474",
@@ -1675,48 +1669,48 @@
               "missing": 0
             },
             {
-              "name": "column_17",
-              "non_empty": 31,
+              "name": "Measured activity — XCO",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.010281965296815515",
                 "0.025030355556157194",
+                "0.05793839989028777",
                 "0.0855924164369699",
                 "0.1002394672422019",
                 "0.1008007809760113",
                 "0.11133241080594075",
                 "0.13059392500003866",
                 "0.13270820139984504",
-                "0.16578646805162045",
-                "0.18674499904647832"
+                "0.16578646805162045"
               ],
               "missing": 0
             },
             {
-              "name": "Measured selectivity",
-              "non_empty": 31,
+              "name": "Measured selectivity — CO2",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05702284119324265",
                 "0.05717384388827111",
                 "0.06007135704253429",
+                "0.06248853378420038",
                 "0.08069143660472003",
                 "0.08511994452843417",
                 "0.10058352403465312",
                 "0.10098820457384863",
                 "0.10942026051166523",
-                "0.11666194059203211",
-                "0.12480480110372627"
+                "0.11666194059203211"
               ],
               "missing": 0
             },
             {
-              "name": "column_19",
-              "non_empty": 31,
+              "name": "Measured selectivity — CH4",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.17853230342283444",
                 "0.1900963043344051",
@@ -1732,29 +1726,29 @@
               "missing": 0
             },
             {
-              "name": "column_20",
-              "non_empty": 31,
+              "name": "Measured selectivity — C-",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.11046428892429873",
                 "0.1449788915256209",
                 "0.18955985644286139",
+                "0.20203871839829404",
                 "0.22356218057144886",
                 "0.2365158953984964",
                 "0.24233641180899945",
                 "0.25577295477433515",
                 "0.25946179229185096",
-                "0.26544726785448797",
-                "0.2702587284014543"
+                "0.26544726785448797"
               ],
               "missing": 0
             },
             {
-              "name": "column_21",
-              "non_empty": 31,
+              "name": "Measured selectivity — C=",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.11605471069395376",
                 "0.11867692950071355",
@@ -1770,10 +1764,10 @@
               "missing": 0
             },
             {
-              "name": "column_22",
-              "non_empty": 31,
+              "name": "Measured selectivity — MeOH",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.02011849931932332",
                 "0.038320862351013986",
@@ -1789,10 +1783,10 @@
               "missing": 0
             },
             {
-              "name": "column_23",
-              "non_empty": 31,
+              "name": "Measured selectivity — HA",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.067183586813881",
                 "0.07396177262399559",
@@ -1808,10 +1802,10 @@
               "missing": 0
             },
             {
-              "name": "→",
-              "non_empty": 31,
+              "name": "→ — C1",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.23555514461607707",
                 "0.3067582449264372",
@@ -1821,94 +1815,95 @@
                 "0.34017612582994106",
                 "0.3544742488759952",
                 "0.3596277189225032",
-                "0.3715169145027217",
-                "0.37315940761721433"
+                "0.360692874602394",
+                "0.3715169145027217"
               ],
               "missing": 0
             },
             {
-              "name": "C-",
-              "non_empty": 31,
+              "name": "C- — C2",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.02109861075574916",
                 "0.04942592284557594",
                 "0.05175283352479239",
+                "0.08273299052033677",
                 "0.09010871020130584",
                 "0.09610920574844745",
                 "0.10080308843080593",
                 "0.10223725793682399",
                 "0.10288288619372131",
-                "0.10626148039728339",
-                "0.10794890965628592"
+                "0.10626148039728339"
               ],
               "missing": 0
             },
             {
-              "name": "column_26",
-              "non_empty": 31,
+              "name": "C- — C3",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.015947194481352844",
                 "0.02106080952253421",
                 "0.03306809322527502",
+                "0.034404408479631415",
                 "0.040703278599836565",
                 "0.04326999374303555",
                 "0.04349110957011895",
                 "0.049607413307499584",
                 "0.05145487333101707",
-                "0.05283260238480413",
-                "0.053941336265968136"
+                "0.05283260238480413"
               ],
               "missing": 0
             },
             {
-              "name": "column_27",
-              "non_empty": 31,
+              "name": "C- — C4",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.01867923444507888",
                 "0.01894527838785931",
+                "0.026516075058461642",
                 "0.02894892483634065",
                 "0.032024688574368874",
                 "0.03281330075260996",
                 "0.03337167844367749",
                 "0.03691145224488088",
                 "0.03754956645158758",
-                "0.03900462376584454",
-                "0.040002130522683955"
+                "0.03900462376584454"
               ],
               "missing": 0
             },
             {
-              "name": "column_28",
-              "non_empty": 31,
+              "name": "C- — C5",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.013147945120750328",
                 "0.014901684624411209",
+                "0.017880712781312497",
                 "0.019687523266720602",
                 "0.019996733386769733",
                 "0.019997085733064086",
                 "0.0210507862258112",
                 "0.021427155451690126",
                 "0.023544585170948346",
-                "0.024258728541980086",
-                "0.024321833343973642"
+                "0.024258728541980086"
               ],
               "missing": 0
             },
             {
-              "name": "column_29",
-              "non_empty": 31,
+              "name": "C- — C6",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.009798948313782974",
+                "0.01239323561294122",
                 "0.012718188585155055",
                 "0.012856628792382026",
                 "0.013024163335522462",
@@ -1916,16 +1911,15 @@
                 "0.014058499446139476",
                 "0.015031291885295167",
                 "0.015207699828157405",
-                "0.015230501435545366",
-                "0.015295816871037291"
+                "0.015230501435545366"
               ],
               "missing": 0
             },
             {
-              "name": "column_30",
-              "non_empty": 31,
+              "name": "C- — C7",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0081058711865278",
                 "0.00887904374854468",
@@ -1935,16 +1929,16 @@
                 "0.010253535936737024",
                 "0.010487310674031193",
                 "0.010677652934815434",
-                "0.010894829382520293",
-                "0.011481905096697477"
+                "0.010871661898241422",
+                "0.010894829382520293"
               ],
               "missing": 0
             },
             {
-              "name": "column_31",
-              "non_empty": 31,
+              "name": "C- — C8",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.00486717563748838",
                 "0.00616952319647704",
@@ -1960,10 +1954,10 @@
               "missing": 0
             },
             {
-              "name": "column_32",
-              "non_empty": 31,
+              "name": "C- — C9+",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.003961756866153534",
                 "0.004697525420863926",
@@ -1979,10 +1973,10 @@
               "missing": 0
             },
             {
-              "name": "C=",
-              "non_empty": 31,
+              "name": "C= — C2",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0081260569884461",
                 "0.008206531109613861",
@@ -1998,10 +1992,10 @@
               "missing": 0
             },
             {
-              "name": "column_34",
-              "non_empty": 31,
+              "name": "C= — C3",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.059458148924268046",
                 "0.060820731822238516",
@@ -2017,10 +2011,10 @@
               "missing": 0
             },
             {
-              "name": "column_35",
-              "non_empty": 31,
+              "name": "C= — C4",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.025007223332136896",
                 "0.02616807679520977",
@@ -2036,10 +2030,10 @@
               "missing": 0
             },
             {
-              "name": "column_36",
-              "non_empty": 31,
+              "name": "C= — C5",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0037007038719770475",
                 "0.004350653044017947",
@@ -2055,10 +2049,10 @@
               "missing": 0
             },
             {
-              "name": "column_37",
-              "non_empty": 31,
+              "name": "C= — C6",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0013908260251996674",
                 "0.0016120307575776234",
@@ -2074,10 +2068,10 @@
               "missing": 0
             },
             {
-              "name": "column_38",
-              "non_empty": 31,
+              "name": "C= — C7",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0014889108687762263",
@@ -2085,18 +2079,18 @@
                 "0.0016693985416640798",
                 "0.0018277381561466993",
                 "0.0018740171192831688",
+                "0.0020540341391745306",
                 "0.002095541601862462",
                 "0.002229663658406637",
-                "0.002342415830807131",
-                "0.002523345141767377"
+                "0.002342415830807131"
               ],
               "missing": 0
             },
             {
-              "name": "column_39",
-              "non_empty": 31,
+              "name": "C= — C8+",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0009208261805248601",
@@ -2112,10 +2106,10 @@
               "missing": 0
             },
             {
-              "name": "HA",
-              "non_empty": 31,
+              "name": "HA — C2",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.047342445878157016",
                 "0.04914843612903866",
@@ -2131,10 +2125,10 @@
               "missing": 0
             },
             {
-              "name": "column_41",
-              "non_empty": 31,
+              "name": "HA — C3",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.011583984881490412",
                 "0.01424194497372818",
@@ -2144,35 +2138,35 @@
                 "0.033293964237261255",
                 "0.03405509820044021",
                 "0.03431789274133285",
-                "0.0363102722354479",
-                "0.036817162275677634"
+                "0.034849310300841256",
+                "0.0363102722354479"
               ],
               "missing": 0
             },
             {
-              "name": "column_42",
-              "non_empty": 31,
+              "name": "HA — C4",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.003335108636385788",
+                "0.0060819935163953405",
                 "0.008308570802481804",
                 "0.008831929507412338",
                 "0.009234666369376083",
                 "0.009293761084885537",
                 "0.00977718800064114",
                 "0.010452974628491825",
-                "0.011446109465414805",
-                "0.012205013868920705"
+                "0.011446109465414805"
               ],
               "missing": 0
             },
             {
-              "name": "column_43",
-              "non_empty": 31,
+              "name": "HA — C5+",
+              "non_empty": 30,
               "numeric": 30,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0003633112573440117",
@@ -2370,11 +2364,11 @@
               0.005387828894603026
             ]
           ],
-          "header_review": "manual_review_required_for_multilevel_headers"
+          "header_review": "two_row_header_merged; verify domain labels before modeling"
         },
         {
           "name": "Phase 2 seed",
-          "rows": 21,
+          "rows": 20,
           "columns": 39,
           "duplicate_rows": 0,
           "blank_rows": 25,
@@ -2387,7 +2381,7 @@
               "unique_preview": [
                 "Seed"
               ],
-              "missing": 20
+              "missing": 19
             },
             {
               "name": "Exp",
@@ -2406,97 +2400,91 @@
                 "17",
                 "18"
               ],
-              "missing": 1
+              "missing": 0
             },
             {
-              "name": "Actual composition (XRF)",
-              "non_empty": 21,
+              "name": "Actual composition (XRF) — Zr",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.081680375",
                 "0.09425107",
                 "0.101",
-                "0.128",
-                "Zr"
+                "0.128"
               ],
               "missing": 0
             },
             {
-              "name": "column_4",
-              "non_empty": 21,
+              "name": "Actual composition (XRF) — Cu",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.099045755",
                 "0.10231284500000001",
                 "0.112",
-                "0.478",
-                "Cu"
+                "0.478"
               ],
               "missing": 0
             },
             {
-              "name": "column_5",
-              "non_empty": 21,
+              "name": "Actual composition (XRF) — Co",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.11668064999999998",
                 "0.213",
                 "0.2141827",
-                "0.401",
-                "Co"
+                "0.401"
               ],
               "missing": 0
             },
             {
-              "name": "column_6",
-              "non_empty": 21,
+              "name": "Actual composition (XRF) — Fe",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.208",
                 "0.359",
                 "0.6050911999999999",
-                "0.6867554999999999",
-                "Fe"
+                "0.6867554999999999"
               ],
               "missing": 0
             },
             {
-              "name": "Actual reaction conditions",
-              "non_empty": 21,
+              "name": "Actual reaction conditions — T [°C]",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "240",
                 "250",
                 "260",
                 "270",
-                "280",
-                "T [°C]"
+                "280"
               ],
               "missing": 0
             },
             {
-              "name": "column_8",
-              "non_empty": 21,
+              "name": "Actual reaction conditions — H2/CO",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "1.5",
                 "2.5",
-                "3",
-                "H2/CO"
+                "3"
               ],
               "missing": 0
             },
             {
-              "name": "column_9",
-              "non_empty": 21,
+              "name": "Actual reaction conditions — GHSV [cm3/(h*gcat)]",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "12000",
                 "18000",
@@ -2504,16 +2492,15 @@
                 "27000",
                 "30000",
                 "36000",
-                "42000",
-                "GHSV [cm3/(h*gcat)]"
+                "42000"
               ],
               "missing": 0
             },
             {
-              "name": "Measured activity",
-              "non_empty": 21,
+              "name": "Measured activity — STYHA [mg/(h*gcat)]",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "125.91585322191737",
                 "132.56048649418628",
@@ -2529,10 +2516,10 @@
               "missing": 0
             },
             {
-              "name": "column_11",
-              "non_empty": 21,
+              "name": "Measured activity — XCO",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.06795368100745344",
@@ -2548,10 +2535,10 @@
               "missing": 0
             },
             {
-              "name": "Measured selectivity",
-              "non_empty": 21,
+              "name": "Measured selectivity — CO2",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05213472815274563",
                 "0.06300108701255194",
@@ -2567,29 +2554,29 @@
               "missing": 0
             },
             {
-              "name": "column_13",
-              "non_empty": 21,
+              "name": "Measured selectivity — CH4",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.19521447624933766",
                 "0.19739220710500713",
                 "0.20188108642661",
                 "0.2096651622632905",
                 "0.223694510364945",
+                "0.22599481627406826",
                 "0.2397084582069048",
                 "0.24191257204900338",
                 "0.25413064461867946",
-                "0.25750281961744415",
-                "0.2706698039815116"
+                "0.25750281961744415"
               ],
               "missing": 0
             },
             {
-              "name": "column_14",
-              "non_empty": 21,
+              "name": "Measured selectivity — C-",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.1782617568847453",
                 "0.2135000279801032",
@@ -2605,50 +2592,51 @@
               "missing": 0
             },
             {
-              "name": "column_15",
-              "non_empty": 21,
+              "name": "Measured selectivity — C=",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.04739741228135928",
                 "0.055237868809318906",
+                "0.06168441879479759",
                 "0.0810967804836528",
                 "0.08162554469105004",
                 "0.08263091838995039",
                 "0.08516201402102035",
                 "0.08579711078646585",
                 "0.09781158702321116",
-                "0.13001830124038155",
-                "0.14879899152548343"
+                "0.13001830124038155"
               ],
               "missing": 0
             },
             {
-              "name": "column_16",
-              "non_empty": 21,
+              "name": "Measured selectivity — MeOH",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.022278371960540194",
                 "0.0313363215536265",
                 "0.03244305289404438",
+                "0.03541806586089372",
                 "0.03677933232345236",
                 "0.03798089021115098",
                 "0.04642235955070871",
                 "0.05012906629550094",
                 "0.0515660540131957",
-                "0.058294927638327915",
-                "0.061125072286273646"
+                "0.058294927638327915"
               ],
               "missing": 0
             },
             {
-              "name": "column_17",
-              "non_empty": 21,
+              "name": "Measured selectivity — HA",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05714057187048404",
+                "0.0744164533918511",
                 "0.07979248143543742",
                 "0.09740462986092503",
                 "0.09992941996424545",
@@ -2656,16 +2644,15 @@
                 "0.10163597356083369",
                 "0.10922678970665127",
                 "0.11377255151412467",
-                "0.11412625249939885",
-                "0.11426542611578146"
+                "0.11412625249939885"
               ],
               "missing": 0
             },
             {
-              "name": "→",
-              "non_empty": 21,
+              "name": "→ — C1",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.3022805739221077",
                 "0.32579905881158644",
@@ -2681,10 +2668,10 @@
               "missing": 0
             },
             {
-              "name": "C-",
-              "non_empty": 21,
+              "name": "C- — C2",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.09127023719525897",
                 "0.09822493370029767",
@@ -2692,18 +2679,18 @@
                 "0.10256551675617376",
                 "0.10585181615056473",
                 "0.1080237055068233",
+                "0.10906300166293348",
                 "0.11290026750594677",
                 "0.11343062481857417",
-                "0.1143785398219173",
-                "0.1186189304516666"
+                "0.1143785398219173"
               ],
               "missing": 0
             },
             {
-              "name": "column_20",
-              "non_empty": 21,
+              "name": "C- — C3",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.03625257379701255",
                 "0.04157594020443105",
@@ -2719,10 +2706,10 @@
               "missing": 0
             },
             {
-              "name": "column_21",
-              "non_empty": 21,
+              "name": "C- — C4",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.021929973029778276",
                 "0.027787341082896627",
@@ -2738,10 +2725,10 @@
               "missing": 0
             },
             {
-              "name": "column_22",
-              "non_empty": 21,
+              "name": "C- — C5",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.01189851964996892",
                 "0.015274283473395586",
@@ -2757,10 +2744,10 @@
               "missing": 0
             },
             {
-              "name": "column_23",
-              "non_empty": 21,
+              "name": "C- — C6",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.00775068506116827",
                 "0.009356898187571272",
@@ -2776,10 +2763,10 @@
               "missing": 0
             },
             {
-              "name": "column_24",
-              "non_empty": 21,
+              "name": "C- — C7",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.00625171724863882",
@@ -2795,10 +2782,10 @@
               "missing": 0
             },
             {
-              "name": "column_25",
-              "non_empty": 21,
+              "name": "C- — C8",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.004092630510741469",
@@ -2814,10 +2801,10 @@
               "missing": 0
             },
             {
-              "name": "column_26",
-              "non_empty": 21,
+              "name": "C- — C9",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0010247076642955193",
@@ -2833,10 +2820,10 @@
               "missing": 0
             },
             {
-              "name": "column_27",
-              "non_empty": 21,
+              "name": "C- — C10+",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0021471643237772403",
@@ -2852,12 +2839,13 @@
               "missing": 0
             },
             {
-              "name": "C=",
-              "non_empty": 21,
+              "name": "C= — C2",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.001454929516722254",
+                "0.002594207239813686",
                 "0.0028719796524910015",
                 "0.005478675425686266",
                 "0.005580503211310153",
@@ -2865,73 +2853,72 @@
                 "0.006576409493411455",
                 "0.007639111295512678",
                 "0.007862672144633981",
-                "0.009984402590753323",
-                "0.011699578927673608"
+                "0.009984402590753323"
               ],
               "missing": 0
             },
             {
-              "name": "column_29",
-              "non_empty": 21,
+              "name": "C= — C3",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.025063353551725467",
                 "0.030796776669924336",
+                "0.03400493663045978",
                 "0.04542891796895621",
                 "0.04569493036116416",
                 "0.04594652902554276",
                 "0.050295264380369076",
                 "0.0513354392257895",
                 "0.0578972928716794",
-                "0.07150810782700953",
-                "0.07186100611012268"
+                "0.07150810782700953"
               ],
               "missing": 0
             },
             {
-              "name": "column_30",
-              "non_empty": 21,
+              "name": "C= — C4",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0107994003626025",
                 "0.01165200637873511",
+                "0.01321689472048411",
                 "0.01672750898420468",
                 "0.017043762433428134",
                 "0.017328730406633956",
                 "0.017485611819375954",
                 "0.018428578360467258",
                 "0.020300996426839347",
-                "0.02797530618831807",
-                "0.03186059728051758"
+                "0.02797530618831807"
               ],
               "missing": 0
             },
             {
-              "name": "column_31",
-              "non_empty": 21,
+              "name": "C= — C5",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.00628511409203383",
                 "0.006387715795023173",
                 "0.007387083559689567",
+                "0.007570305471411036",
                 "0.00782656198916279",
                 "0.008721540175721068",
                 "0.00874244928177642",
                 "0.009542305576939438",
                 "0.009559560648737439",
-                "0.011778732591441632",
-                "0.015316559687946778"
+                "0.011778732591441632"
               ],
               "missing": 0
             },
             {
-              "name": "column_32",
-              "non_empty": 21,
+              "name": "C= — C6",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0008848077020476923",
@@ -2947,10 +2934,10 @@
               "missing": 0
             },
             {
-              "name": "column_33",
-              "non_empty": 21,
+              "name": "C= — C7",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.000620980678916363",
@@ -2966,10 +2953,10 @@
               "missing": 0
             },
             {
-              "name": "column_34",
-              "non_empty": 21,
+              "name": "C= — C8+",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.00032193223937327254",
@@ -2985,31 +2972,32 @@
               "missing": 0
             },
             {
-              "name": "HA",
-              "non_empty": 21,
+              "name": "HA — C2",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.036408249947638416",
                 "0.043817927723785684",
+                "0.047890316535700916",
                 "0.0560712961394812",
                 "0.05828181696419188",
                 "0.05914199641092429",
                 "0.05945623551779065",
                 "0.06098022720884089",
                 "0.06475470941009515",
-                "0.06517225754918383",
-                "0.06841210695009359"
+                "0.06517225754918383"
               ],
               "missing": 0
             },
             {
-              "name": "column_36",
-              "non_empty": 21,
+              "name": "HA — C3",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.014758619600173686",
+                "0.018415137304675085",
                 "0.02719082843852095",
                 "0.02735211846757199",
                 "0.02767540979016165",
@@ -3017,35 +3005,34 @@
                 "0.028824930706161198",
                 "0.02956450666275917",
                 "0.030082125488356405",
-                "0.030874392373830294",
-                "0.03173216552296296"
+                "0.030874392373830294"
               ],
               "missing": 0
             },
             {
-              "name": "column_37",
-              "non_empty": 21,
+              "name": "HA — C4",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0040739675769117245",
+                "0.0053835270851837185",
                 "0.0058601325010261005",
                 "0.005938919099986309",
                 "0.006827241998427007",
                 "0.007037090978931993",
                 "0.0076675204596401815",
                 "0.007959778797707148",
-                "0.008089935887438815",
-                "0.008174508427790508"
+                "0.008089935887438815"
               ],
               "missing": 0
             },
             {
-              "name": "column_38",
-              "non_empty": 21,
+              "name": "HA — C5",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0014079571662733816",
@@ -3061,10 +3048,10 @@
               "missing": 0
             },
             {
-              "name": "column_39",
-              "non_empty": 21,
+              "name": "HA — C6+",
+              "non_empty": 20,
               "numeric": 20,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0004917775794868303",
@@ -3246,11 +3233,11 @@
               0
             ]
           ],
-          "header_review": "manual_review_required_for_multilevel_headers"
+          "header_review": "two_row_header_merged; verify domain labels before modeling"
         },
         {
           "name": "Phase 2",
-          "rows": 37,
+          "rows": 36,
           "columns": 48,
           "duplicate_rows": 0,
           "blank_rows": 0,
@@ -3268,7 +3255,7 @@
                 "Cycle 5",
                 "Cycle 6"
               ],
-              "missing": 31
+              "missing": 30
             },
             {
               "name": "Exp",
@@ -3283,62 +3270,61 @@
                 "5",
                 "6"
               ],
-              "missing": 1
+              "missing": 0
             },
             {
-              "name": "Suggested composition",
-              "non_empty": 37,
+              "name": "Suggested composition — Zr",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
-                "0.1",
-                "Zr"
+                "0.1"
               ],
               "missing": 0
             },
             {
-              "name": "column_4",
-              "non_empty": 37,
+              "name": "Suggested composition — Cu",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05",
                 "0.050004",
+                "0.068637",
                 "0.08",
                 "0.082608",
                 "0.09",
                 "0.09174",
                 "0.09278",
                 "0.09337",
-                "0.0992",
-                "0.1"
+                "0.0992"
               ],
               "missing": 0
             },
             {
-              "name": "column_5",
-              "non_empty": 37,
+              "name": "Suggested composition — Co",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05",
                 "0.1",
                 "0.104528",
+                "0.137439",
                 "0.14",
                 "0.156679",
                 "0.15971",
                 "0.16",
                 "0.17705",
-                "0.18422",
-                "0.18871"
+                "0.18422"
               ],
               "missing": 0
             },
             {
-              "name": "column_6",
-              "non_empty": 37,
+              "name": "Suggested composition — Fe",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.40113",
                 "0.4363",
@@ -3354,10 +3340,10 @@
               "missing": 0
             },
             {
-              "name": "Suggested reaction conditions",
-              "non_empty": 37,
+              "name": "Suggested reaction conditions — T [°C]",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "245.91022",
                 "256.94021",
@@ -3373,10 +3359,10 @@
               "missing": 0
             },
             {
-              "name": "column_8",
-              "non_empty": 37,
+              "name": "Suggested reaction conditions — H2/CO",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "1.15",
                 "1.316231",
@@ -3392,10 +3378,10 @@
               "missing": 0
             },
             {
-              "name": "column_9",
-              "non_empty": 37,
+              "name": "Suggested reaction conditions — GHSV [cm3/(h*gcat)]",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "10284.36243",
                 "18879.35186",
@@ -3411,10 +3397,10 @@
               "missing": 0
             },
             {
-              "name": "Predicted STY",
-              "non_empty": 37,
+              "name": "Predicted STY — STYHA [mg/(h*gcat)]",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "278.38273",
                 "322.04377",
@@ -3438,13 +3424,13 @@
                 "EI",
                 "PV"
               ],
-              "missing": 26
+              "missing": 25
             },
             {
-              "name": "Actual composition (XRF)",
-              "non_empty": 37,
+              "name": "Actual composition (XRF) — Zr",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.07036618600114483",
                 "0.07272212309556368",
@@ -3460,10 +3446,10 @@
               "missing": 0
             },
             {
-              "name": "column_13",
-              "non_empty": 37,
+              "name": "Actual composition (XRF) — Cu",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.049332895",
                 "0.0559162",
@@ -3479,10 +3465,10 @@
               "missing": 0
             },
             {
-              "name": "column_14",
-              "non_empty": 37,
+              "name": "Actual composition (XRF) — Co",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.04937807381625397",
                 "0.05869697",
@@ -3498,10 +3484,10 @@
               "missing": 0
             },
             {
-              "name": "column_15",
-              "non_empty": 37,
+              "name": "Actual composition (XRF) — Fe",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.4007718",
                 "0.425456",
@@ -3517,10 +3503,10 @@
               "missing": 0
             },
             {
-              "name": "Actual reaction conditions",
-              "non_empty": 37,
+              "name": "Actual reaction conditions — T [°C]",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "245.9",
                 "256.9",
@@ -3536,10 +3522,10 @@
               "missing": 0
             },
             {
-              "name": "column_17",
-              "non_empty": 37,
+              "name": "Actual reaction conditions — H2/CO",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "1.15",
                 "1.316231",
@@ -3555,10 +3541,10 @@
               "missing": 0
             },
             {
-              "name": "column_18",
-              "non_empty": 37,
+              "name": "Actual reaction conditions — GHSV [cm3/(h*gcat)]",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "10250",
                 "18999.999999999996",
@@ -3574,10 +3560,10 @@
               "missing": 0
             },
             {
-              "name": "Measured activity",
-              "non_empty": 37,
+              "name": "Measured activity — STYHA [mg/(h*gcat)]",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "143.41557618973144",
                 "249.83651548611647",
@@ -3593,10 +3579,10 @@
               "missing": 0
             },
             {
-              "name": "column_20",
-              "non_empty": 37,
+              "name": "Measured activity — XCO",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.20374949879154539",
                 "0.2570906393837927",
@@ -3612,10 +3598,10 @@
               "missing": 0
             },
             {
-              "name": "Measured selectivity",
-              "non_empty": 37,
+              "name": "Measured selectivity — CO2",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.07672159469738564",
                 "0.08576634666738901",
@@ -3631,10 +3617,10 @@
               "missing": 0
             },
             {
-              "name": "column_22",
-              "non_empty": 37,
+              "name": "Measured selectivity — CH4",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.17795684308276566",
                 "0.17868104992183928",
@@ -3645,15 +3631,15 @@
                 "0.2101844094602157",
                 "0.21672939419172596",
                 "0.2182373934494271",
-                "0.22137434470840667"
+                "0.22012091695704472"
               ],
               "missing": 0
             },
             {
-              "name": "column_23",
-              "non_empty": 37,
+              "name": "Measured selectivity — C-",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.25563442005441395",
                 "0.26034777186773256",
@@ -3669,10 +3655,10 @@
               "missing": 0
             },
             {
-              "name": "column_24",
-              "non_empty": 37,
+              "name": "Measured selectivity — C=",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.06354163323760822",
                 "0.08259106385135459",
@@ -3683,15 +3669,15 @@
                 "0.09918018432366446",
                 "0.10548884948109467",
                 "0.10666239576830716",
-                "0.1200934088119428"
+                "0.11808822232686592"
               ],
               "missing": 0
             },
             {
-              "name": "column_25",
-              "non_empty": 37,
+              "name": "Measured selectivity — MeOH",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.02831525361208875",
                 "0.028639740348026615",
@@ -3707,29 +3693,29 @@
               "missing": 0
             },
             {
-              "name": "column_26",
-              "non_empty": 37,
+              "name": "Measured selectivity — HA",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.07862824035989885",
                 "0.0792767800669537",
                 "0.08334286182123986",
+                "0.09363556082906649",
                 "0.09550209320136409",
                 "0.10064824228372155",
                 "0.10405184401470699",
                 "0.10455378708043468",
                 "0.1045665336316066",
-                "0.10671216183551503",
-                "0.10992034086878304"
+                "0.10671216183551503"
               ],
               "missing": 0
             },
             {
-              "name": "→",
-              "non_empty": 37,
+              "name": "→ — C1",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.3556231040487625",
                 "0.35988513784207965",
@@ -3745,29 +3731,29 @@
               "missing": 0
             },
             {
-              "name": "C-",
-              "non_empty": 37,
+              "name": "C- — C2",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.10011304938038366",
                 "0.10164824399796894",
                 "0.10402768229033099",
+                "0.10513291113905486",
                 "0.10589071332013261",
                 "0.10618058148139539",
                 "0.10692666407021474",
                 "0.10986059543647893",
                 "0.11158133483279654",
-                "0.11201885570173703",
-                "0.11242938657033454"
+                "0.11201885570173703"
               ],
               "missing": 0
             },
             {
-              "name": "column_29",
-              "non_empty": 37,
+              "name": "C- — C3",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05089562601103908",
                 "0.05150123562669393",
@@ -3783,10 +3769,10 @@
               "missing": 0
             },
             {
-              "name": "column_30",
-              "non_empty": 37,
+              "name": "C- — C4",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.034461761178787645",
                 "0.03465192775831419",
@@ -3802,10 +3788,10 @@
               "missing": 0
             },
             {
-              "name": "column_31",
-              "non_empty": 37,
+              "name": "C- — C5",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.01861747206698919",
                 "0.019975020630619813",
@@ -3821,10 +3807,10 @@
               "missing": 0
             },
             {
-              "name": "column_32",
-              "non_empty": 37,
+              "name": "C- — C6",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.01107571983913036",
                 "0.011685493900646271",
@@ -3840,10 +3826,10 @@
               "missing": 0
             },
             {
-              "name": "column_33",
-              "non_empty": 37,
+              "name": "C- — C7",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.007280916714131866",
                 "0.0076886348575179045",
@@ -3859,10 +3845,10 @@
               "missing": 0
             },
             {
-              "name": "column_34",
-              "non_empty": 37,
+              "name": "C- — C8",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.005092983629478923",
                 "0.00514398388810862",
@@ -3878,10 +3864,10 @@
               "missing": 0
             },
             {
-              "name": "column_35",
-              "non_empty": 37,
+              "name": "C- — C9",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0027314341901304336",
                 "0.003981519418901165",
@@ -3897,10 +3883,10 @@
               "missing": 0
             },
             {
-              "name": "column_36",
-              "non_empty": 37,
+              "name": "C- — C10+",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0028183986642330897",
                 "0.003023624107637376",
@@ -3916,10 +3902,10 @@
               "missing": 0
             },
             {
-              "name": "C=",
-              "non_empty": 37,
+              "name": "C= — C2",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.003262124334849816",
                 "0.005012688090056432",
@@ -3929,16 +3915,16 @@
                 "0.006301555846315411",
                 "0.007157109152486926",
                 "0.00781775376834474",
-                "0.00866337821035025",
-                "0.009679264039361321"
+                "0.008117761706286948",
+                "0.00866337821035025"
               ],
               "missing": 0
             },
             {
-              "name": "column_38",
-              "non_empty": 37,
+              "name": "C= — C3",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.035499423057159446",
                 "0.04535658363588799",
@@ -3949,15 +3935,15 @@
                 "0.052387986568227206",
                 "0.055489343512839254",
                 "0.0582944010485",
-                "0.06360239300852076"
+                "0.060859238651321666"
               ],
               "missing": 0
             },
             {
-              "name": "column_39",
-              "non_empty": 37,
+              "name": "C= — C4",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.012986057265126381",
                 "0.016174111229364393",
@@ -3968,15 +3954,15 @@
                 "0.021431170114541858",
                 "0.0223551220328553",
                 "0.022631919631980312",
-                "0.027134827160542996"
+                "0.024167544670882307"
               ],
               "missing": 0
             },
             {
-              "name": "column_40",
-              "non_empty": 37,
+              "name": "C= — C5",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.007210387194141749",
                 "0.009725918081448404",
@@ -3992,10 +3978,10 @@
               "missing": 0
             },
             {
-              "name": "column_41",
-              "non_empty": 37,
+              "name": "C= — C6",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0015770101606654705",
                 "0.0024849562233900603",
@@ -4011,10 +3997,10 @@
               "missing": 0
             },
             {
-              "name": "column_42",
-              "non_empty": 37,
+              "name": "C= — C7",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0007530871240216852",
                 "0.0012700981446413953",
@@ -4030,10 +4016,10 @@
               "missing": 0
             },
             {
-              "name": "column_43",
-              "non_empty": 37,
+              "name": "C= — C8+",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.000729036394385886",
@@ -4049,10 +4035,10 @@
               "missing": 0
             },
             {
-              "name": "HA",
-              "non_empty": 37,
+              "name": "HA — C2",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.047244377384248276",
                 "0.04877454182263948",
@@ -4060,77 +4046,78 @@
                 "0.0515248847322087",
                 "0.055290470133492434",
                 "0.056073701822285014",
+                "0.05747358450561484",
                 "0.05854196709139045",
                 "0.05995071402127957",
-                "0.0606761753642156",
-                "0.061135057646441206"
+                "0.0606761753642156"
               ],
               "missing": 0
             },
             {
-              "name": "column_45",
-              "non_empty": 37,
+              "name": "HA — C3",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.019969360765498025",
                 "0.020507615737294656",
                 "0.022318258117078705",
+                "0.02311572352067519",
                 "0.025030245848682738",
                 "0.026302213397305544",
                 "0.02678417542502666",
                 "0.027814058831539163",
                 "0.028106776881796747",
-                "0.02823897948164034",
-                "0.030319533276327065"
+                "0.02823897948164034"
               ],
               "missing": 0
             },
             {
-              "name": "column_46",
-              "non_empty": 37,
+              "name": "HA — C4",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.006905208202638859",
                 "0.007159915885629663",
                 "0.00803876082794692",
+                "0.008485474895642503",
                 "0.009065916413470071",
                 "0.009237510944257177",
                 "0.009249664644159855",
                 "0.009645038362690333",
                 "0.009692411362213774",
-                "0.009853419822847133",
-                "0.01033223829807029"
+                "0.009853419822847133"
               ],
               "missing": 0
             },
             {
-              "name": "column_47",
-              "non_empty": 37,
+              "name": "HA — C5",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0025843242497672427",
                 "0.0026029262482013668",
                 "0.0030048340802248095",
+                "0.003562702501587651",
                 "0.003576795809816935",
                 "0.0037024485720668406",
                 "0.003744670438726664",
                 "0.003970247568357104",
                 "0.00409424538002589",
-                "0.004184592026317281",
-                "0.004402282597376382"
+                "0.004184592026317281"
               ],
               "missing": 0
             },
             {
-              "name": "column_48",
-              "non_empty": 37,
+              "name": "HA — C6+",
+              "non_empty": 36,
               "numeric": 36,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.000964723586349386",
+                "0.0009980754055463092",
                 "0.001070382188284681",
                 "0.0011134051045248877",
                 "0.0011565750237182597",
@@ -4138,8 +4125,7 @@
                 "0.0012379837369003728",
                 "0.0013666944060666136",
                 "0.0013688291123208124",
-                "0.0013996467485712471",
-                "0.001559960911304458"
+                "0.0013996467485712471"
               ],
               "missing": 0
             }
@@ -4346,11 +4332,11 @@
               0.0020716119318750508
             ]
           ],
-          "header_review": "manual_review_required_for_multilevel_headers"
+          "header_review": "two_row_header_merged; verify domain labels before modeling"
         },
         {
           "name": "Phase 3",
-          "rows": 19,
+          "rows": 18,
           "columns": 49,
           "duplicate_rows": 0,
           "blank_rows": 0,
@@ -4365,7 +4351,7 @@
                 "Cycle 2",
                 "Cycle 3"
               ],
-              "missing": 16
+              "missing": 15
             },
             {
               "name": "Exp",
@@ -4380,24 +4366,23 @@
                 "5",
                 "6"
               ],
-              "missing": 1
+              "missing": 0
             },
             {
-              "name": "Suggested composition",
-              "non_empty": 19,
+              "name": "Suggested composition — Zr",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
-                "0.1",
-                "Zr"
+                "0.1"
               ],
               "missing": 0
             },
             {
-              "name": "column_4",
-              "non_empty": 19,
+              "name": "Suggested composition — Cu",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.050001",
                 "0.058731",
@@ -4413,10 +4398,10 @@
               "missing": 0
             },
             {
-              "name": "column_5",
-              "non_empty": 19,
+              "name": "Suggested composition — Co",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05",
                 "0.050001",
@@ -4432,10 +4417,10 @@
               "missing": 0
             },
             {
-              "name": "column_6",
-              "non_empty": 19,
+              "name": "Suggested composition — Fe",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.300001",
                 "0.328205",
@@ -4451,10 +4436,10 @@
               "missing": 0
             },
             {
-              "name": "Suggested reaction conditions",
-              "non_empty": 19,
+              "name": "Suggested reaction conditions — T [°C]",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "233.894267",
                 "251.714591",
@@ -4470,10 +4455,10 @@
               "missing": 0
             },
             {
-              "name": "column_8",
-              "non_empty": 19,
+              "name": "Suggested reaction conditions — H2/CO",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "1.463525",
                 "1.568772",
@@ -4489,10 +4474,10 @@
               "missing": 0
             },
             {
-              "name": "column_9",
-              "non_empty": 19,
+              "name": "Suggested reaction conditions — GHSV [cm3/(h*gcat)]",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "41754.889743",
                 "56807.603228",
@@ -4508,10 +4493,10 @@
               "missing": 0
             },
             {
-              "name": "Predicted performance",
-              "non_empty": 19,
+              "name": "Predicted performance — STYHA [mg/(h*gcat)]",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "1017.002463",
                 "1068.456612",
@@ -4527,10 +4512,10 @@
               "missing": 0
             },
             {
-              "name": "column_11",
-              "non_empty": 19,
+              "name": "Predicted performance — C1 selectivity",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "-25.135114",
                 "-25.657121",
@@ -4553,13 +4538,13 @@
               "unique_preview": [
                 "EHVI"
               ],
-              "missing": 16
+              "missing": 15
             },
             {
-              "name": "Actual composition (XRF)",
-              "non_empty": 19,
+              "name": "Actual composition (XRF) — Zr",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.07112772443581451",
                 "0.07265167890258827",
@@ -4575,10 +4560,10 @@
               "missing": 0
             },
             {
-              "name": "column_14",
-              "non_empty": 19,
+              "name": "Actual composition (XRF) — Cu",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.057397515",
                 "0.08080159999999999",
@@ -4594,10 +4579,10 @@
               "missing": 0
             },
             {
-              "name": "column_15",
-              "non_empty": 19,
+              "name": "Actual composition (XRF) — Co",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05411464488569758",
                 "0.06055321",
@@ -4613,10 +4598,10 @@
               "missing": 0
             },
             {
-              "name": "column_16",
-              "non_empty": 19,
+              "name": "Actual composition (XRF) — Fe",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.2913261",
                 "0.3372683528736439",
@@ -4632,10 +4617,10 @@
               "missing": 0
             },
             {
-              "name": "Actual reaction conditions",
-              "non_empty": 19,
+              "name": "Actual reaction conditions — T [°C]",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "233.9",
                 "252",
@@ -4651,10 +4636,10 @@
               "missing": 0
             },
             {
-              "name": "column_18",
-              "non_empty": 19,
+              "name": "Actual reaction conditions — H2/CO",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "1.47",
                 "1.57",
@@ -4670,26 +4655,25 @@
               "missing": 0
             },
             {
-              "name": "column_19",
-              "non_empty": 19,
+              "name": "Actual reaction conditions — GHSV [cm3/(h*gcat)]",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "41760",
                 "56823.529411764706",
                 "75000",
                 "77400",
                 "80000",
-                "80000.1",
-                "GHSV [cm3/(h*gcat)]"
+                "80000.1"
               ],
               "missing": 0
             },
             {
-              "name": "Measured activity",
-              "non_empty": 19,
+              "name": "Measured activity — STYHA [mg/(h*gcat)]",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "1040.9323308753146",
                 "145.29807403546576",
@@ -4705,10 +4689,10 @@
               "missing": 0
             },
             {
-              "name": "column_21",
-              "non_empty": 19,
+              "name": "Measured activity — XCO",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.09883846638602431",
                 "0.10516825258279411",
@@ -4724,10 +4708,10 @@
               "missing": 0
             },
             {
-              "name": "Measured selectivity",
-              "non_empty": 19,
+              "name": "Measured selectivity — CO2",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.025419156297081337",
                 "0.03215590670436812",
@@ -4743,10 +4727,10 @@
               "missing": 0
             },
             {
-              "name": "column_23",
-              "non_empty": 19,
+              "name": "Measured selectivity — CH4",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.19320558029265805",
                 "0.19474509775055102",
@@ -4762,10 +4746,10 @@
               "missing": 0
             },
             {
-              "name": "column_24",
-              "non_empty": 19,
+              "name": "Measured selectivity — C-",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.1857793667261192",
                 "0.19313081880689303",
@@ -4781,10 +4765,10 @@
               "missing": 0
             },
             {
-              "name": "column_25",
-              "non_empty": 19,
+              "name": "Measured selectivity — C=",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.13359834153402286",
                 "0.14254097476589517",
@@ -4800,10 +4784,10 @@
               "missing": 0
             },
             {
-              "name": "column_26",
-              "non_empty": 19,
+              "name": "Measured selectivity — MeOH",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.024136083420645233",
                 "0.037878024148366086",
@@ -4819,10 +4803,10 @@
               "missing": 0
             },
             {
-              "name": "column_27",
-              "non_empty": 19,
+              "name": "Measured selectivity — HA",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.09871227522956766",
                 "0.10927676765766055",
@@ -4838,10 +4822,10 @@
               "missing": 0
             },
             {
-              "name": "→",
-              "non_empty": 19,
+              "name": "→ — C1",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.24699282073046588",
                 "0.30683580336091987",
@@ -4857,10 +4841,10 @@
               "missing": 0
             },
             {
-              "name": "C-",
-              "non_empty": 19,
+              "name": "C- — C2",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.08380068219258621",
                 "0.08957187736195789",
@@ -4876,10 +4860,10 @@
               "missing": 0
             },
             {
-              "name": "column_30",
-              "non_empty": 19,
+              "name": "C- — C3",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.03619826618851727",
                 "0.039923630533807763",
@@ -4895,10 +4879,10 @@
               "missing": 0
             },
             {
-              "name": "column_31",
-              "non_empty": 19,
+              "name": "C- — C4",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0260003432163515",
                 "0.028235256067213096",
@@ -4914,10 +4898,10 @@
               "missing": 0
             },
             {
-              "name": "column_32",
-              "non_empty": 19,
+              "name": "C- — C5",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.015243961769350048",
                 "0.017363899370769702",
@@ -4933,10 +4917,10 @@
               "missing": 0
             },
             {
-              "name": "column_33",
-              "non_empty": 19,
+              "name": "C- — C6",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.009632482766347091",
                 "0.011189530141414812",
@@ -4952,10 +4936,10 @@
               "missing": 0
             },
             {
-              "name": "column_34",
-              "non_empty": 19,
+              "name": "C- — C7",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.006366618467255155",
                 "0.007041450791153234",
@@ -4971,10 +4955,10 @@
               "missing": 0
             },
             {
-              "name": "column_35",
-              "non_empty": 19,
+              "name": "C- — C8",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.005274213937278206",
@@ -4990,10 +4974,10 @@
               "missing": 0
             },
             {
-              "name": "column_36",
-              "non_empty": 19,
+              "name": "C- — C9",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0037021041860179557",
@@ -5009,10 +4993,10 @@
               "missing": 0
             },
             {
-              "name": "column_37",
-              "non_empty": 19,
+              "name": "C- — C10+",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0017733972694671408",
@@ -5028,10 +5012,10 @@
               "missing": 0
             },
             {
-              "name": "C=",
-              "non_empty": 19,
+              "name": "C= — C2",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.012167802579798302",
                 "0.01366301256258219",
@@ -5047,10 +5031,10 @@
               "missing": 0
             },
             {
-              "name": "column_39",
-              "non_empty": 19,
+              "name": "C= — C3",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.06329066942880048",
                 "0.06523336696906712",
@@ -5066,10 +5050,10 @@
               "missing": 0
             },
             {
-              "name": "column_40",
-              "non_empty": 19,
+              "name": "C= — C4",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.02886164957853886",
                 "0.03108217258787506",
@@ -5085,10 +5069,10 @@
               "missing": 0
             },
             {
-              "name": "column_41",
-              "non_empty": 19,
+              "name": "C= — C5",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.017249367967228944",
                 "0.018215935495983847",
@@ -5104,10 +5088,10 @@
               "missing": 0
             },
             {
-              "name": "column_42",
-              "non_empty": 19,
+              "name": "C= — C6",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.006012923327639085",
                 "0.006124750388861966",
@@ -5123,10 +5107,10 @@
               "missing": 0
             },
             {
-              "name": "column_43",
-              "non_empty": 19,
+              "name": "C= — C7",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.00227539390194173",
                 "0.002578021128966668",
@@ -5142,10 +5126,10 @@
               "missing": 0
             },
             {
-              "name": "column_44",
-              "non_empty": 19,
+              "name": "C= — C8+",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0009959820265444028",
@@ -5161,10 +5145,10 @@
               "missing": 0
             },
             {
-              "name": "HA",
-              "non_empty": 19,
+              "name": "HA — C2",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.05497457172206671",
                 "0.05745168330401562",
@@ -5180,10 +5164,10 @@
               "missing": 0
             },
             {
-              "name": "column_46",
-              "non_empty": 19,
+              "name": "HA — C3",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.02542268746101798",
                 "0.029266222094587048",
@@ -5199,10 +5183,10 @@
               "missing": 0
             },
             {
-              "name": "column_47",
-              "non_empty": 19,
+              "name": "HA — C4",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0073322740142773655",
                 "0.008740594802040973",
@@ -5218,10 +5202,10 @@
               "missing": 0
             },
             {
-              "name": "column_48",
-              "non_empty": 19,
+              "name": "HA — C5",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0.0022403222366500124",
                 "0.004044096225942411",
@@ -5237,10 +5221,10 @@
               "missing": 0
             },
             {
-              "name": "column_49",
-              "non_empty": 19,
+              "name": "HA — C6+",
+              "non_empty": 18,
               "numeric": 18,
-              "text": 1,
+              "text": 0,
               "unique_preview": [
                 "0",
                 "0.0010885942473826435",
@@ -5462,7 +5446,7 @@
               0
             ]
           ],
-          "header_review": "manual_review_required_for_multilevel_headers"
+          "header_review": "two_row_header_merged; verify domain labels before modeling"
         }
       ]
     }

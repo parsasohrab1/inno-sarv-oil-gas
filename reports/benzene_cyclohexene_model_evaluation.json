@@ -1,0 +1,624 @@
+{
+  "generated_at": "2026-12-19T08:35:06.177064+00:00",
+  "dataset": "benzene_cyclohexene_178_experiments.xlsx",
+  "scope": "benzene-to-cyclohexene selective hydrogenation only",
+  "warning": "Research-only literature dataset; not validated for Sarv catalysts or plant operations.",
+  "raw_nonblank_records": 178,
+  "exact_duplicate_rows_removed": 8,
+  "blank_rows_skipped": 3,
+  "unique_records_used": 170,
+  "reference_groups": [
+    "Reference17",
+    "Reference18",
+    "Reference19",
+    "Reference20",
+    "Reference21",
+    "Reference8"
+  ],
+  "validation": "GroupKFold; entire Reference groups held out in each fold",
+  "features": {
+    "numeric": [
+      "Ru (wt%)",
+      "Cu (wt%)",
+      "ZnO (wt%)",
+      "NaOH (wt%)",
+      "ZnSO₄ (wt%)",
+      "AlOOH (wt%)",
+      "SiO₂ (wt%)",
+      "TiO₂ (wt%)",
+      "Benzene/water",
+      "Benzene/catalyst",
+      "Pretreatment temperature (K)",
+      "Reduction temperature (K)",
+      "Hydrogen concentration (%)",
+      "Reduction time (h)",
+      "Reaction time (min)",
+      "Reaction temperature (K)",
+      "Reaction pressure (MPa)",
+      "SBET (m2/g)",
+      "dpore (nm)",
+      "Vpore (cm3/g)",
+      "VHSV (mL/mg/h)"
+    ],
+    "categorical": [
+      "Preparation"
+    ]
+  },
+  "targets": {
+    "Conversion (%)": {
+      "unit": "percent",
+      "n": 170,
+      "models": {
+        "dummy_median": {
+          "out_of_reference_cv": {
+            "mae": 26.015623529411766,
+            "rmse": 29.344450965934357,
+            "r2": -0.3875458254678068
+          },
+          "folds": [
+            {
+              "mae": 25.26199459459459,
+              "rmse": 28.60447650629984,
+              "r2": -0.10560666880232317,
+              "fold": 1,
+              "test_reference_groups": [
+                "Reference17"
+              ],
+              "n_test": 37
+            },
+            {
+              "mae": 28.05505882352941,
+              "rmse": 32.03734595562791,
+              "r2": -1.0744033283449048,
+              "fold": 2,
+              "test_reference_groups": [
+                "Reference19"
+              ],
+              "n_test": 34
+            },
+            {
+              "mae": 16.46666666666666,
+              "rmse": 17.374510065034926,
+              "r2": -8.82581851007441,
+              "fold": 3,
+              "test_reference_groups": [
+                "Reference8"
+              ],
+              "n_test": 30
+            },
+            {
+              "mae": 21.872142857142855,
+              "rmse": 22.02324972776335,
+              "r2": -72.1239524709674,
+              "fold": 4,
+              "test_reference_groups": [
+                "Reference18"
+              ],
+              "n_test": 28
+            },
+            {
+              "mae": 34.821224390243906,
+              "rmse": 37.798658701309535,
+              "r2": -0.6836051059208126,
+              "fold": 5,
+              "test_reference_groups": [
+                "Reference20",
+                "Reference21"
+              ],
+              "n_test": 41
+            }
+          ]
+        },
+        "extra_trees": {
+          "out_of_reference_cv": {
+            "mae": 10.926077091898902,
+            "rmse": 15.16207314590186,
+            "r2": 0.6295645565498846
+          },
+          "folds": [
+            {
+              "mae": 18.86967406286358,
+              "rmse": 23.56005581714871,
+              "r2": 0.2499585383964893,
+              "fold": 1,
+              "test_reference_groups": [
+                "Reference17"
+              ],
+              "n_test": 37
+            },
+            {
+              "mae": 6.798487252899168,
+              "rmse": 9.467290456550668,
+              "r2": 0.8188528350177224,
+              "fold": 2,
+              "test_reference_groups": [
+                "Reference19"
+              ],
+              "n_test": 34
+            },
+            {
+              "mae": 7.885174908031768,
+              "rmse": 9.36152646427737,
+              "r2": -1.8525741536865135,
+              "fold": 3,
+              "test_reference_groups": [
+                "Reference8"
+              ],
+              "n_test": 30
+            },
+            {
+              "mae": 6.785656953858899,
+              "rmse": 8.262132254024213,
+              "r2": -9.291558238499357,
+              "fold": 4,
+              "test_reference_groups": [
+                "Reference18"
+              ],
+              "n_test": 28
+            },
+            {
+              "mae": 12.232998945104564,
+              "rmse": 16.34633357334974,
+              "r2": 0.6851322574741259,
+              "fold": 5,
+              "test_reference_groups": [
+                "Reference20",
+                "Reference21"
+              ],
+              "n_test": 41
+            }
+          ]
+        },
+        "random_forest": {
+          "out_of_reference_cv": {
+            "mae": 17.284934435917208,
+            "rmse": 20.892930658114906,
+            "r2": 0.2966134098794059
+          },
+          "folds": [
+            {
+              "mae": 22.22193930333317,
+              "rmse": 27.39861236608764,
+              "r2": -0.014354540352666811,
+              "fold": 1,
+              "test_reference_groups": [
+                "Reference17"
+              ],
+              "n_test": 37
+            },
+            {
+              "mae": 10.363377498073529,
+              "rmse": 12.25646001030902,
+              "r2": 0.6963940743143765,
+              "fold": 2,
+              "test_reference_groups": [
+                "Reference19"
+              ],
+              "n_test": 34
+            },
+            {
+              "mae": 22.818878706985966,
+              "rmse": 24.003340727990665,
+              "r2": -17.75370085372184,
+              "fold": 3,
+              "test_reference_groups": [
+                "Reference8"
+              ],
+              "n_test": 30
+            },
+            {
+              "mae": 17.64738519579743,
+              "rmse": 19.32555703535795,
+              "r2": -55.30680596398758,
+              "fold": 4,
+              "test_reference_groups": [
+                "Reference18"
+              ],
+              "n_test": 28
+            },
+            {
+              "mae": 14.272661420882706,
+              "rmse": 18.201104445685278,
+              "r2": 0.6096241527440085,
+              "fold": 5,
+              "test_reference_groups": [
+                "Reference20",
+                "Reference21"
+              ],
+              "n_test": 41
+            }
+          ]
+        }
+      },
+      "selected_model": "extra_trees",
+      "final_model_file": "models/public_research/benzene_cyclohexene/conversion.joblib"
+    },
+    "Selectivity (%)": {
+      "unit": "percent",
+      "n": 170,
+      "models": {
+        "dummy_median": {
+          "out_of_reference_cv": {
+            "mae": 20.278929411764704,
+            "rmse": 23.70398820289655,
+            "r2": -0.15683781398034924
+          },
+          "folds": [
+            {
+              "mae": 23.54446486486486,
+              "rmse": 26.799128460556425,
+              "r2": -1.269078067112956,
+              "fold": 1,
+              "test_reference_groups": [
+                "Reference17"
+              ],
+              "n_test": 37
+            },
+            {
+              "mae": 16.46117647058824,
+              "rmse": 19.45657385957099,
+              "r2": -0.020316761772504188,
+              "fold": 2,
+              "test_reference_groups": [
+                "Reference19"
+              ],
+              "n_test": 34
+            },
+            {
+              "mae": 16.541333333333334,
+              "rmse": 20.79797986984954,
+              "r2": -0.0001603389350823825,
+              "fold": 3,
+              "test_reference_groups": [
+                "Reference8"
+              ],
+              "n_test": 30
+            },
+            {
+              "mae": 24.17714285714286,
+              "rmse": 26.437064890036485,
+              "r2": -0.01247273401328175,
+              "fold": 4,
+              "test_reference_groups": [
+                "Reference18"
+              ],
+              "n_test": 28
+            },
+            {
+              "mae": 20.570556097560978,
+              "rmse": 23.955707500505095,
+              "r2": -1.0472097239692757,
+              "fold": 5,
+              "test_reference_groups": [
+                "Reference20",
+                "Reference21"
+              ],
+              "n_test": 41
+            }
+          ]
+        },
+        "extra_trees": {
+          "out_of_reference_cv": {
+            "mae": 19.410708001929027,
+            "rmse": 23.661105515232283,
+            "r2": -0.15265594878227162
+          },
+          "folds": [
+            {
+              "mae": 14.234727253539239,
+              "rmse": 17.915952370453226,
+              "r2": -0.014116608563836008,
+              "fold": 1,
+              "test_reference_groups": [
+                "Reference17"
+              ],
+              "n_test": 37
+            },
+            {
+              "mae": 13.83961378711484,
+              "rmse": 15.963851960135157,
+              "r2": 0.3131250617882304,
+              "fold": 2,
+              "test_reference_groups": [
+                "Reference19"
+              ],
+              "n_test": 34
+            },
+            {
+              "mae": 23.256192609619028,
+              "rmse": 27.440765552589117,
+              "r2": -0.7410841756054452,
+              "fold": 3,
+              "test_reference_groups": [
+                "Reference8"
+              ],
+              "n_test": 30
+            },
+            {
+              "mae": 22.577423417239213,
+              "rmse": 28.50226983947031,
+              "r2": -0.17683549038264657,
+              "fold": 4,
+              "test_reference_groups": [
+                "Reference18"
+              ],
+              "n_test": 28
+            },
+            {
+              "mae": 23.72524266375143,
+              "rmse": 26.731104061271473,
+              "r2": -1.5490486568306925,
+              "fold": 5,
+              "test_reference_groups": [
+                "Reference20",
+                "Reference21"
+              ],
+              "n_test": 41
+            }
+          ]
+        },
+        "random_forest": {
+          "out_of_reference_cv": {
+            "mae": 21.228002703578845,
+            "rmse": 24.676138230949537,
+            "r2": -0.2536722714051576
+          },
+          "folds": [
+            {
+              "mae": 24.414054954525955,
+              "rmse": 29.80758434639954,
+              "r2": -1.8071244057929081,
+              "fold": 1,
+              "test_reference_groups": [
+                "Reference17"
+              ],
+              "n_test": 37
+            },
+            {
+              "mae": 18.143567019544168,
+              "rmse": 20.527777621768216,
+              "r2": -0.13575891882237,
+              "fold": 2,
+              "test_reference_groups": [
+                "Reference19"
+              ],
+              "n_test": 34
+            },
+            {
+              "mae": 24.074392313002626,
+              "rmse": 28.190088275410552,
+              "r2": -0.8374697300281182,
+              "fold": 3,
+              "test_reference_groups": [
+                "Reference8"
+              ],
+              "n_test": 30
+            },
+            {
+              "mae": 16.996499456895208,
+              "rmse": 19.424522560205077,
+              "r2": 0.4534151771301296,
+              "fold": 4,
+              "test_reference_groups": [
+                "Reference18"
+              ],
+              "n_test": 28
+            },
+            {
+              "mae": 21.71769252300724,
+              "rmse": 23.116027506080833,
+              "r2": -0.90620997332219,
+              "fold": 5,
+              "test_reference_groups": [
+                "Reference20",
+                "Reference21"
+              ],
+              "n_test": 41
+            }
+          ]
+        }
+      },
+      "selected_model": "extra_trees",
+      "final_model_file": "models/public_research/benzene_cyclohexene/selectivity.joblib"
+    },
+    "Yield (%)": {
+      "unit": "percent",
+      "n": 170,
+      "models": {
+        "dummy_median": {
+          "out_of_reference_cv": {
+            "mae": 10.717035411764707,
+            "rmse": 14.02997219399953,
+            "r2": -0.11462178808274848
+          },
+          "folds": [
+            {
+              "mae": 11.29134054054054,
+              "rmse": 12.997601798148889,
+              "r2": -0.7599914082192714,
+              "fold": 1,
+              "test_reference_groups": [
+                "Reference17"
+              ],
+              "n_test": 37
+            },
+            {
+              "mae": 6.237647058823531,
+              "rmse": 7.744708250305685,
+              "r2": -0.4713663006923321,
+              "fold": 2,
+              "test_reference_groups": [
+                "Reference19"
+              ],
+              "n_test": 34
+            },
+            {
+              "mae": 7.459999999999999,
+              "rmse": 9.383487269311622,
+              "r2": -0.2238834484527792,
+              "fold": 3,
+              "test_reference_groups": [
+                "Reference8"
+              ],
+              "n_test": 30
+            },
+            {
+              "mae": 7.3761607142857155,
+              "rmse": 10.505042744439455,
+              "r2": -0.5458897528460898,
+              "fold": 4,
+              "test_reference_groups": [
+                "Reference18"
+              ],
+              "n_test": 28
+            },
+            {
+              "mae": 18.5781443902439,
+              "rmse": 21.775646035936344,
+              "r2": -0.7805893028244772,
+              "fold": 5,
+              "test_reference_groups": [
+                "Reference20",
+                "Reference21"
+              ],
+              "n_test": 41
+            }
+          ]
+        },
+        "extra_trees": {
+          "out_of_reference_cv": {
+            "mae": 11.483039457577124,
+            "rmse": 14.611860426153926,
+            "r2": -0.20899620563515175
+          },
+          "folds": [
+            {
+              "mae": 10.836967830540946,
+              "rmse": 12.076020368927725,
+              "r2": -0.5192588203314814,
+              "fold": 1,
+              "test_reference_groups": [
+                "Reference17"
+              ],
+              "n_test": 37
+            },
+            {
+              "mae": 11.835534367774542,
+              "rmse": 13.875389806224804,
+              "r2": -3.7228164382405815,
+              "fold": 2,
+              "test_reference_groups": [
+                "Reference19"
+              ],
+              "n_test": 34
+            },
+            {
+              "mae": 6.419329923282536,
+              "rmse": 7.639730793134782,
+              "r2": 0.18872585789126195,
+              "fold": 3,
+              "test_reference_groups": [
+                "Reference8"
+              ],
+              "n_test": 30
+            },
+            {
+              "mae": 7.314964550647969,
+              "rmse": 10.491316322251087,
+              "r2": -0.5418525161286427,
+              "fold": 4,
+              "test_reference_groups": [
+                "Reference18"
+              ],
+              "n_test": 28
+            },
+            {
+              "mae": 18.325410352125427,
+              "rmse": 21.820565043294845,
+              "r2": -0.7879429122639596,
+              "fold": 5,
+              "test_reference_groups": [
+                "Reference20",
+                "Reference21"
+              ],
+              "n_test": 41
+            }
+          ]
+        },
+        "random_forest": {
+          "out_of_reference_cv": {
+            "mae": 10.421248249446688,
+            "rmse": 14.223436873189177,
+            "r2": -0.1455736267180805
+          },
+          "folds": [
+            {
+              "mae": 5.580856053585157,
+              "rmse": 7.339403452527629,
+              "r2": 0.43881556579181724,
+              "fold": 1,
+              "test_reference_groups": [
+                "Reference17"
+              ],
+              "n_test": 37
+            },
+            {
+              "mae": 9.434887966767038,
+              "rmse": 12.09863934629604,
+              "r2": -2.5907382032871245,
+              "fold": 2,
+              "test_reference_groups": [
+                "Reference19"
+              ],
+              "n_test": 34
+            },
+            {
+              "mae": 6.123617203238917,
+              "rmse": 7.350307654823092,
+              "r2": 0.24903005205980466,
+              "fold": 3,
+              "test_reference_groups": [
+                "Reference8"
+              ],
+              "n_test": 30
+            },
+            {
+              "mae": 12.614719895541672,
+              "rmse": 17.53867174665051,
+              "r2": -3.308997781791951,
+              "fold": 4,
+              "test_reference_groups": [
+                "Reference18"
+              ],
+              "n_test": 28
+            },
+            {
+              "mae": 17.253991814167627,
+              "rmse": 20.475090177343663,
+              "r2": -0.5742485770719574,
+              "fold": 5,
+              "test_reference_groups": [
+                "Reference20",
+                "Reference21"
+              ],
+              "n_test": 41
+            }
+          ]
+        }
+      },
+      "selected_model": "random_forest",
+      "final_model_file": "models/public_research/benzene_cyclohexene/yield.joblib"
+    }
+  },
+  "model_artifacts": [
+    "models/public_research/benzene_cyclohexene/conversion.joblib",
+    "models/public_research/benzene_cyclohexene/selectivity.joblib",
+    "models/public_research/benzene_cyclohexene/yield.joblib"
+  ],
+  "limitations": [
+    "Only six reference groups are available; metrics have high sampling uncertainty.",
+    "Exact duplicates were removed; near-duplicates and repeated experimental conditions require scientific review.",
+    "Model selection uses grouped out-of-reference RMSE; reported scores are internal research estimates, not external validation.",
+    "No transfer to other catalyst chemistries or Sarv plant operation is authorized."
+  ]
+}
