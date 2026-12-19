@@ -56,9 +56,26 @@ def _inspect_xlsx(path: Path):
     wb = load_workbook(path, read_only=True, data_only=True)
     sheets = []
     total_rows = 0
+    is_eth = path.name.startswith("eth_")
     for ws in wb.worksheets:
-        rows = max(ws.max_row - 1, 0)
-        sheets.append({"name": ws.title, "rows_excluding_header": rows, "columns": ws.max_column})
+        iterator = ws.iter_rows(values_only=True)
+        next(iterator, None)  # first header row
+        if is_eth:
+            next(iterator, None)  # second-level header row in ETH workbooks
+        rows = 0
+        blank_rows = 0
+        for row in iterator:
+            if any(value is not None and (not isinstance(value, str) or value.strip()) for value in row):
+                rows += 1
+            else:
+                blank_rows += 1
+        sheets.append({
+            "name": ws.title,
+            "rows_excluding_headers": rows,
+            "header_rows": 2 if is_eth else 1,
+            "blank_rows": blank_rows,
+            "columns": ws.max_column,
+        })
         total_rows += rows
     wb.close()
     return {"sheets": sheets, "total_data_rows_across_sheets": total_rows}
