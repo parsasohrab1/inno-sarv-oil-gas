@@ -24,6 +24,11 @@ const FAMILY_FA = { "H2-SR": "ریفرمینگ بخار هیدروژن", "NH3-SR
 const familyName = (key) => FAMILY_FA[key] || key;
 const MODEL_FA = { extra_trees: "درخت‌های بسیار تصادفی", random_forest: "جنگل تصادفی", dummy_median: "خط مبنای میانه", ridge: "رگرسیون ریج" };
 const TARGET_FA = { "Conversion (%)": "تبدیل (%)", "Selectivity (%)": "انتخاب‌پذیری (%)", "Yield (%)": "بازده (%)" };
+const VALIDATION_FA = {
+  "GroupKFold; entire Reference groups held out in each fold": "اعتبارسنجی گروهی؛ در هر دور، گروه‌های مرجع به‌طور کامل کنار گذاشته شدند",
+  "GroupKFold; entire workbook campaign sheets held out": "اعتبارسنجی گروهی؛ در هر دور، یک شیت کامل کمپین کنار گذاشته شد",
+};
+const validationLabel = (value) => VALIDATION_FA[value] || value;
 
 const ACTION = {
   continue: ["ادامه بهره‌برداری", "low"],
@@ -702,7 +707,7 @@ function ResearchModels() {
       <div className="card stack">
         <h3>پروتکل داده و اعتبارسنجی</h3>
         <p>رکوردهای یکتا: {fa(data.unique_records_used)} | تکراری‌های دقیق حذف‌شده: {fa(data.exact_duplicate_rows_removed)} | ردیف‌های خالی: {fa(data.blank_rows_skipped)}</p>
-        <p>گروه‌های منبع: {fa(data.reference_groups.length)} | روش: {data.validation}</p>
+        <p>گروه‌های منبع: {fa(data.reference_groups.length)} | روش: {validationLabel(data.validation)}</p>
         <p>زمان اجرا: {new Date(data.generated_at).toLocaleString("fa-IR")}</p>
       </div>
       <div className="grid modules">
@@ -745,7 +750,7 @@ function EthResearchModels() {
       <div className="card stack">
         <h3>دامنه و اعتبارسنجی</h3>
         <p>رکورد کامل: {fa(data.complete_measured_records_used)} | گروه‌های کمپین: {fa(data.campaign_groups.length)} | ردیف خالی: {fa(data.blank_rows_skipped)}</p>
-        <p>هدف: {data.target}</p>
+        <p>هدف: فعالیت اندازه‌گیری‌شده — STYHA (میلی‌گرم بر ساعت به‌ازای گرم کاتالیست)</p>
         <p>اعتبارسنجی: {data.validation}</p>
         <p>مدل منتخب: <Pill kind={data.selected_model ? "low" : "watch"}>{MODEL_FA[data.selected_model] || data.selected_model || "بهبود معتبر نسبت به خط مبنا ندارد"}</Pill></p>
         <p>بهبود RMSE نسبت به خط مبنا: {(data.candidate_rmse_gain_vs_baseline * 100).toFixed(2)}٪ | فولدهای بهتر: {fa(data.folds_better_than_baseline)} از ۵</p>
