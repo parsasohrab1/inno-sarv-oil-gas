@@ -44,7 +44,7 @@ const MODULES = [
     maturity: "TRL 5 تأیید نشده",
     data: "داده‌های واقعی مشخصه‌یابی XRD و SEM-EDS کاتالیست‌های RWGS؛ داده‌های BET، TGA، XPS، SEM و TEM برای کاتالیست‌های Pd",
     source: "https://zenodo.org/records/13474908",
-    placement: "منابع شناسایی شده؛ برای استفاده باید فایل‌ها، روش آزمون، واحدها و مجوز بررسی و ingest شوند.",
+    placement: "فایل‌های XRD، SEM-EDS و پروتکل ساخت از Zenodo با کنترل MD5 دریافت و در data/public_datasets/rwgs_characterization/ جانمایی شده‌اند؛ مجوز CC-BY-4.0.",
     gap: "رکوردهای بچ تولیدی دارای برچسب قبول/رد، گواهی مواد اولیه، استحکام خردایش، رطوبت و آزمون کور در سطح بچ."
   },
   {
