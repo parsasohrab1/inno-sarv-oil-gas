@@ -13,6 +13,7 @@ const NAV = [
   ["plants", "پایش واحد مشتری"],
   ["economics", "فنی و اقتصادی"],
   ["evidence", "شواهد شبیه‌سازی"],
+  ["benchmark", "بنچمارک بین‌المللی"],
 ];
 
 const ACTION = {
@@ -580,7 +581,69 @@ function Evidence() {
   );
 }
 
-const PAGES = {
+
+function Benchmark() {
+  const { data, error } = useLoad("/api/benchmark");
+  if (error) return <div className="error">{error}</div>;
+  if (!data) return <p className="lede">در حال دریافت بنچمارک…</p>;
+  const labels = {
+    documented: "مستند شده",
+    partial: "جزئی",
+    not_publicly_established: "احراز عمومی نشد",
+    simulation_only: "فقط شبیه‌سازی",
+    not_connected: "متصل نیست",
+  };
+  const columns = [
+    ["performance", "پیش‌بینی عملکرد"], ["live_data", "داده زنده"],
+    ["digital_twin", "دوقلوی دیجیتال"], ["rnd", "تحقیق و توسعه"],
+    ["qc", "کنترل کیفیت"], ["lifecycle", "چرخه عمر"],
+  ];
+  return (
+    <div className="stack">
+      <div className="notice">{data.disclaimer}</div>
+      <div className="scroll">
+        <table>
+          <thead><tr><th>محصول</th>{columns.map(([key, title]) => <th key={key}>{title}</th>)}<th>منبع</th></tr></thead>
+          <tbody>{data.vendors.map((vendor) => (
+            <tr key={vendor.name}>
+              <td>{vendor.name}</td>
+              {columns.map(([key]) => <td key={key}><Pill kind={vendor[key] === "documented" ? "low" : vendor[key] === "simulation_only" || vendor[key] === "not_connected" ? "critical" : "watch"}>{labels[vendor[key]] || vendor[key]}</Pill></td>)}
+              <td><a href={vendor.source} target="_blank" rel="noreferrer">مشاهده</a></td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <p className="lede">«احراز عمومی نشد» به معنی فقدان قابلیت نیست؛ فقط در منبع بررسی‌شده مستند نشده است. این جدول بنچمارک قابلیت‌هاست، نه مقایسه دقت یا قیمت.</p>
+    </div>
+  );
+}
+
+function LiveStatus({ status, error }) {
+  if (error) return <div className="live-banner live-error">وضعیت داده: خطا در دریافت — {error}</div>;
+  if (!status) return <div className="live-banner">در حال بررسی وضعیت منابع داده…</div>;
+  return (
+    <section className="live-panel">
+      <div className="live-summary">
+        <strong>پایش وضعیت داشبورد</strong>
+        <Pill kind="critical">شبیه‌سازی؛ بدون اتصال زنده به سرو</Pill>
+        <span>بررسی سرویس: {new Date(status.checked_at).toLocaleTimeString("fa-IR")}</span>
+        <span>داده نمونه از زمان راه‌اندازی: {new Date(status.data_generated_at).toLocaleString("fa-IR")}</span>
+      </div>
+      <div className="live-grid">
+        {status.modules.map((item) => (
+          <div className="live-item" key={item.id}>
+            <strong>{item.title}</strong>
+            <Pill kind="critical">منبع متصل نیست</Pill>
+            <small>{item.source_label}</small>
+          </div>
+        ))}
+      </div>
+      <small>این نوار هر ۵ ثانیه وضعیت سرویس را بررسی می‌کند؛ تازه‌سازی وضعیت به معنی ورود داده جدید از تجهیزات یا واحد تولیدی نیست.</small>
+    </section>
+  );
+}
+
+\nconst PAGES = {
   overview: Overview,
   twin: Twin,
   performance: Performance,
@@ -591,12 +654,12 @@ const PAGES = {
   regen: Regen,
   plants: Plants,
   economics: Economics,
-  evidence: Evidence,
+  evidence: Evidence,\n  benchmark: Benchmark,
 };
 
 export default function App() {
   const [session, setSession] = useState(() => getSession());
-  const [view, setView] = useState("overview");
+  const [view, setView] = useState("overview");\n  const [liveStatus, setLiveStatus] = useState(null);\n  const [liveError, setLiveError] = useState("");
 
   useEffect(() => {
     const onOut = () => setSession(null);
