@@ -81,7 +81,7 @@ export default function ModuleReadiness() {
       </div>
       <div className="grid kpis">
         <div className="card"><div className="label">کل ماژول‌ها</div><strong>۹</strong></div>
-        <div className="card"><div className="label">ماژول دارای داده/مدل پژوهشی در مخزن</div><strong>۲</strong></div>
+        <div className="card"><div className="label">ماژول دارای داده پژوهشی در مخزن</div><strong>۴</strong></div>
         <div className="card"><div className="label">منابع عمومی مرتبط شناسایی‌شده</div><strong>۷</strong></div>
         <div className="card"><div className="label">تأیید TRL 5</div><strong>۰</strong></div>
       </div>
