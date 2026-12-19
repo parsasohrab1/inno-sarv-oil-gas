@@ -49,7 +49,7 @@ function useLoad(path) {
 
 function Login({ onIn }) {
   const [username, setUsername] = useState("engineer");
-  const [password, setPassword] = useState("sarv-ops");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
   async function submit(event) {
@@ -93,10 +93,7 @@ function Login({ onIn }) {
           <button className="primary" type="submit">ورود</button>
         </form>
         <div className="accounts">
-          <div>کارشناس تحقیق و توسعه: <code>researcher / sarv-rd</code></div>
-          <div>کنترل کیفیت تولید: <code>quality / sarv-qc</code></div>
-          <div>مهندس فرایند: <code>engineer / sarv-ops</code></div>
-          <div>کارشناس فنی و اقتصادی: <code>analyst / sarv-eco</code></div>
+          حساب‌های کاربری و گذرواژه‌ها باید توسط مدیر سامانه در متغیرهای محیطی سرور تنظیم شوند.
         </div>
       </div>
     </div>
