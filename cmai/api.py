@@ -1,11 +1,13 @@
 """رابط HTTP کنسول CatalystMind."""
 
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from cmai.benchmark import router as benchmark_router
 from cmai.domain import ACTION_FA, FAMILIES, FAIL_FA, MODULES, PLANTS, off_window
 from cmai.engine import rationale, recommend, root_causes, scenario
 from cmai.pipeline import prepare
@@ -62,6 +64,7 @@ async def lifespan(_app):
     STATE["batches"] = payload["batches"]
     STATE["charges"] = payload["charges"]
     STATE["report"] = payload["report"]
+    STATE["loaded_at"] = datetime.now(timezone.utc).isoformat()
     yield
 
 
