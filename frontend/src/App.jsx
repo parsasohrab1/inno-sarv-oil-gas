@@ -725,6 +725,41 @@ function ResearchModels() {
   );
 }
 
+function EthResearchModels() {
+  const { data, error } = useLoad("/api/research-models/eth");
+  if (error) return <div className="error">{error}</div>;
+  if (!data) return <p className="lede">در حال خواندن مدل پژوهشی ETH…</p>;
+  if (data.status === "not_trained") return <div className="notice">{data.message}</div>;
+  return (
+    <div className="stack">
+      <div className="notice">
+        این مدل به‌صورت مستقل برای سنتز الکل‌های بالاتر ارزیابی شده است. ورودی‌ها فقط ترکیب واقعی XRF و شرایط واقعی واکنش‌اند؛ ستون‌های ترکیب پیشنهادی، STY پیش‌بینی‌شده و acquisition function وارد ویژگی‌ها نشده‌اند. این مدل برای واحد سرو تأیید نشده است.
+      </div>
+      <div className="card stack">
+        <h3>دامنه و اعتبارسنجی</h3>
+        <p>رکورد کامل: {fa(data.complete_measured_records_used)} | گروه‌های کمپین: {fa(data.campaign_groups.length)} | ردیف خالی: {fa(data.blank_rows_skipped)}</p>
+        <p>هدف: {data.target}</p>
+        <p>اعتبارسنجی: {data.validation}</p>
+        <p>مدل منتخب: <Pill kind={data.selected_model ? "low" : "watch"}>{data.selected_model || "بهبود معتبر نسبت به خط مبنا ندارد"}</Pill></p>
+        <p>بهبود RMSE نسبت به خط مبنا: {(data.candidate_rmse_gain_vs_baseline * 100).toFixed(2)}٪ | فولدهای بهتر: {fa(data.folds_better_than_baseline)} از ۵</p>
+      </div>
+      <div className="card stack">
+        <h3>مقایسه مدل‌ها — MAE / RMSE / R²</h3>
+        {Object.entries(data.models).map(([name, result]) => (
+          <div className="benchmark-row" key={name}>
+            <strong>{name}</strong>
+            <span>MAE: {result.out_of_campaign_cv.mae.toFixed(3)}</span>
+            <span>RMSE: {result.out_of_campaign_cv.rmse.toFixed(3)}</span>
+            <span>R²: {result.out_of_campaign_cv.r2.toFixed(3)}</span>
+          </div>
+        ))}
+      </div>
+      <div className="notice">محدودیت: فقط پنج شیت کمپین برای اعتبارسنجی گروهی وجود دارد؛ نتایج برآورد پژوهشی با عدم‌قطعیت بالا هستند و اعتبارسنجی مستقل آینده‌نگر محسوب نمی‌شوند.</div>
+      <p><a href="https://github.com/parsasohrab1/inno-sarv-oil-gas/blob/main/reports/eth_higher_alcohol_model_evaluation.json" target="_blank" rel="noreferrer">گزارش کامل ارزیابی مدل ETH در GitHub</a></p>
+    </div>
+  );
+}
+
 function LiveStatus({ status, error }) {
   if (error) return <div className="live-banner live-error">وضعیت داده: خطا در دریافت — {error}</div>;
   if (!status) return <div className="live-banner">در حال بررسی وضعیت منابع داده…</div>;
@@ -766,6 +801,7 @@ const PAGES = {
   benchmark: Benchmark,
   datasets: PublicDatasets,
   researchModels: ResearchModels,
+  ethModels: EthResearchModels,
 };
 
 export default function App() {
