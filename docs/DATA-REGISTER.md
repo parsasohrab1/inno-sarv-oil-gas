@@ -8,6 +8,8 @@
 | Sarv historian / DCS export | Real operating time series | Modules 1–4, 8–9 | Requires customer authorization, tag dictionary, units and timestamps | Not supplied |
 | Sarv LIMS / lab records | Real catalyst and product assays | Modules 2, 3, 5–7 | Requires anonymization and method metadata | Not supplied |
 | Sarv manufacturing batch records | Real QC / manufacturing | Module 6 | Requires batch identifiers, certificates and test methods | Not supplied |
+| ETH Zurich / Zenodo 11639494 | Experimental + computational catalytic performance data for higher-alcohol synthesis | R&D screening only, with experimental/computational rows kept distinct | Domain-specific; not Sarv data or universal refinery catalyst data | Downloader and dashboard registry implemented; download pending execution on a network-enabled host |
+| Science Data Bank 10.57760/sciencedb.27385 | 178 literature-derived experimental records for benzene-to-cyclohexene selective hydrogenation | Reaction-specific conversion/selectivity/yield research | Different reaction chemistry from Sarv use cases; do not transfer targets directly | Downloader and dashboard registry implemented; download pending execution on a network-enabled host |
 | Catalysis-Hub / CatApp | Published computational surface-reaction energies and barriers | R&D feature research and literature-linked materials exploration | DFT reaction data; not industrial catalyst run-length, plant telemetry or QC labels | Candidate; not ingested |
 | Open Catalyst Project OC20 / OC22 | Computational adsorption / catalyst structure-energy-force data | Materials-level representation learning and R&D exploration | Large computational dataset; domain differs from refinery catalyst lifecycle data | Candidate; not ingested |
 | Existing `data/simulation_report.json`, `results/simulation_seeds.json` | Generated simulation outputs | Software tests and simulation demonstration only | Not real measurements; must remain visibly labelled simulated | Present in repository |
@@ -35,3 +37,10 @@
 ## Honest data status
 
 As of this revision, no real Sarv operational, laboratory or production dataset has been downloaded into this repository. The public research sources above are documented as candidates only. The existing model evidence remains simulation-only.
+
+
+## New public-dataset dashboard integration (2026-12-19)
+
+The repository now includes `cmai/public_datasets.py`, authenticated API routes `GET /api/datasets` and `POST /api/datasets/refresh`, and the frontend page «داده‌های مرجع کاتالیست». The refresh action downloads the two Excel workbooks to `data/public_datasets/`, checks the Zenodo MD5 where published, inspects workbook sheets and row counts, and records the refresh timestamp and checksum in a local registry.
+
+**Execution status:** Code is committed, but the downloads have not yet been executed in this environment. The current execution container could not resolve external DNS. The dashboard will show «هنوز دانلود نشده» until the refresh action succeeds on a host with outbound HTTPS access. No model training or performance claims have been made from these datasets.
