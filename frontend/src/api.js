@@ -13,6 +13,12 @@ export function clearSession() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
+const API_ERRORS_FA = {
+  auth: "دسترسی معتبر نیست؛ دوباره وارد شوید.",
+  account_not_configured: "این حساب کاربری هنوز در تنظیمات امن سرور فعال نشده است.",
+  charge: "شارژ موردنظر پیدا نشد.",
+};
+
 export async function api(path, options = {}) {
   const headers = { ...(options.headers || {}) };
   if (options.body) headers["Content-Type"] = "application/json";
@@ -27,8 +33,10 @@ export async function api(path, options = {}) {
     throw error;
   }
   if (!response.ok) {
-    const text = await response.text();
-    throw new Error(text || response.statusText);
+    const raw = await response.text();
+    let detail = "";
+    try { detail = JSON.parse(raw).detail || ""; } catch { detail = ""; }
+    throw new Error(API_ERRORS_FA[detail] || "درخواست انجام نشد. وضعیت سرویس و داده‌ها را بررسی کنید.");
   }
   return response.json();
 }
