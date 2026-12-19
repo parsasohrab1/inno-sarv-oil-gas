@@ -15,6 +15,7 @@ const NAV = [
   ["evidence", "شواهد شبیه‌سازی"],
   ["benchmark", "بنچمارک بین‌المللی"],
   ["datasets", "داده‌های مرجع کاتالیست"],
+  ["researchModels", "مدل‌های پژوهشی واقعی"],
 ];
 
 const ACTION = {
@@ -678,6 +679,51 @@ function PublicDatasets() {
 }
 
 
+
+function ResearchModels() {
+  const { data, error } = useLoad("/api/research-models");
+  if (error) return <div className="error">{error}</div>;
+  if (!data) return <p className="lede">در حال خواندن ارزیابی مدل‌های پژوهشی…</p>;
+  if (data.status === "not_trained") {
+    return <div className="notice">{data.message} این بخش پس از اجرای اعتبارسنجی گروهی منابع، نتایج را نمایش می‌دهد.</div>;
+  }
+  return (
+    <div className="stack">
+      <div className="notice">
+        این مدل‌ها فقط برای پژوهش هیدروژناسیون انتخابی بنزن به سیکلوهگزن هستند؛ داده‌ها از منابع ادبیات گردآوری شده‌اند و مدل عملیاتی کاتالیست سرو محسوب نمی‌شوند. اعتبارسنجی با نگه‌داشتن کامل گروه‌های Reference انجام شده است.
+      </div>
+      <div className="card stack">
+        <h3>پروتکل داده و اعتبارسنجی</h3>
+        <p>رکوردهای یکتا: {fa(data.unique_records_used)} | تکراری‌های دقیق حذف‌شده: {fa(data.exact_duplicate_rows_removed)} | ردیف‌های خالی: {fa(data.blank_rows_skipped)}</p>
+        <p>گروه‌های منبع: {fa(data.reference_groups.length)} | روش: {data.validation}</p>
+        <p>زمان اجرا: {new Date(data.generated_at).toLocaleString("fa-IR")}</p>
+      </div>
+      <div className="grid modules">
+        {Object.entries(data.targets).map(([target, item]) => (
+          <article className="card module" key={target}>
+            <div className="index">هدف پژوهشی — درصد</div>
+            <h3>{target}</h3>
+            <p>مدل منتخب: <Pill kind="low">{item.selected_model}</Pill></p>
+            <p>تعداد نمونه: {fa(item.n)}</p>
+            {Object.entries(item.models).map(([name, result]) => (
+              <div className="benchmark-row" key={name}>
+                <strong>{name}</strong>
+                <span>MAE: {result.out_of_reference_cv.mae.toFixed(3)}</span>
+                <span>RMSE: {result.out_of_reference_cv.rmse.toFixed(3)}</span>
+                <span>R²: {result.out_of_reference_cv.r2.toFixed(3)}</span>
+              </div>
+            ))}
+          </article>
+        ))}
+      </div>
+      <div className="notice">
+        محدودیت: فقط شش گروه مرجع در مجموعه داده وجود دارد؛ بنابراین عدم‌قطعیت ارزیابی بالاست. این نتایج برآورد پژوهشی داخلی‌اند، نه اعتبارسنجی مستقل یا تضمین تعمیم به واحد صنعتی.
+      </div>
+      <p><a href="/reports/benzene_cyclohexene_model_evaluation.json" target="_blank" rel="noreferrer">گزارش کامل ارزیابی مدل‌ها</a></p>
+    </div>
+  );
+}
+
 function LiveStatus({ status, error }) {
   if (error) return <div className="live-banner live-error">وضعیت داده: خطا در دریافت — {error}</div>;
   if (!status) return <div className="live-banner">در حال بررسی وضعیت منابع داده…</div>;
@@ -718,6 +764,7 @@ const PAGES = {
   evidence: Evidence,
   benchmark: Benchmark,
   datasets: PublicDatasets,
+  researchModels: ResearchModels,
 };
 
 export default function App() {
