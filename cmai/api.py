@@ -2,6 +2,8 @@
 
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+import json
+from pathlib import Path
 import hmac
 import os
 import secrets
@@ -308,3 +310,15 @@ def public_datasets(_user=Depends(_auth)):
 @app.post("/api/datasets/refresh")
 def refresh_public_datasets(_user=Depends(_auth)):
     return refresh_datasets()
+
+
+@app.get("/api/research-models")
+def research_models(_user=Depends(_auth)):
+    report_path = Path(__file__).resolve().parents[1] / "reports" / "benzene_cyclohexene_model_evaluation.json"
+    if not report_path.exists():
+        return {
+            "status": "not_trained",
+            "scope": "benzene-to-cyclohexene selective hydrogenation only",
+            "message": "مدل پژوهشی هنوز اجرا و اعتبارسنجی نشده است.",
+        }
+    return json.loads(report_path.read_text(encoding="utf-8"))
