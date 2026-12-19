@@ -20,6 +20,11 @@ const NAV = [
   ["researchModels", "مدل‌های پژوهشی واقعی"],
 ];
 
+const FAMILY_FA = { "H2-SR": "ریفرمینگ بخار هیدروژن", "NH3-SR": "ریفرمینگ اولیه آمونیاک", MEOH: "سنتز متانول", HDS: "هیدروگوگردزدایی", DRI: "ریفرمینگ احیای مستقیم" };
+const familyName = (key) => FAMILY_FA[key] || key;
+const MODEL_FA = { extra_trees: "درخت‌های بسیار تصادفی", random_forest: "جنگل تصادفی", dummy_median: "خط مبنای میانه", ridge: "رگرسیون ریج" };
+const TARGET_FA = { "Conversion (%)": "تبدیل (%)", "Selectivity (%)": "انتخاب‌پذیری (%)", "Yield (%)": "بازده (%)" };
+
 const ACTION = {
   continue: ["ادامه بهره‌برداری", "low"],
   regen: ["احیا", "watch"],
@@ -350,7 +355,7 @@ function Optimize() {
           شارژ خارج از پنجره
           <select value={id} onChange={(e) => { setId(e.target.value); setResult(null); }}>
             {rows.slice(0, 60).map((row) => (
-              <option key={row.id} value={row.id}>{row.id} — {row.plant_fa} — {row.family}</option>
+              <option key={row.id} value={row.id}>{row.id} — {row.plant_fa} — {familyName(row.family)}</option>
             ))}
           </select>
         </label>
@@ -704,13 +709,13 @@ function ResearchModels() {
         {Object.entries(data.targets).map(([target, item]) => (
           <article className="card module" key={target}>
             <div className="index">هدف پژوهشی — درصد</div>
-            <h3>{target}</h3>
+            <h3>{TARGET_FA[target] || target}</h3>
             <p>وضعیت مدل: <Pill kind={item.selected_model ? "low" : "watch"}>{item.selected_model || "بهبود معتبر نسبت به خط مبنا ندارد"}</Pill></p>
             <p>بهبود RMSE نسبت به خط مبنا: {(item.candidate_rmse_gain_vs_baseline * 100).toFixed(2)}٪ | فولدهای بهتر: {fa(item.folds_better_than_baseline)} از ۵</p>
             <p>تعداد نمونه: {fa(item.n)}</p>
             {Object.entries(item.models).map(([name, result]) => (
               <div className="benchmark-row" key={name}>
-                <strong>{name}</strong>
+                <strong>{MODEL_FA[name] || name}</strong>
                 <span>MAE: {result.out_of_reference_cv.mae.toFixed(3)}</span>
                 <span>RMSE: {result.out_of_reference_cv.rmse.toFixed(3)}</span>
                 <span>R²: {result.out_of_reference_cv.r2.toFixed(3)}</span>
