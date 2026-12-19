@@ -14,6 +14,7 @@ const NAV = [
   ["economics", "فنی و اقتصادی"],
   ["evidence", "شواهد شبیه‌سازی"],
   ["benchmark", "بنچمارک بین‌المللی"],
+  ["datasets", "داده‌های مرجع کاتالیست"],
 ];
 
 const ACTION = {
@@ -615,6 +616,68 @@ function Benchmark() {
   );
 }
 
+function PublicDatasets() {
+  const { data, error } = useLoad("/api/datasets");
+  const [snapshot, setSnapshot] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const current = snapshot || data;
+
+  async function refresh() {
+    setBusy(true);
+    setMessage("");
+    try {
+      const result = await api("/api/datasets/refresh", { method: "POST" });
+      setSnapshot(result);
+      const ok = result.results.filter((item) => item.ok).length;
+      setMessage(`دریافت موفق ${fa(ok)} از ${fa(result.results.length)} مجموعه داده.`);
+    } catch (err) {
+      setMessage(`دریافت داده ناموفق بود: ${err.message}`);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (error && !current) return <div className="error">{error}</div>;
+  if (!current) return <p className="lede">در حال بررسی منابع داده…</p>;
+  return (
+    <div className="stack">
+      <div className="notice">
+        داده‌های عمومی در این صفحه با منشأ، دامنه شیمیایی و نوع داده ثبت می‌شوند. دانلودشدن به معنی تأیید کاربرد در واحد سرو یا آموزش خودکار مدل نیست. داده‌های DFT، آزمایشگاهی و عملیاتی نباید در یک هدف پیش‌بینی ادغام شوند.
+      </div>
+      <div className="card stack">
+        <div className="compare">
+          <div><h3>مخزن داده عمومی</h3><p>مسیر سرور: {current.directory}</p></div>
+          <div><button className="primary" type="button" disabled={busy} onClick={refresh}>{busy ? "در حال دریافت…" : "دانلود / به‌روزرسانی داده‌ها"}</button></div>
+        </div>
+        {message ? <p className="lede">{message}</p> : null}
+        {current.training_policy ? <p className="lede">{current.training_policy}</p> : null}
+      </div>
+      <div className="grid modules">
+        {current.datasets.map((item) => (
+          <article className="card module" key={item.id}>
+            <div className="index">{item.kind}</div>
+            <h3>{item.title}</h3>
+            <p>{item.domain}</p>
+            <p>وضعیت: <Pill kind={item.downloaded ? "low" : "watch"}>{item.downloaded ? "دانلود شده" : "هنوز دانلود نشده"}</Pill></p>
+            <p>تعداد ردیف‌های داده: {item.inspection ? fa(item.inspection.total_data_rows_across_sheets) : "پس از دانلود مشخص می‌شود"}</p>
+            <p>حجم: {item.bytes ? fa(item.bytes) + " بایت" : "—"}</p>
+            <p>آخرین دریافت: {item.downloaded_at ? new Date(item.downloaded_at).toLocaleString("fa-IR") : "—"}</p>
+            <p>کاربرد مجاز مدل‌سازی: {item.target_use}</p>
+            <p>مجوز: {item.license}</p>
+            <p><a href={item.source} target="_blank" rel="noreferrer">رکورد / منبع اصلی</a></p>
+            <small>{item.citation}</small>
+          </article>
+        ))}
+      </div>
+      {snapshot?.results?.some((item) => !item.ok) ? (
+        <div className="error">{snapshot.results.filter((item) => !item.ok).map((item) => `${item.id}: ${item.error}`).join(" | ")}</div>
+      ) : null}
+    </div>
+  );
+}
+
+
 function LiveStatus({ status, error }) {
   if (error) return <div className="live-banner live-error">وضعیت داده: خطا در دریافت — {error}</div>;
   if (!status) return <div className="live-banner">در حال بررسی وضعیت منابع داده…</div>;
@@ -654,6 +717,7 @@ const PAGES = {
   economics: Economics,
   evidence: Evidence,
   benchmark: Benchmark,
+  datasets: PublicDatasets,
 };
 
 export default function App() {
