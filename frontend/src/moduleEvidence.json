@@ -1,0 +1,1238 @@
+{
+  "generated_utc": "2026-12-20T10:54:51.835480+00:00",
+  "regeneration": {
+    "records": [
+      {
+        "id": "REGEN-001",
+        "catalyst": "CoMo/Al2O3",
+        "history": "industrial ULSD HDS; ~2.5 years",
+        "treatment": "oxidative regeneration",
+        "recovery_min_pct": 70.0,
+        "recovery_max_pct": 85.0,
+        "finding": "70–85% initial activity restored",
+        "doi": "10.1016/j.fuproc.2018.01.008"
+      },
+      {
+        "id": "REGEN-002",
+        "catalyst": "CoMo/Al2O3",
+        "history": "same study",
+        "treatment": "organic acid/glycol/DMSO rejuvenation",
+        "recovery_min_pct": null,
+        "recovery_max_pct": null,
+        "finding": "complete restoration reported; no numeric percentage assigned",
+        "doi": "10.1016/j.fuproc.2018.01.008"
+      },
+      {
+        "id": "REGEN-003",
+        "catalyst": "V2O5-WO3/TiO2",
+        "history": "tail-end SCR waste-incineration plant",
+        "treatment": "thermal regeneration in air",
+        "recovery_min_pct": 87.0,
+        "recovery_max_pct": 87.0,
+        "finding": "87% original SCR rate at 200 C",
+        "doi": "10.3390/catal9050464"
+      },
+      {
+        "id": "REGEN-004",
+        "catalyst": "V2O5-WO3/TiO2",
+        "history": "same study",
+        "treatment": "water washing at room temperature",
+        "recovery_min_pct": null,
+        "recovery_max_pct": null,
+        "finding": "almost complete low-temperature SCR activity recovery",
+        "doi": "10.3390/catal9050464"
+      },
+      {
+        "id": "REGEN-005",
+        "catalyst": "NiMo/Al2O3",
+        "history": "commercial shale-oil hydrogenation catalyst",
+        "treatment": "oxidative coke burnoff vs H2/solvent",
+        "recovery_min_pct": null,
+        "recovery_max_pct": null,
+        "finding": "low-O2 oxidative burnoff more effective; promoter loss risk reported",
+        "doi": "10.1021/ie970498m"
+      },
+      {
+        "id": "REGEN-006",
+        "catalyst": "ZSM-5",
+        "history": "catalytic fast pyrolysis",
+        "treatment": "oxidative regeneration at >=650 C",
+        "recovery_min_pct": null,
+        "recovery_max_pct": null,
+        "finding": "regeneration temperature effects studied; no numeric recovery extracted",
+        "doi": "10.1016/j.cattod.2018.06.025"
+      }
+    ],
+    "source_count": 6,
+    "status": "literature_evidence_only",
+    "note": "These are reported findings from separate catalyst systems; not a universal regeneration model or SARV operating data."
+  },
+  "plants": {
+    "ni_tos_summary": [
+      {
+        "catalyst": "NiAl2O3",
+        "points": 1216,
+        "conversion_start": 0.4541629294470057,
+        "conversion_end": 0.5592877114918733,
+        "selectivity_end": 0.9008986158201026,
+        "tos_end": 49.454441666666675
+      },
+      {
+        "catalyst": "NiCeO2",
+        "points": 1217,
+        "conversion_start": 0.5546237679168243,
+        "conversion_end": 0.6155820680775749,
+        "selectivity_end": 0.9239430545338412,
+        "tos_end": 49.43493333333333
+      },
+      {
+        "catalyst": "NiSiO2",
+        "points": 1019,
+        "conversion_start": 0.2673092264434709,
+        "conversion_end": 0.2756942783692152,
+        "selectivity_end": 0.2118562484646895,
+        "tos_end": 50.0
+      },
+      {
+        "catalyst": "NiZrO2",
+        "points": 1200,
+        "conversion_start": 0.5750034883426163,
+        "conversion_end": 0.5857823036760699,
+        "selectivity_end": 0.9081794743035526,
+        "tos_end": 50.0
+      }
+    ],
+    "pd_tos_summary": [
+      {
+        "shape": "Rods",
+        "temperature": 340.0,
+        "points": 201,
+        "conversion_start": 0.8801625428,
+        "conversion_end": 0.16734673269999997,
+        "drop": 0.7128158101,
+        "tos_end": 100.5867
+      },
+      {
+        "shape": "Rods",
+        "temperature": 360.0,
+        "points": 294,
+        "conversion_start": 0.8401196753000001,
+        "conversion_end": 0.1850702536,
+        "drop": 0.6550494217,
+        "tos_end": 100.238
+      },
+      {
+        "shape": "Rods",
+        "temperature": 320.0,
+        "points": 607,
+        "conversion_start": 0.7443222473,
+        "conversion_end": 0.12052471179999999,
+        "drop": 0.6237975354999999,
+        "tos_end": 100.082
+      },
+      {
+        "shape": "Cubes",
+        "temperature": 340.0,
+        "points": 174,
+        "conversion_start": 0.895513167,
+        "conversion_end": 0.29150256129999996,
+        "drop": 0.6040106057000001,
+        "tos_end": 100.55
+      },
+      {
+        "shape": "Cubes",
+        "temperature": 360.0,
+        "points": 584,
+        "conversion_start": 0.9597754544,
+        "conversion_end": 0.3988301645,
+        "drop": 0.5609452899,
+        "tos_end": 100.0180556
+      },
+      {
+        "shape": "Cubes",
+        "temperature": 320.0,
+        "points": 614,
+        "conversion_start": 0.5517006529999999,
+        "conversion_end": 0.2650668376,
+        "drop": 0.28663381539999994,
+        "tos_end": 100.0211667
+      },
+      {
+        "shape": "Octs",
+        "temperature": 340.0,
+        "points": 186,
+        "conversion_start": 0.18168389959999998,
+        "conversion_end": 0.1160904289,
+        "drop": 0.06559347069999998,
+        "tos_end": 100.0733
+      },
+      {
+        "shape": "Octs",
+        "temperature": 320.0,
+        "points": 587,
+        "conversion_start": 0.0381481926,
+        "conversion_end": 0.0411349787,
+        "drop": -0.0029867860999999996,
+        "tos_end": 100.0612222
+      },
+      {
+        "shape": "Octs",
+        "temperature": 360.0,
+        "points": 430,
+        "conversion_start": 0.16284686669999998,
+        "conversion_end": 0.1712215484,
+        "drop": -0.008374681700000025,
+        "tos_end": 100.0027222
+      }
+    ],
+    "tep": {
+      "rows": 27103,
+      "features": 52,
+      "classes": 14,
+      "train": 18972,
+      "test": 8131,
+      "split": "chronological 70/30",
+      "accuracy": 0.7020046734718977,
+      "balanced_accuracy": 0.45334170509494925,
+      "macro_f1": 0.2492856398397242,
+      "note": "Partial simulated TEP subset only; no Sarv data or operational inference.",
+      "selected_model": "Original_RF_160_balanced_subsample",
+      "benchmark": {
+        "Original_RF_160_balanced_subsample": {
+          "accuracy": 0.7020046734718977,
+          "balanced_accuracy": 0.45334170509494925,
+          "macro_f1": 0.2492856398397242
+        },
+        "RF_240_balanced_subsample_sqrt": {
+          "accuracy": 0.7028655761898905,
+          "balanced_accuracy": 0.4493248060484474,
+          "macro_f1": 0.24645329665522023
+        },
+        "RF_240_balanced_subsample_08": {
+          "accuracy": 0.7018816873693272,
+          "balanced_accuracy": 0.45819711981476946,
+          "macro_f1": 0.21137334360742374
+        },
+        "ExtraTrees_240_balanced_sqrt": {
+          "accuracy": 0.6637559955725003,
+          "balanced_accuracy": 0.40385112986721367,
+          "macro_f1": 0.22115966898808564
+        }
+      },
+      "selection_metric": "Macro-F1 then balanced accuracy; chronological holdout"
+    },
+    "customer_data_connected": false,
+    "note": "Ni/Pd are published laboratory time-on-stream datasets. TEP is a process simulation benchmark. No SARV historian/SCADA data is connected."
+  },
+  "economics": {
+    "catcost": {
+      "sheet_count": 18,
+      "formula_count": 15941,
+      "cell_count": 71515,
+      "sheets": [
+        "0 Instructions",
+        "1 Inputs",
+        "2 Materials",
+        "3a Step Method",
+        "3b Equip",
+        "3c Utilities",
+        "3d CapEx",
+        "3e OpEx",
+        "4 Spent Catalyst",
+        "5a Summary Outputs",
+        "5c Printable Outputs",
+        "Materials Library",
+        "Step Library",
+        "Equip. Library",
+        "Spent Cat Library",
+        "UnitConv",
+        "ChemPPI",
+        "CEPCI"
+      ]
+    },
+    "simulation": {
+      "unit": "شاخص نسبی شبیه‌سازی در افق ۱۸۰ روز، نه ریال",
+      "families": [
+        {
+          "family": "H2-SR",
+          "fa": "ریفرمینگ بخار هیدروژن",
+          "charges": 32,
+          "mean_activity": 0.6513342048422734,
+          "continue_cost": 531.9631277714948,
+          "policy_cost": 187.65190926281065,
+          "saving_vs_continue": 344.31121850868414,
+          "regen_share": 0.125,
+          "replace_share": 0.4375,
+          "continue_share": 0.4375
+        },
+        {
+          "family": "NH3-SR",
+          "fa": "ریفرمینگ اولیه آمونیاک",
+          "charges": 32,
+          "mean_activity": 0.6390708158395945,
+          "continue_cost": 559.2326681033852,
+          "policy_cost": 209.04289442858175,
+          "saving_vs_continue": 350.18977367480346,
+          "regen_share": 0.125,
+          "replace_share": 0.5,
+          "continue_share": 0.375
+        },
+        {
+          "family": "MEOH",
+          "fa": "سنتز متانول",
+          "charges": 32,
+          "mean_activity": 0.6513203801753397,
+          "continue_cost": 513.4307967732615,
+          "policy_cost": 202.5831989053554,
+          "saving_vs_continue": 310.8475978679061,
+          "regen_share": 0.0,
+          "replace_share": 0.5625,
+          "continue_share": 0.4375
+        },
+        {
+          "family": "HDS",
+          "fa": "هیدرودسولفوریزاسیون",
+          "charges": 32,
+          "mean_activity": 0.6476749054788224,
+          "continue_cost": 542.9937961669503,
+          "policy_cost": 212.93373416268253,
+          "saving_vs_continue": 330.0600620042678,
+          "regen_share": 0.0,
+          "replace_share": 0.59375,
+          "continue_share": 0.40625
+        },
+        {
+          "family": "DRI",
+          "fa": "ریفرمینگ احیای مستقیم",
+          "charges": 32,
+          "mean_activity": 0.6150687548009464,
+          "continue_cost": 578.6997759507896,
+          "policy_cost": 212.3361621446444,
+          "saving_vs_continue": 366.36361380614517,
+          "regen_share": 0.0,
+          "replace_share": 0.59375,
+          "continue_share": 0.40625
+        }
+      ],
+      "saving_vs_continue": 340.35445317236133
+    },
+    "model_status": {
+      "status": "CatCost 1.1.1 workbook structurally inspected; no SARV-specific cost prediction or recalculated outputs",
+      "inputs": [
+        "raw material prices",
+        "batch size and synthesis route",
+        "equipment CapEx",
+        "labor and utilities",
+        "yield/scrap",
+        "regeneration/replacement",
+        "downtime",
+        "spent catalyst recovery/disposal"
+      ],
+      "financial_metrics_computed": false
+    },
+    "note": "CatCost is an internal non-commercial reference workbook; no SARV-specific costs or financial outputs are available. The relative figures below are synthetic simulation indices, not currency."
+  },
+  "simulation": {
+    "seed": 14,
+    "metrics": {
+      "activity_r2": 0.9838077787162934,
+      "activity_mae": 0.01788911765149113,
+      "selectivity_r2_meoh": 0.9974744073508787,
+      "spec_auroc": 0.9812127976190477,
+      "spec_recall_at_30": 0.8541666666666666,
+      "deact_auroc": 0.9990625,
+      "rul_spearman": 0.7867895230282433,
+      "optimizer_gain": 5.115502695821354,
+      "optimizer_in_envelope": 1.0,
+      "rd_spearman": 0.9826965897105355,
+      "rd_fail_recall_bottom30": 1.0,
+      "regen_agreement": 0.99375,
+      "monitor_recall": 0.975,
+      "monitor_precision": 0.9629629629629629,
+      "rca_supplier_hit": true
+    },
+    "gates": [
+      {
+        "key": "activity_r2",
+        "value": 0.9838077787162934,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "activity_mae",
+        "value": 0.01788911765149113,
+        "mode": "le",
+        "limit": 0.06,
+        "passed": true
+      },
+      {
+        "key": "selectivity_r2_meoh",
+        "value": 0.9974744073508787,
+        "mode": "ge",
+        "limit": 0.7,
+        "passed": true
+      },
+      {
+        "key": "spec_auroc",
+        "value": 0.9812127976190477,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "spec_recall_at_30",
+        "value": 0.8541666666666666,
+        "mode": "ge",
+        "limit": 0.65,
+        "passed": true
+      },
+      {
+        "key": "deact_auroc",
+        "value": 0.9990625,
+        "mode": "ge",
+        "limit": 0.8,
+        "passed": true
+      },
+      {
+        "key": "rul_spearman",
+        "value": 0.7867895230282433,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "optimizer_gain",
+        "value": 5.115502695821354,
+        "mode": "ge",
+        "limit": 0.08,
+        "passed": true
+      },
+      {
+        "key": "optimizer_in_envelope",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 1.0,
+        "passed": true
+      },
+      {
+        "key": "rd_spearman",
+        "value": 0.9826965897105355,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "rd_fail_recall_bottom30",
+        "value": 1.0,
+        "mode": "ge",
+        "limit": 0.65,
+        "passed": true
+      },
+      {
+        "key": "regen_agreement",
+        "value": 0.99375,
+        "mode": "ge",
+        "limit": 0.75,
+        "passed": true
+      },
+      {
+        "key": "monitor_recall",
+        "value": 0.975,
+        "mode": "ge",
+        "limit": 0.7,
+        "passed": true
+      },
+      {
+        "key": "monitor_precision",
+        "value": 0.9629629629629629,
+        "mode": "ge",
+        "limit": 0.6,
+        "passed": true
+      },
+      {
+        "key": "rca_supplier_hit",
+        "value": true,
+        "mode": "bool",
+        "limit": true,
+        "passed": true
+      }
+    ],
+    "summary": {
+      "batches_test": 160,
+      "charges_test": 160,
+      "spec_fail_rate": 0.3,
+      "fast_rate": 0.5,
+      "eligible_optimizer": 44,
+      "meoh_snapshots": 160
+    },
+    "passed": true,
+    "note": "Synthetic seeded test-bench evidence only. These metrics must not be interpreted as measured plant performance, model validation on customer data, or TRL 5 evidence."
+  },
+  "benchmark": {
+    "vendors": [
+      {
+        "name": "Clariant CLARITY Prime",
+        "performance": "documented",
+        "live_data": "documented",
+        "digital_twin": "partial",
+        "rnd": "not_publicly_established",
+        "qc": "not_publicly_established",
+        "lifecycle": "documented",
+        "source": "https://www.clariant.com/en/Corporate/News/2024/03/Clariant-launches-CLARITY-Prime"
+      },
+      {
+        "name": "Topsoe Connected Services / ClearView",
+        "performance": "documented",
+        "live_data": "documented",
+        "digital_twin": "partial",
+        "rnd": "partial",
+        "qc": "not_publicly_established",
+        "lifecycle": "documented",
+        "source": "https://www.topsoe.com/solutions/services/connected-services"
+      },
+      {
+        "name": "AspenTech Aspen OnLine",
+        "performance": "documented",
+        "live_data": "documented",
+        "digital_twin": "documented",
+        "rnd": "not_publicly_established",
+        "qc": "not_publicly_established",
+        "lifecycle": "partial",
+        "source": "https://aspentech.com/en/products/pages/aspen-online"
+      },
+      {
+        "name": "KBC Petro-SIM Reactor Suite",
+        "performance": "documented",
+        "live_data": "partial",
+        "digital_twin": "documented",
+        "rnd": "partial",
+        "qc": "not_publicly_established",
+        "lifecycle": "partial",
+        "source": "https://www.kbc.global/process-optimization/technology/simulation-software/petro-sim-reactor-suite/"
+      },
+      {
+        "name": "Honeywell UOP / Plant Cognition",
+        "performance": "documented",
+        "live_data": "partial",
+        "digital_twin": "documented",
+        "rnd": "partial",
+        "qc": "documented",
+        "lifecycle": "documented",
+        "source": "https://www.honeywell.com/us/en/solutions/catalysts"
+      },
+      {
+        "name": "CatalystMind AI (current prototype)",
+        "performance": "simulation_only",
+        "live_data": "not_connected",
+        "digital_twin": "simulation_only",
+        "rnd": "simulation_only",
+        "qc": "simulation_only",
+        "lifecycle": "simulation_only",
+        "source": "https://github.com/parsasohrab1/inno-sarv-oil-gas"
+      }
+    ],
+    "note": "Desktop review of public product materials. This is a feature-presence comparison, not a measured accuracy, price, or performance ranking."
+  },
+  "datasets": {
+    "sources": [
+      {
+        "id": "TheMeCat",
+        "title": "پایگاه تبدیل حرارتی CO2 به متانول",
+        "doi": "10.5281/zenodo.17085762",
+        "license": "CC BY 4.0",
+        "rows": 779,
+        "modules": [
+          "performance",
+          "rnd",
+          "optimize",
+          "twin"
+        ],
+        "acquisition_status": "downloaded_and_mapped",
+        "raw_data_path": "data/real/sources/TheMeCat_v1.csv"
+      },
+      {
+        "id": "MSR-CSM",
+        "title": "ریفرمینگ بخار متانول روی میکسر ایستا",
+        "doi": "10.5281/zenodo.16569478",
+        "license": "CC BY 4.0",
+        "rows": 440,
+        "modules": [
+          "performance",
+          "deactivation",
+          "twin"
+        ],
+        "acquisition_status": "downloaded_and_mapped",
+        "raw_data_paths": [
+          "data/real/sources/msr_csm_results.csv",
+          "data/real/sources/msr_csm_longterm.dat"
+        ]
+      },
+      {
+        "id": "Ni-methanation",
+        "title": "متاناسیون CO2 روی نیکل با پایه‌های مختلف",
+        "doi": "10.5281/zenodo.20543348",
+        "license": "CC BY 4.0",
+        "rows": 5028,
+        "modules": [
+          "plants",
+          "deactivation",
+          "performance"
+        ],
+        "acquisition_status": "downloaded_and_mapped",
+        "raw_data_paths": [
+          "data/real/sources/ni_methanation_fig4.csv",
+          "data/real/sources/ni_methanation_fig5.csv"
+        ]
+      },
+      {
+        "id": "Pd-CeO2-TOS",
+        "title": "غیرفعال‌شدن Pd/CeO2 در اکسایش متان",
+        "doi": "10.4121/f61835a1-eb88-4c77-9f4a-300fd75604e5",
+        "license": "CC BY 4.0",
+        "rows": 3677,
+        "modules": [
+          "deactivation",
+          "plants"
+        ],
+        "acquisition_status": "downloaded_and_mapped",
+        "raw_data_path": "data/real/sources/pd_ceo2_tos/"
+      },
+      {
+        "id": "Methanol-ML-1234",
+        "title": "داده پژوهشی پیش‌بینی STY متانول و ویژگی‌های ساخت کاتالیست",
+        "doi": "10.5281/zenodo.6475435",
+        "license": "CC BY 4.0",
+        "rows": 1234,
+        "modules": [
+          "performance",
+          "optimize",
+          "rnd",
+          "quality"
+        ],
+        "acquisition_status": "downloaded_and_mapped",
+        "raw_data_path": "data/real/sources/Curated data_1234 datapoints.xlsx"
+      },
+      {
+        "id": "DME-Berty-type",
+        "title": "آزمایش‌های Berty-type سنتز متانول، DME و واکنش ترکیبی",
+        "doi": "10.14279/depositonce-26843",
+        "license": "CC BY 4.0",
+        "rows": 231,
+        "modules": [
+          "twin",
+          "performance",
+          "optimize"
+        ],
+        "note": "181 نقطه اصلی + 50 آزمایش تکمیلی؛ 27 مرجع تعادل. داده steady-state reconciled است، نه قرائت خام ابزار. این منبع Berty-type مستقل از مخزن Berty-CZA مؤسسه Max Planck/Edmond است.",
+        "acquisition_status": "downloaded_and_mapped",
+        "raw_data_paths": [
+          "data/real/sources/dme_experimental_data_kinetic_studies.csv",
+          "data/real/sources/methanol_synthesis_extended_T.csv",
+          "data/real/sources/dme_synthesis_extended_T.csv",
+          "data/real/sources/tandem_catalyst_configuration_comparison.csv",
+          "data/real/sources/tandem_stirrer_speed_effect.csv"
+        ]
+      },
+      {
+        "id": "WGS-Chattoraj-2023-LOCAL",
+        "title": "داده WGS کاتالیست‌های فلزات نجیب — نسخه محلی 2023",
+        "doi": "10.1021/acscatal.3c04467",
+        "license": "مجوز در مخزن GitHub اعلام نشده؛ فقط نسخه محلی پژوهشی، بازتوزیع مجاز فرض نمی‌شود",
+        "rows": 8397,
+        "modules": [
+          "optimize"
+        ],
+        "note": "فایل خام 8,908 ردیف/82 منبع؛ پس از فیلتر تعادل ترمودینامیکی 8,397 ردیف؛ 97 ویژگی؛ اعتبارسنجی GroupKFold بر اساس Reference. مستقل از مجموعه 8,715 رکوردی مقاله 2026 و مستقل از داده عملیاتی سرو.",
+        "acquisition_status": "downloaded_local_research_copy_license_unverified",
+        "raw_data_path": "data/real/sources/WGS_dataset_Chattoraj_2023.xlsx"
+      },
+      {
+        "id": "Tennessee-Eastman-Partial",
+        "title": "زیرمجموعه شبیه‌سازی فرایند برای پایش و تشخیص خطا",
+        "doi": "https://github.com/anasouzac/new_tep_datasets",
+        "license": "مجوز بازتوزیع این نسخه محلی تأیید نشده است",
+        "rows": 27103,
+        "modules": [
+          "plants"
+        ],
+        "acquisition_status": "downloaded_local_license_unverified",
+        "raw_data_path": "data/real/sources/tep_python_1year.csv",
+        "note": "فایل محلی 27,103 ردیف قابل استفاده دارد؛ README مخزن 175,200 ردیف را اعلام می‌کند. این نسخه زیرمجموعه است، نه کل دیتاست."
+      },
+      {
+        "id": "Regeneration-Literature",
+        "title": "شواهد ساختاریافته ادبیات احیا و بازیابی فعالیت کاتالیست",
+        "doi": "multiple",
+        "license": "استناد به مقالات اصلی؛ داده آموزشی تجمیع نشده",
+        "rows": 6,
+        "modules": [
+          "regen"
+        ],
+        "acquisition_status": "curated_literature_evidence",
+        "raw_data_path": "data/real/derived/regeneration_literature_evidence.csv"
+      },
+      {
+        "id": "CatCost-1.1.1",
+        "title": "پایگاه مرجع هزینه ساخت و بهره‌برداری کاتالیست (CatCost)",
+        "doi": "https://catcost.chemcatbio.org/downloads",
+        "license": "فقط استفاده داخلی و غیرتجاری؛ بازتوزیع ممنوع؛ استفاده تجاری نیازمند مجوز جداگانه. این فایل در مخزن عمومی قرار نمی‌گیرد.",
+        "rows": 0,
+        "rows_label": "۱۸ شیت؛ ۷۱٬۵۱۵ سلول پُرشده؛ ۱۵٬۹۴۱ فرمول",
+        "modules": [
+          "economics"
+        ],
+        "acquisition_status": "local_only_not_redistributable",
+        "raw_data_path": "data/real/sources/CatCost_v1-1-1.xlsx",
+        "inventory_path": "data/real/derived/catcost_workbook_inventory.json",
+        "note": "این فایل مرجع ساختار هزینه و محاسبات کاتالیست است، نه داده واقعی هزینه عملیاتی سایت سرو. تا زمان ورود قیمت‌های خرید، ظرفیت، مصرف انرژی، نرخ ارز و downtime واقعی، خروجی اقتصادی صرفاً سناریویی/مرجع است."
+      },
+      {
+        "id": "Berty-Edmond-PENDING",
+        "title": "داده خام Berty CZA از Edmond — فایل‌ها هنوز دریافت نشده‌اند",
+        "doi": "10.17617/3.ANXNFF",
+        "license": "فراداده B2FIND مقدار OpenAccess=true را گزارش می‌کند؛ اما CKAN package_show مقدار isopen=false، license خالی و resources=0 دارد؛ مجوز فایل و دسترسی باینری احراز نشده",
+        "rows": 0,
+        "modules": [
+          "twin",
+          "deactivation"
+        ],
+        "acquisition_status": "metadata_downloaded_raw_files_blocked",
+        "metadata_path": "data/real/sources/metadata/berty_edmond_b2find_package_show.json",
+        "access_blocker": "درخواست فایل از Edmond با خطای HTTP 403 روبه‌رو شد و B2FIND نیز هیچ منبع قابل دانلودی فهرست نمی‌کند.",
+        "expected_files": [
+          "DataInfo.csv",
+          "Inlet files",
+          "Outlet files"
+        ]
+      },
+      {
+        "id": "WGS-8715-PENDING",
+        "title": "مجموعه WGS با 8,715 رکورد — فقط معرفی‌شده در مقاله، فایل خام دریافت نشده",
+        "doi": "10.1016/j.jiec.2026.06.008",
+        "license": "فایل خام و مجوز بازتوزیع احراز نشده؛ مقاله/فراداده عمومی به‌تنهایی مجوز بازتوزیع دیتاست را اثبات نمی‌کند",
+        "rows": 0,
+        "modules": [
+          "optimize"
+        ],
+        "acquisition_status": "bibliographic_metadata_downloaded_dataset_not_found",
+        "metadata_path": "data/real/sources/metadata/wgs_8715_crossref_metadata.json",
+        "access_blocker": "در صفحه ناشر، رکورد EPFL و جست‌وجوی مخازن Figshare و Zenodo فایل خام یا پیوست داده قابل دریافت پیدا نشد.",
+        "next_action": "فایل خام ۸٬۷۱۵ ردیفی، فرهنگ داده، منشأ هر مطالعه و مجوز استفاده هنوز در دسترس نیست؛ فعلاً از داده جایگزین ۲۰۲۳ استفاده شود."
+      }
+    ],
+    "counts": {
+      "themecat": 779,
+      "msr_results": 40,
+      "msr_longterm": 400,
+      "ni_tos": 4652,
+      "ni_temperature": 376,
+      "pd_tos": 3677,
+      "methanol_ml_curated": 1234,
+      "dme_berty_type": 231,
+      "dme_equilibrium_refs": 27,
+      "wgs_chattoraj_2023_raw": 8908,
+      "wgs_chattoraj_2023_thermodynamic_filtered": 8397,
+      "wgs_chattoraj_2023_study_groups": 82,
+      "tep_monitoring_usable": 27103,
+      "regeneration_literature": 6,
+      "catcost_sheets": 18,
+      "catcost_populated_cells": 71515,
+      "catcost_formula_cells": 15941
+    }
+  },
+  "research_models": {
+    "models": {
+      "performance": {
+        "mae": 73.04845790398794,
+        "rmse": 105.86381004946487,
+        "r2": 0.7913486183999623,
+        "spearman": 0.7126077583839644,
+        "n_test": 213,
+        "n_total": 1234,
+        "n_train": 1021,
+        "groups_total": 109,
+        "groups_test": 24,
+        "split": "fixed DOI group holdout; evaluation model fitted on training DOIs only",
+        "benchmark": {
+          "ExtraTrees": {
+            "MAE": 87.23319705632298,
+            "RMSE": 163.63113757973912,
+            "R2": 0.5015080796256468,
+            "n_test": 213,
+            "test_DOIs": 24
+          },
+          "RandomForest": {
+            "MAE": 73.04845790398794,
+            "RMSE": 105.86381004946487,
+            "R2": 0.7913486183999623,
+            "n_test": 213,
+            "test_DOIs": 24
+          },
+          "RandomForest_sqrt": {
+            "MAE": 78.66815007701727,
+            "RMSE": 112.46108105320586,
+            "R2": 0.7645326305013139,
+            "n_test": 213,
+            "test_DOIs": 24
+          }
+        },
+        "selected_model": "RandomForest"
+      },
+      "quality": {
+        "n_test": 213,
+        "mae": 52.060478881447224,
+        "rmse": 82.51596602910864,
+        "r2": 0.20145930043324367,
+        "spearman": 0.1311139627911494,
+        "n_total": 1234,
+        "n_train": 1021,
+        "groups_total": 109,
+        "groups_test": 24,
+        "split": "group holdout by Reference DOI",
+        "target": "BET m2/g",
+        "scope": "BET proxy from composition/preparation descriptors; not full factory QC"
+      },
+      "rnd": {
+        "rows_ranked": 30,
+        "method": "retrospective published-row ranking",
+        "prospective_validation": false
+      },
+      "optimization": {
+        "base_model": "performance",
+        "metrics": {
+          "n_test": 213,
+          "mae": 86.81358303507176,
+          "rmse": 163.59323971595572,
+          "r2": 0.5017389597803088,
+          "spearman": 0.7014910453143902,
+          "n_total": 1234,
+          "n_train": 1021,
+          "groups_total": 109,
+          "groups_test": 24,
+          "split": "group holdout by Reference DOI"
+        },
+        "method": "offline surrogate restricted to observed data support",
+        "gain_claimed": false
+      },
+      "digital_twin": {
+        "training_rows": 181,
+        "test_rows": 40,
+        "split": "stratified 78/22 by reaction system",
+        "targets": {
+          "x_CO2_product": {
+            "n_test": 40,
+            "mae": 0.0015622636021825876,
+            "rmse": 0.002311769560027705,
+            "r2": 0.9992876446091798,
+            "spearman": 0.9901475429766744
+          },
+          "x_MeOH_product": {
+            "n_test": 40,
+            "mae": 0.0005558260373677264,
+            "rmse": 0.000779470773804397,
+            "r2": 0.9010782378366694,
+            "spearman": 0.8252568454384294
+          },
+          "x_DME_product": {
+            "n_test": 40,
+            "mae": 0.00023883214880952391,
+            "rmse": 0.00046735416042634545,
+            "r2": 0.8918014271446528,
+            "spearman": 0.9868195415834232
+          }
+        },
+        "supplementary_audit": {
+          "methanol_extended_temperature": {
+            "rows": 7,
+            "metrics": {
+              "T_C": {
+                "min": 178.46,
+                "max": 279.18,
+                "mean": 232.68714285714282
+              },
+              "X_CO2_pct": {
+                "min": 0.374,
+                "max": 12.301,
+                "mean": 4.864571428571429
+              },
+              "Y_MeOH_pct": {
+                "min": 0.374,
+                "max": 1.537,
+                "mean": 1.1581428571428571
+              },
+              "S_MeOH_pct": {
+                "min": 9.061,
+                "max": 99.965,
+                "mean": 45.84342857142856
+              }
+            },
+            "equilibrium_check": {
+              "n": 7,
+              "exceed_count": 0,
+              "max_observed_minus_equilibrium_pct": -6.196000000000001,
+              "mean_equilibrium_margin_pct": 10.824150000000001
+            }
+          },
+          "dme_extended_temperature": {
+            "rows": 7,
+            "metrics": {
+              "T_C": {
+                "min": 199.86,
+                "max": 281.21,
+                "mean": 236.78
+              },
+              "X_MeOH_pct": {
+                "min": 47.706,
+                "max": 77.059,
+                "mean": 64.31085714285713
+              },
+              "S_DME_pct": {
+                "min": 29.071,
+                "max": 88.691,
+                "mean": 76.01585714285714
+              },
+              "Y_DME_pct": {
+                "min": 22.402,
+                "max": 63.046,
+                "mean": 48.123285714285714
+              }
+            },
+            "equilibrium_check": {
+              "n": 7,
+              "exceed_count": 0,
+              "max_observed_minus_equilibrium_pct": -10.941000000000003,
+              "mean_equilibrium_margin_pct": 25.858785714285712
+            }
+          },
+          "tandem_configuration": {
+            "rows": 15,
+            "metrics": {
+              "T_C": {
+                "min": 226.74,
+                "max": 275.26,
+                "mean": 250.63600000000002
+              },
+              "X_CO2_pct": {
+                "min": 4.032,
+                "max": 13.648,
+                "mean": 8.590866666666665
+              },
+              "Y_DME_pct": {
+                "min": 0.466,
+                "max": 1.068,
+                "mean": 0.8580000000000001
+              },
+              "S_DME_pct": {
+                "min": 3.097,
+                "max": 10.657,
+                "mean": 5.928066666666666
+              }
+            },
+            "by_configuration": {
+              "Granule Mix": {
+                "X_CO2_pct": 9.2518,
+                "Y_DME_pct": 0.9714,
+                "S_DME_pct": 6.4968
+              },
+              "Powder Mix": {
+                "X_CO2_pct": 8.3116,
+                "Y_DME_pct": 0.7838,
+                "S_DME_pct": 5.2416
+              },
+              "Two Beds": {
+                "X_CO2_pct": 8.2092,
+                "Y_DME_pct": 0.8188,
+                "S_DME_pct": 6.0458
+              }
+            },
+            "equilibrium_check": {
+              "n": 15,
+              "exceed_count": 0,
+              "max_observed_minus_equilibrium_pct": -6.600800000000003,
+              "mean_equilibrium_margin_pct": 9.402834
+            }
+          },
+          "tandem_stirrer_speed": {
+            "rows": 21,
+            "metrics": {
+              "Stirrer_Speed_RPM": {
+                "min": 1200.0,
+                "max": 4000.0,
+                "mean": 2542.8571428571427
+              },
+              "X_CO2_pct": {
+                "min": 4.841,
+                "max": 6.195,
+                "mean": 5.602857142857142
+              },
+              "Y_DME_pct": {
+                "min": 0.561,
+                "max": 1.002,
+                "mean": 0.8222857142857142
+              },
+              "S_DME_pct": {
+                "min": 5.554,
+                "max": 10.564,
+                "mean": 7.955666666666666
+              }
+            },
+            "spearman_vs_speed": {
+              "X_CO2_pct": {
+                "rho": -0.07470825549071733,
+                "pvalue": 0.7475718120420634
+              },
+              "Y_DME_pct": {
+                "rho": 0.1848046320033534,
+                "pvalue": 0.4225717155753087
+              },
+              "S_DME_pct": {
+                "rho": 0.35388121021918734,
+                "pvalue": 0.11553109957490869
+              }
+            },
+            "by_speed": {
+              "1200": {
+                "X_CO2_pct": 5.4143,
+                "Y_DME_pct": 0.7397,
+                "S_DME_pct": 7.384
+              },
+              "1600": {
+                "X_CO2_pct": 5.7237,
+                "Y_DME_pct": 0.8,
+                "S_DME_pct": 7.5583
+              },
+              "2000": {
+                "X_CO2_pct": 5.714,
+                "Y_DME_pct": 0.8287,
+                "S_DME_pct": 7.9057
+              },
+              "2500": {
+                "X_CO2_pct": 5.702,
+                "Y_DME_pct": 0.85,
+                "S_DME_pct": 8.0747
+              },
+              "3000": {
+                "X_CO2_pct": 5.725,
+                "Y_DME_pct": 0.8557,
+                "S_DME_pct": 8.0637
+              },
+              "3500": {
+                "X_CO2_pct": 5.5333,
+                "Y_DME_pct": 0.8463,
+                "S_DME_pct": 8.2987
+              },
+              "4000": {
+                "X_CO2_pct": 5.4077,
+                "Y_DME_pct": 0.8357,
+                "S_DME_pct": 8.4047
+              }
+            }
+          }
+        },
+        "limit": "small lab dataset; supplementary sweeps held aside; external reactor validation required"
+      },
+      "deactivation": {
+        "series": 14,
+        "test_points": 3943,
+        "linear_mae_mean": 0.06660315121270041,
+        "persistence_mae_mean": 0.018467712169707624,
+        "series_better_than_persistence": 5,
+        "split": "first 70% train, last 30% future holdout per series",
+        "rul": "not estimated; no consistent run-to-failure endpoint",
+        "status": "linear trend underperformed persistence baseline; no improved predictive deactivation model is accepted"
+      },
+      "plant_monitoring": {
+        "rows": 27103,
+        "features": 52,
+        "classes": 14,
+        "train": 18972,
+        "test": 8131,
+        "split": "chronological 70/30",
+        "accuracy": 0.7020046734718977,
+        "balanced_accuracy": 0.45334170509494925,
+        "macro_f1": 0.2492856398397242,
+        "note": "Partial simulated TEP subset only; no Sarv data or operational inference.",
+        "selected_model": "Original_RF_160_balanced_subsample",
+        "benchmark": {
+          "Original_RF_160_balanced_subsample": {
+            "accuracy": 0.7020046734718977,
+            "balanced_accuracy": 0.45334170509494925,
+            "macro_f1": 0.2492856398397242
+          },
+          "RF_240_balanced_subsample_sqrt": {
+            "accuracy": 0.7028655761898905,
+            "balanced_accuracy": 0.4493248060484474,
+            "macro_f1": 0.24645329665522023
+          },
+          "RF_240_balanced_subsample_08": {
+            "accuracy": 0.7018816873693272,
+            "balanced_accuracy": 0.45819711981476946,
+            "macro_f1": 0.21137334360742374
+          },
+          "ExtraTrees_240_balanced_sqrt": {
+            "accuracy": 0.6637559955725003,
+            "balanced_accuracy": 0.40385112986721367,
+            "macro_f1": 0.22115966898808564
+          }
+        },
+        "selection_metric": "Macro-F1 then balanced accuracy; chronological holdout"
+      },
+      "regeneration": {
+        "status": "literature evidence only",
+        "paired_cycle_samples": 0,
+        "ml_training": false,
+        "reason": "no standardized fresh/spent/regenerated paired dataset"
+      },
+      "economics": {
+        "status": "CatCost 1.1.1 workbook structurally inspected; no SARV-specific cost prediction or recalculated outputs",
+        "inputs": [
+          "raw material prices",
+          "batch size and synthesis route",
+          "equipment CapEx",
+          "labor and utilities",
+          "yield/scrap",
+          "regeneration/replacement",
+          "downtime",
+          "spent catalyst recovery/disposal"
+        ],
+        "financial_metrics_computed": false
+      }
+    },
+    "module_registry": [
+      {
+        "module": "twin",
+        "research_datasets": [
+          "dme_berty_type",
+          "methanol_ml_curated",
+          "TheMeCat"
+        ],
+        "provisional_research_trl": 3,
+        "assessment": "internal provisional; not certified",
+        "basis": "Berty-type laboratory surrogate"
+      },
+      {
+        "module": "performance",
+        "research_datasets": [
+          "methanol_ml_curated",
+          "TheMeCat",
+          "MSR-CSM",
+          "Ni-methanation"
+        ],
+        "provisional_research_trl": 3,
+        "assessment": "internal provisional; not certified",
+        "basis": "grouped DOI holdout"
+      },
+      {
+        "module": "deactivation",
+        "research_datasets": [
+          "Ni-methanation",
+          "Pd-CeO2-TOS",
+          "MSR-CSM"
+        ],
+        "provisional_research_trl": 2,
+        "assessment": "internal provisional; not certified",
+        "basis": "linear trend did not beat persistence baseline; no RUL"
+      },
+      {
+        "module": "optimize",
+        "research_datasets": [
+          "methanol_ml_curated",
+          "dme_berty_type",
+          "TheMeCat",
+          "wgs_chattoraj_2023_local"
+        ],
+        "provisional_research_trl": 2,
+        "assessment": "internal provisional; not certified",
+        "basis": "surrogate is only moderately predictive; no prospective experiment or gain"
+      },
+      {
+        "module": "rnd",
+        "research_datasets": [
+          "methanol_ml_curated",
+          "TheMeCat"
+        ],
+        "provisional_research_trl": 2,
+        "assessment": "internal provisional; not certified",
+        "basis": "retrospective ranking only; no prospective experiments"
+      },
+      {
+        "module": "quality",
+        "research_datasets": [
+          "methanol_ml_curated"
+        ],
+        "provisional_research_trl": 2,
+        "assessment": "internal provisional; not certified",
+        "basis": "BET proxy; no factory QC labels"
+      },
+      {
+        "module": "regen",
+        "research_datasets": [
+          "regeneration_literature"
+        ],
+        "provisional_research_trl": 2,
+        "assessment": "internal provisional; not certified",
+        "basis": "literature evidence only"
+      },
+      {
+        "module": "plants",
+        "research_datasets": [
+          "tep_monitoring",
+          "Ni-methanation",
+          "Pd-CeO2-TOS"
+        ],
+        "provisional_research_trl": 2,
+        "assessment": "internal provisional; not certified",
+        "basis": "partial TEP subset with weak macro-F1; no SARV data"
+      },
+      {
+        "module": "economics",
+        "research_datasets": [
+          "catcost",
+          "regeneration_literature"
+        ],
+        "provisional_research_trl": 2,
+        "assessment": "internal provisional; not certified",
+        "basis": "CatCost reference; no company cost inputs"
+      }
+    ],
+    "summary": {
+      "modules": 9,
+      "modules_with_research_evidence": 9,
+      "models_or_evidence_reports": 10,
+      "industrial_trl5_claimed": false
+    },
+    "performance_benchmark": {
+      "benchmark": {
+        "ExtraTrees": {
+          "MAE": 87.23319705632298,
+          "RMSE": 163.63113757973912,
+          "R2": 0.5015080796256468,
+          "n_test": 213,
+          "test_DOIs": 24
+        },
+        "RandomForest": {
+          "MAE": 73.04845790398794,
+          "RMSE": 105.86381004946487,
+          "R2": 0.7913486183999623,
+          "n_test": 213,
+          "test_DOIs": 24
+        },
+        "RandomForest_sqrt": {
+          "MAE": 78.66815007701727,
+          "RMSE": 112.46108105320586,
+          "R2": 0.7645326305013139,
+          "n_test": 213,
+          "test_DOIs": 24
+        }
+      },
+      "selected": "RandomForest",
+      "selection_metric": "lowest MAE on fixed DOI-group holdout",
+      "holdout_DOIs": 24,
+      "note": "No cross-study prospective validation; selected model is research-only."
+    },
+    "quality_scope": "BET proxy from composition/preparation descriptors; not full factory QC",
+    "industrial_trl5_claim": false,
+    "note": "Metrics are research-only and tied to the source dataset/domain and validation split shown. They are not customer-site validation or operating recommendations."
+  }
+}

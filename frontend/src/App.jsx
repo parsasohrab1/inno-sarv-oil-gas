@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, clearSession, fa, getSession, pct, saveSession } from "./api";
 import ModuleReadiness from "./ModuleReadiness";
+import { RegenerationEvidence, CustomerMonitoringEvidence, EconomicsEvidence, SimulationEvidence, InternationalBenchmarkEvidence, CatalystDatasetsEvidence, ResearchModelsEvidence } from "./EvidenceModules";
 
 const NAV = [
   ["overview", "نمای کلی"],
@@ -812,13 +813,13 @@ const PAGES = {
   optimize: Optimize,
   rnd: Rnd,
   quality: Quality,
-  regen: Regen,
-  plants: Plants,
-  economics: Economics,
-  evidence: Evidence,
-  benchmark: Benchmark,
-  datasets: PublicDatasets,
-  researchModels: ResearchModels,
+  regen: RegenerationEvidence,
+  plants: CustomerMonitoringEvidence,
+  economics: EconomicsEvidence,
+  evidence: SimulationEvidence,
+  benchmark: InternationalBenchmarkEvidence,
+  datasets: CatalystDatasetsEvidence,
+  researchModels: ResearchModelsEvidence,
   ethModels: EthResearchModels,
 };
 

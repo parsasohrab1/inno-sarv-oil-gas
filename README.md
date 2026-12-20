@@ -96,3 +96,13 @@ python scripts/run_simulation.py
 سه فایل محلی CatCost، WGS-Chattoraj-2023 و زیرمجموعه TEP به‌دلیل محدودیت مجوز/نبود مجوز بازتوزیع صریح، از مخزن عمومی مستثنا هستند؛ روی دستگاه باقی می‌مانند و مسیرشان در `.gitignore` ثبت شده است. مدل TEP و خروجی‌های ردیف‌به‌ردیف WGS نیز همراه آن‌ها Push نمی‌شوند. کاتالوگ، ممیزی و معیارهای تجمیعی در مخزن حفظ می‌شوند.
 
 CatCost spreadsheet طبق راهنمای رسمی فقط برای استفاده داخلی غیرتجاری است و بازتوزیع آن ممنوع است؛ استفاده تجاری نیازمند مجوز جداگانه است.
+
+## Dashboard evidence bundle
+
+The seven evidence-focused dashboard tabs are populated from `frontend/src/moduleEvidence.json`. Regenerate this bundle after updating research data with:
+
+```powershell
+python scripts/build_dashboard_evidence.py
+```
+
+The bundle keeps published research, synthetic simulation evidence, public vendor capability references, and customer-site data gaps distinct. It does not claim SARV historian connectivity or industrial TRL 5.

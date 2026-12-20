@@ -1,4 +1,4 @@
-﻿id,catalyst,history,treatment,recovery_min_pct,recovery_max_pct,finding,doi
+id,catalyst,history,treatment,recovery_min_pct,recovery_max_pct,finding,doi
 REGEN-001,CoMo/Al2O3,industrial ULSD HDS; ~2.5 years,oxidative regeneration,70.0,85.0,70–85% initial activity restored,10.1016/j.fuproc.2018.01.008
 REGEN-002,CoMo/Al2O3,same study,organic acid/glycol/DMSO rejuvenation,,,complete restoration reported; no numeric percentage assigned,10.1016/j.fuproc.2018.01.008
 REGEN-003,V2O5-WO3/TiO2,tail-end SCR waste-incineration plant,thermal regeneration in air,87.0,87.0,87% original SCR rate at 200 C,10.3390/catal9050464
