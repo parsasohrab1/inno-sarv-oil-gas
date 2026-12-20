@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T09:44:20.785381+00:00",
+  "generated_at": "2026-12-20T10:32:33.500495+00:00",
   "dataset": "benzene_cyclohexene_178_experiments.xlsx",
   "scope": "benzene-to-cyclohexene selective hydrogenation only",
   "warning": "Research-only literature dataset; not validated for Sarv catalysts or plant operations.",
@@ -112,12 +112,12 @@
         "extra_trees": {
           "out_of_reference_cv": {
             "mae": 10.926077091898902,
-            "rmse": 15.16207314590186,
+            "rmse": 15.162073145901863,
             "r2": 0.6295645565498846
           },
           "folds": [
             {
-              "mae": 18.869674062863577,
+              "mae": 18.86967406286358,
               "rmse": 23.56005581714871,
               "r2": 0.2499585383964893,
               "fold": 1,
@@ -127,9 +127,9 @@
               "n_test": 37
             },
             {
-              "mae": 6.798487252899171,
+              "mae": 6.798487252899166,
               "rmse": 9.46729045655067,
-              "r2": 0.8188528350177223,
+              "r2": 0.8188528350177224,
               "fold": 2,
               "test_reference_groups": [
                 "Reference19"
@@ -137,7 +137,7 @@
               "n_test": 34
             },
             {
-              "mae": 7.885174908031769,
+              "mae": 7.885174908031768,
               "rmse": 9.36152646427737,
               "r2": -1.8525741536865135,
               "fold": 3,
@@ -147,9 +147,9 @@
               "n_test": 30
             },
             {
-              "mae": 6.785656953858897,
-              "rmse": 8.26213225402421,
-              "r2": -9.291558238499354,
+              "mae": 6.785656953858899,
+              "rmse": 8.262132254024213,
+              "r2": -9.29155823849936,
               "fold": 4,
               "test_reference_groups": [
                 "Reference18"
@@ -187,9 +187,9 @@
               "n_test": 37
             },
             {
-              "mae": 10.363377498073525,
-              "rmse": 12.25646001030902,
-              "r2": 0.6963940743143766,
+              "mae": 10.363377498073529,
+              "rmse": 12.256460010309022,
+              "r2": 0.6963940743143764,
               "fold": 2,
               "test_reference_groups": [
                 "Reference19"
@@ -199,7 +199,7 @@
             {
               "mae": 22.818878706985966,
               "rmse": 24.003340727990665,
-              "r2": -17.753700853721842,
+              "r2": -17.75370085372184,
               "fold": 3,
               "test_reference_groups": [
                 "Reference8"
@@ -231,7 +231,7 @@
         }
       },
       "baseline_rmse": 29.344450965934357,
-      "candidate_rmse_gain_vs_baseline": 0.4833069746814026,
+      "candidate_rmse_gain_vs_baseline": 0.48330697468140255,
       "folds_better_than_baseline": 5,
       "acceptance_rule": "at least 5% pooled RMSE improvement, better RMSE in at least 3/5 folds, and positive pooled R2",
       "selected_model": "extra_trees",
@@ -305,14 +305,14 @@
         "extra_trees": {
           "out_of_reference_cv": {
             "mae": 19.410708001929027,
-            "rmse": 23.66110551523228,
-            "r2": -0.1526559487822714
+            "rmse": 23.661105515232283,
+            "r2": -0.15265594878227162
           },
           "folds": [
             {
               "mae": 14.234727253539239,
               "rmse": 17.915952370453226,
-              "r2": -0.014116608563835786,
+              "r2": -0.014116608563836008,
               "fold": 1,
               "test_reference_groups": [
                 "Reference17"
@@ -365,7 +365,7 @@
         "random_forest": {
           "out_of_reference_cv": {
             "mae": 21.228002703578845,
-            "rmse": 24.676138230949537,
+            "rmse": 24.67613823094954,
             "r2": -0.2536722714051576
           },
           "folds": [
@@ -380,7 +380,7 @@
               "n_test": 37
             },
             {
-              "mae": 18.143567019544165,
+              "mae": 18.143567019544168,
               "rmse": 20.527777621768216,
               "r2": -0.13575891882237,
               "fold": 2,
@@ -424,7 +424,7 @@
         }
       },
       "baseline_rmse": 23.70398820289655,
-      "candidate_rmse_gain_vs_baseline": 0.001809091672557904,
+      "candidate_rmse_gain_vs_baseline": 0.0018090916725577541,
       "folds_better_than_baseline": 2,
       "acceptance_rule": "at least 5% pooled RMSE improvement, better RMSE in at least 3/5 folds, and positive pooled R2",
       "selected_model": null,
@@ -497,7 +497,7 @@
         },
         "extra_trees": {
           "out_of_reference_cv": {
-            "mae": 11.483039457577123,
+            "mae": 11.483039457577124,
             "rmse": 14.611860426153926,
             "r2": -0.20899620563515175
           },
@@ -505,7 +505,7 @@
             {
               "mae": 10.836967830540946,
               "rmse": 12.076020368927725,
-              "r2": -0.5192588203314812,
+              "r2": -0.5192588203314814,
               "fold": 1,
               "test_reference_groups": [
                 "Reference17"
@@ -523,7 +523,7 @@
               "n_test": 34
             },
             {
-              "mae": 6.419329923282534,
+              "mae": 6.419329923282536,
               "rmse": 7.639730793134782,
               "r2": 0.18872585789126195,
               "fold": 3,
@@ -535,7 +535,7 @@
             {
               "mae": 7.314964550647966,
               "rmse": 10.491316322251086,
-              "r2": -0.5418525161286418,
+              "r2": -0.5418525161286416,
               "fold": 4,
               "test_reference_groups": [
                 "Reference18"
@@ -563,9 +563,9 @@
           },
           "folds": [
             {
-              "mae": 5.580856053585157,
-              "rmse": 7.339403452527629,
-              "r2": 0.43881556579181724,
+              "mae": 5.580856053585156,
+              "rmse": 7.339403452527628,
+              "r2": 0.43881556579181735,
               "fold": 1,
               "test_reference_groups": [
                 "Reference17"
@@ -583,9 +583,9 @@
               "n_test": 34
             },
             {
-              "mae": 6.123617203238918,
-              "rmse": 7.350307654823092,
-              "r2": 0.24903005205980466,
+              "mae": 6.1236172032389184,
+              "rmse": 7.350307654823091,
+              "r2": 0.24903005205980477,
               "fold": 3,
               "test_reference_groups": [
                 "Reference8"
@@ -593,7 +593,7 @@
               "n_test": 30
             },
             {
-              "mae": 12.614719895541672,
+              "mae": 12.61471989554167,
               "rmse": 17.53867174665051,
               "r2": -3.30899778179195,
               "fold": 4,
