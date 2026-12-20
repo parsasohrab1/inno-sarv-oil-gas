@@ -1,9 +1,17 @@
 __pycache__/
 *.py[cod]
+.cursor/
 .venv/
 venv/
 data/*.db
 data/*.joblib
+data/real/models/plant_monitoring_tep.joblib
+data/real/models/plant_monitoring_tep.joblib.gz
+data/real/sources/CatCost_v1-1-1.xlsx
+data/real/sources/WGS_dataset_Chattoraj_2023.xlsx
+data/real/sources/tep_python_1year.csv
+data/real/derived/wgs_2023_groupcv_predictions.csv
+data/real/sources/*.zip
 frontend/node_modules/
 frontend/dist/
 letter-extract.txt

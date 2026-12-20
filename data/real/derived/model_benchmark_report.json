@@ -1,0 +1,59 @@
+{
+  "warning": "Research benchmark only; no operating recommendations or TRL 5 claim.",
+  "performance": {
+    "benchmark": {
+      "ExtraTrees": {
+        "MAE": 87.23319705632298,
+        "RMSE": 163.63113757973912,
+        "R2": 0.5015080796256468,
+        "n_test": 213,
+        "test_DOIs": 24
+      },
+      "RandomForest": {
+        "MAE": 73.04845790398794,
+        "RMSE": 105.86381004946487,
+        "R2": 0.7913486183999623,
+        "n_test": 213,
+        "test_DOIs": 24
+      },
+      "RandomForest_sqrt": {
+        "MAE": 78.66815007701727,
+        "RMSE": 112.46108105320586,
+        "R2": 0.7645326305013139,
+        "n_test": 213,
+        "test_DOIs": 24
+      }
+    },
+    "selected": "RandomForest",
+    "selection_metric": "lowest MAE on fixed DOI-group holdout",
+    "holdout_DOIs": 24,
+    "note": "No cross-study prospective validation; selected model is research-only."
+  },
+  "plant_monitoring": {
+    "benchmark": {
+      "ExtraTrees_balanced": {
+        "accuracy": 0.7093838396261223,
+        "balanced_accuracy": 0.46531715384160327,
+        "macro_f1": 0.23258140357429666
+      },
+      "RandomForest_balanced": {
+        "accuracy": 0.7018816873693272,
+        "balanced_accuracy": 0.45819711981476946,
+        "macro_f1": 0.21137334360742374
+      }
+    },
+    "selected": "ExtraTrees_balanced",
+    "selected_metrics": {
+      "accuracy": 0.7093838396261223,
+      "balanced_accuracy": 0.46531715384160327,
+      "macro_f1": 0.23258140357429666
+    },
+    "rows": 27103,
+    "features": 52,
+    "classes": 14,
+    "train": 18972,
+    "test": 8131,
+    "split": "chronological 70/30",
+    "note": "Partial simulated TEP subset only; no Sarv data or operational inference."
+  }
+}

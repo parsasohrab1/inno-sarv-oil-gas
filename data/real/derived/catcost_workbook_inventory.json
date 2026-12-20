@@ -1,0 +1,83 @@
+{
+  "file": "CatCost_v1-1-1.xlsx",
+  "sheets": [
+    {
+      "name": "0 Instructions",
+      "sheetId": "1"
+    },
+    {
+      "name": "1 Inputs",
+      "sheetId": "2"
+    },
+    {
+      "name": "2 Materials",
+      "sheetId": "3"
+    },
+    {
+      "name": "3a Step Method",
+      "sheetId": "22"
+    },
+    {
+      "name": "3b Equip",
+      "sheetId": "13"
+    },
+    {
+      "name": "3c Utilities",
+      "sheetId": "18"
+    },
+    {
+      "name": "3d CapEx",
+      "sheetId": "12"
+    },
+    {
+      "name": "3e OpEx",
+      "sheetId": "11"
+    },
+    {
+      "name": "4 Spent Catalyst",
+      "sheetId": "23"
+    },
+    {
+      "name": "5a Summary Outputs",
+      "sheetId": "9"
+    },
+    {
+      "name": "5c Printable Outputs",
+      "sheetId": "26"
+    },
+    {
+      "name": "Materials Library",
+      "sheetId": "6"
+    },
+    {
+      "name": "Step Library",
+      "sheetId": "25"
+    },
+    {
+      "name": "Equip. Library",
+      "sheetId": "7"
+    },
+    {
+      "name": "Spent Cat Library",
+      "sheetId": "24"
+    },
+    {
+      "name": "UnitConv",
+      "sheetId": "14"
+    },
+    {
+      "name": "ChemPPI",
+      "sheetId": "15"
+    },
+    {
+      "name": "CEPCI",
+      "sheetId": "17"
+    }
+  ],
+  "sheet_count": 18,
+  "formula_count": 15941,
+  "cell_count": 71515,
+  "max_font_family_value": 34,
+  "sha256": "accf5647f5974c7bb330bcae9ae2c0dcbf2167d8ef351e9e4836ebb4901ce635",
+  "method": "OOXML package inspection; no values recalculated"
+}

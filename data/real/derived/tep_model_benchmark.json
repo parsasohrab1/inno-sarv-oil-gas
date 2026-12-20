@@ -1,0 +1,37 @@
+{
+  "benchmark": {
+    "Original_RF_160_balanced_subsample": {
+      "accuracy": 0.7020046734718977,
+      "balanced_accuracy": 0.45334170509494925,
+      "macro_f1": 0.2492856398397242
+    },
+    "RF_240_balanced_subsample_sqrt": {
+      "accuracy": 0.7028655761898905,
+      "balanced_accuracy": 0.4493248060484474,
+      "macro_f1": 0.24645329665522023
+    },
+    "RF_240_balanced_subsample_08": {
+      "accuracy": 0.7018816873693272,
+      "balanced_accuracy": 0.45819711981476946,
+      "macro_f1": 0.21137334360742374
+    },
+    "ExtraTrees_240_balanced_sqrt": {
+      "accuracy": 0.6637559955725003,
+      "balanced_accuracy": 0.40385112986721367,
+      "macro_f1": 0.22115966898808564
+    }
+  },
+  "selected": "Original_RF_160_balanced_subsample",
+  "selected_metrics": {
+    "accuracy": 0.7020046734718977,
+    "balanced_accuracy": 0.45334170509494925,
+    "macro_f1": 0.2492856398397242
+  },
+  "rows": 27103,
+  "features": 52,
+  "classes": 14,
+  "train": 18972,
+  "test": 8131,
+  "split": "chronological 70/30",
+  "note": "Partial simulated TEP subset only; no Sarv data or operational inference."
+}

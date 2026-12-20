@@ -82,6 +82,103 @@ def _inspect_xlsx(path: Path):
     return {"sheets": sheets, "total_data_rows_across_sheets": total_rows}
 
 
+def _local_research_dataset_cards():
+    """Expose the additional locally archived research datasets in the same catalog."""
+    from cmai.realdata import catalog as load_local_catalog
+
+    module_names = {
+        "twin": "دوقلوی دیجیتال",
+        "performance": "عملکرد کاتالیست",
+        "deactivation": "غیرفعال‌سازی و RUL",
+        "optimize": "بهینه‌سازی",
+        "rnd": "تحقیق و توسعه",
+        "quality": "کیفیت",
+        "regen": "احیا و بازیابی",
+        "plants": "پایش فرایند",
+        "economics": "اقتصاد",
+    }
+    cards = []
+    for source in load_local_catalog()["sources"]:
+        raw_paths = source.get("raw_data_paths") or (
+            [source["raw_data_path"]] if source.get("raw_data_path") else []
+        )
+        existing_files = []
+        all_raw_present = bool(raw_paths)
+        total_bytes = 0
+        for relative in raw_paths:
+            path = ROOT / relative
+            if path.is_file():
+                existing_files.append(relative)
+                total_bytes += path.stat().st_size
+            elif path.is_dir():
+                nested = [item for item in path.rglob("*") if item.is_file()]
+                if nested:
+                    existing_files.extend(
+                        str(item.relative_to(ROOT)).replace("\\", "/") for item in nested
+                    )
+                    total_bytes += sum(item.stat().st_size for item in nested)
+                else:
+                    all_raw_present = False
+            else:
+                all_raw_present = False
+
+        metadata_path = source.get("metadata_path")
+        metadata_available = bool(metadata_path and (ROOT / metadata_path).is_file())
+        downloaded = all_raw_present and bool(existing_files)
+        if downloaded:
+            status_label = "فایل خام دریافت و در ماژول مقصد جانمایی شده"
+            status = "downloaded"
+        elif metadata_available:
+            status_label = "فقط فراداده موجود است؛ فایل خام دریافت نشده"
+            status = "metadata_only"
+        else:
+            status_label = "فایل خام در مخزن محلی موجود نیست"
+            status = "not_downloaded"
+
+        doi = source.get("doi") or ""
+        if doi.startswith("http://") or doi.startswith("https://"):
+            source_url = doi
+        elif doi and doi != "multiple":
+            source_url = "https://doi.org/" + doi
+        else:
+            source_url = "https://github.com/parsasohrab1/inno-sarv-oil-gas/tree/main/data/real"
+
+        modules = source.get("modules") or []
+        module_labels = [module_names.get(item, item) for item in modules]
+        cards.append({
+            "id": source["id"],
+            "title": source.get("title", source["id"]),
+            "kind": "داده پژوهشی محلی / مرجع",
+            "domain": "، ".join(module_labels),
+            "target_use": source.get("note") or "برای پژوهش و اعتبارسنجی در دامنه داده؛ نه داده عملیاتی سرو.",
+            "source": source_url,
+            "license": source.get("license", "مجوز احراز نشده"),
+            "citation": f"{source.get('title', source['id'])} — {doi}" if doi else source.get("title", source["id"]),
+            "downloaded": downloaded,
+            "bytes": total_bytes,
+            "downloaded_at": None,
+            "inspection": {
+                "total_data_rows_across_sheets": source.get("rows", 0),
+                "rows_label": source.get("rows_label") or ("فایل خام دریافت نشده؛ فقط فراداده موجود است" if metadata_available and not downloaded else None),
+            },
+            "status": status,
+            "status_label": status_label,
+            "files": existing_files,
+            "modules": modules,
+            "modules_fa": module_labels,
+            "rows": source.get("rows", 0),
+            "rows_label": source.get("rows_label") or ("فایل خام دریافت نشده؛ فقط فراداده موجود است" if metadata_available and not downloaded else None),
+            "acquisition_status": source.get("acquisition_status"),
+            "raw_data_paths": raw_paths,
+            "metadata_path": metadata_path,
+            "inventory_path": source.get("inventory_path"),
+            "access_blocker": source.get("access_blocker"),
+            "note": source.get("note"),
+            "metadata_available": metadata_available,
+        })
+    return cards
+
+
 def list_datasets():
     saved = _load_registry()
     result = []
@@ -146,10 +243,13 @@ def list_datasets():
             "status": "downloaded",
         })
 
+    local_research = _local_research_dataset_cards()
+    result.extend(local_research)
     return {
         "datasets": result,
-        "directory": "data/public_datasets/",
-        "training_policy": "این فایل‌ها خودکار وارد مدل عملیاتی/شبیه‌سازی موجود نمی‌شوند؛ هر دامنه و نوع داده باید جداگانه اعتبارسنجی شود.",
+        "directory": "data/public_datasets/ و data/real/sources/",
+        "training_policy": "داده‌های پژوهشی عمومی و محلی در این فهرست ثبت شده‌اند، اما خودکار وارد مدل عملیاتی نمی‌شوند؛ هر دامنه، واحد، مجوز و نوع داده باید جداگانه اعتبارسنجی شود.",
+        "local_research_count": len(local_research),
     }
 
 

@@ -672,11 +672,16 @@ function PublicDatasets() {
             <div className="index">{item.kind}</div>
             <h3>{item.title}</h3>
             <p>{item.domain}</p>
-            <p>وضعیت: <Pill kind={item.downloaded ? "low" : "watch"}>{item.downloaded ? "دانلود شده" : "هنوز دانلود نشده"}</Pill></p>
-            <p>تعداد ردیف‌های داده: {item.inspection ? fa(item.inspection.total_data_rows_across_sheets) : item.files ? `${fa(item.files.length)} فایل خام` : "پس از دریافت مشخص می‌شود"}</p>
+            <p>وضعیت: <Pill kind={item.downloaded ? "low" : "watch"}>{item.status_label || (item.downloaded ? "فایل داده دریافت شده" : "فایل خام دریافت نشده")}</Pill></p>
+            <p>تعداد ردیف‌های داده: {item.rows_label || item.inspection?.rows_label || (item.inspection ? fa(item.inspection.total_data_rows_across_sheets) : item.files ? `${fa(item.files.length)} فایل خام` : "پس از دریافت مشخص می‌شود")}</p>
             <p>حجم: {item.bytes ? fa(item.bytes) + " بایت" : "—"}</p>
             <p>آخرین دریافت: {item.downloaded_at ? new Date(item.downloaded_at).toLocaleString("fa-IR") : "—"}</p>
             <p>کاربرد مجاز مدل‌سازی: {item.target_use}</p>
+            {(item.modules_fa || item.modules)?.length ? <p>ماژول‌های مقصد: {(item.modules_fa || item.modules).join("، ")}</p> : null}
+            {item.raw_data_paths?.map((path) => <small key={path}>{path}</small>)}
+            {item.metadata_path ? <small>مسیر فراداده: {item.metadata_path}</small> : null}
+            {item.inventory_path ? <small>فهرست ساختاری: {item.inventory_path}</small> : null}
+            {item.access_blocker ? <p>{item.access_blocker}</p> : null}
             <p>مجوز: {item.license}</p>
             <p><a href={item.source} target="_blank" rel="noreferrer">رکورد / منبع اصلی</a></p>
             <small>{item.citation}</small>
@@ -872,7 +877,7 @@ export default function App() {
         </nav>
         <div className="role">
           <span>{session.role}</span>
-          <button className="ghost" onClick={() => { clearSession(); setSession(null); }}>خروج</button>
+          <button className="ghost" onClick={async () => { try { await api("/api/logout", { method: "POST" }); } catch { /* clear local session even if the server is unreachable */ } clearSession(); setSession(null); }}>خروج</button>
         </div>
       </aside>
       <main className="main">

@@ -1,0 +1,3 @@
+Time-on-stream for Pd/CeO2 catalysts at different temperatures. Time (h) (Column A) vs. Conversion (%) (Column B). Catalysts and temperature in the name of each document. This data was acquired on a quartz tube at different temperatures and measured using an online GC equipped with an FID detector. Conversion was calculated based on the difference between the methane inlet and outlet concentrations. WHSV was 30000 mL/h.gcat. Gas composition: CH4 0.4 vol.%, O2 9.52 vol.%, and N2 as the balancing gas.
+
+Python codes are available for fitting each catalyst.

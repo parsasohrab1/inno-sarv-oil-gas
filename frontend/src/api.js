@@ -2,11 +2,23 @@ const TOKEN_KEY = "cmai_token";
 
 export function getSession() {
   const raw = localStorage.getItem(TOKEN_KEY);
-  return raw ? JSON.parse(raw) : null;
+  if (!raw) return null;
+  try {
+    const session = JSON.parse(raw);
+    if (session?.saved_at && session?.expires_in &&
+        Date.now() >= session.saved_at + session.expires_in * 1000) {
+      localStorage.removeItem(TOKEN_KEY);
+      return null;
+    }
+    return session;
+  } catch {
+    localStorage.removeItem(TOKEN_KEY);
+    return null;
+  }
 }
 
 export function saveSession(session) {
-  localStorage.setItem(TOKEN_KEY, JSON.stringify(session));
+  localStorage.setItem(TOKEN_KEY, JSON.stringify({ ...session, saved_at: Date.now() }));
 }
 
 export function clearSession() {

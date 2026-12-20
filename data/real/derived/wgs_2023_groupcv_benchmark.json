@@ -1,0 +1,284 @@
+{
+  "dataset": "WGS_dataset.xlsx from jjchat/ML_FOR_WGS2",
+  "paper": "Chattoraj et al., ACS Catalysis 2023, DOI 10.1021/acscatal.3c04467",
+  "source_url": "https://github.com/jjchat/ML_FOR_WGS2",
+  "license": "No license declared in GitHub repository; local research copy only; redistribution not authorized.",
+  "source_sha256": "760f83bf8ebbbb9c3cfc68b0443e0a6ba2fbcc0f31405ef857aee70db89f2549",
+  "raw_workbook_shape": [
+    8908,
+    101
+  ],
+  "raw_study_groups": 82,
+  "raw_duplicate_full_rows": 0,
+  "thermodynamic_filter": "Retain only rows where calculated equilibrium CO conversion >= observed conversion; implementation mirrors authors' published repository script.",
+  "rows_removed_above_equilibrium_or_invalid": 511,
+  "valid_rows_after_filter": 8397,
+  "study_groups_after_filter": 82,
+  "features_used": 97,
+  "target": "CO Conversion (%)",
+  "target_range_pct": [
+    0.0,
+    99.7959183673469
+  ],
+  "cv": "5-fold GroupKFold grouped by Reference; no rows from a cited study cross train/test within a fold.",
+  "seed": 42,
+  "models": [
+    {
+      "model": "median_baseline",
+      "rows": 8397,
+      "study_groups": 82,
+      "features": 97,
+      "mae": 28.581174390620664,
+      "rmse": 32.378647702810696,
+      "r2": -0.046885581703321355,
+      "spearman": -0.18433418511832975,
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 6715,
+          "test_rows": 1682,
+          "train_studies": 66,
+          "test_studies": 16,
+          "mae": 31.839389553628642,
+          "rmse": 35.569155463682975,
+          "r2": -0.01079881127413751
+        },
+        {
+          "fold": 2,
+          "train_rows": 6717,
+          "test_rows": 1680,
+          "train_studies": 66,
+          "test_studies": 16,
+          "mae": 29.920033272331697,
+          "rmse": 33.055590750457675,
+          "r2": -0.0028907270477147584
+        },
+        {
+          "fold": 3,
+          "train_rows": 6716,
+          "test_rows": 1681,
+          "train_studies": 66,
+          "test_studies": 16,
+          "mae": 24.35935828876231,
+          "rmse": 28.3263347239091,
+          "r2": -0.02966703691957151
+        },
+        {
+          "fold": 4,
+          "train_rows": 6720,
+          "test_rows": 1677,
+          "train_studies": 65,
+          "test_studies": 17,
+          "mae": 29.345144434480012,
+          "rmse": 32.38569446944345,
+          "r2": -0.14126929897570006
+        },
+        {
+          "fold": 5,
+          "train_rows": 6720,
+          "test_rows": 1677,
+          "train_studies": 65,
+          "test_studies": 17,
+          "mae": 27.43990681651084,
+          "rmse": 32.13555577098165,
+          "r2": -0.3367444561696664
+        }
+      ]
+    },
+    {
+      "model": "random_forest",
+      "rows": 8397,
+      "study_groups": 82,
+      "features": 97,
+      "mae": 20.922763305733593,
+      "rmse": 27.32234886113173,
+      "r2": 0.2545511139220652,
+      "spearman": 0.5412674214622635,
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 6715,
+          "test_rows": 1682,
+          "train_studies": 66,
+          "test_studies": 16,
+          "mae": 17.335306538361817,
+          "rmse": 23.04814995370368,
+          "r2": 0.5755859457243953
+        },
+        {
+          "fold": 2,
+          "train_rows": 6717,
+          "test_rows": 1680,
+          "train_studies": 66,
+          "test_studies": 16,
+          "mae": 25.93808970268614,
+          "rmse": 33.30595669845426,
+          "r2": -0.018140224610292188
+        },
+        {
+          "fold": 3,
+          "train_rows": 6716,
+          "test_rows": 1681,
+          "train_studies": 66,
+          "test_studies": 16,
+          "mae": 20.346333301150814,
+          "rmse": 25.80015331395342,
+          "r2": 0.1457979337569827
+        },
+        {
+          "fold": 4,
+          "train_rows": 6720,
+          "test_rows": 1677,
+          "train_studies": 65,
+          "test_studies": 17,
+          "mae": 21.771042856079706,
+          "rmse": 28.33284042583729,
+          "r2": 0.12650195550425558
+        },
+        {
+          "fold": 5,
+          "train_rows": 6720,
+          "test_rows": 1677,
+          "train_studies": 65,
+          "test_studies": 17,
+          "mae": 19.226143131381928,
+          "rmse": 24.97674545563959,
+          "r2": 0.19248898176311013
+        }
+      ]
+    },
+    {
+      "model": "extra_trees",
+      "rows": 8397,
+      "study_groups": 82,
+      "features": 97,
+      "mae": 20.518438963721543,
+      "rmse": 25.491248842621058,
+      "r2": 0.35112053449592373,
+      "spearman": 0.5822134943835203,
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 6715,
+          "test_rows": 1682,
+          "train_studies": 66,
+          "test_studies": 16,
+          "mae": 19.205955582072487,
+          "rmse": 24.405872009144932,
+          "r2": 0.5241103341522253
+        },
+        {
+          "fold": 2,
+          "train_rows": 6717,
+          "test_rows": 1680,
+          "train_studies": 66,
+          "test_studies": 16,
+          "mae": 23.031037416238394,
+          "rmse": 26.716911652183317,
+          "r2": 0.3448567386135003
+        },
+        {
+          "fold": 3,
+          "train_rows": 6716,
+          "test_rows": 1681,
+          "train_studies": 66,
+          "test_studies": 16,
+          "mae": 20.68333610963126,
+          "rmse": 25.669276079059852,
+          "r2": 0.15444222734739432
+        },
+        {
+          "fold": 4,
+          "train_rows": 6720,
+          "test_rows": 1677,
+          "train_studies": 65,
+          "test_studies": 17,
+          "mae": 20.353770607120747,
+          "rmse": 26.2886050966033,
+          "r2": 0.24800181753190176
+        },
+        {
+          "fold": 5,
+          "train_rows": 6720,
+          "test_rows": 1677,
+          "train_studies": 65,
+          "test_studies": 17,
+          "mae": 19.3171201679259,
+          "rmse": 24.281714583417898,
+          "r2": 0.23680509743582023
+        }
+      ]
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "rows": 8397,
+      "study_groups": 82,
+      "features": 97,
+      "mae": 21.10790947630916,
+      "rmse": 27.83792842757133,
+      "r2": 0.22615205536120253,
+      "spearman": 0.5453427227017104,
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 6715,
+          "test_rows": 1682,
+          "train_studies": 66,
+          "test_studies": 16,
+          "mae": 18.752073104445063,
+          "rmse": 23.033553009028424,
+          "r2": 0.5761233586372967
+        },
+        {
+          "fold": 2,
+          "train_rows": 6717,
+          "test_rows": 1680,
+          "train_studies": 66,
+          "test_studies": 16,
+          "mae": 27.89919765407437,
+          "rmse": 36.93994352208235,
+          "r2": -0.252437965132992
+        },
+        {
+          "fold": 3,
+          "train_rows": 6716,
+          "test_rows": 1681,
+          "train_studies": 66,
+          "test_studies": 16,
+          "mae": 20.323066082563415,
+          "rmse": 25.673288074241025,
+          "r2": 0.15417789275491145
+        },
+        {
+          "fold": 4,
+          "train_rows": 6720,
+          "test_rows": 1677,
+          "train_studies": 65,
+          "test_studies": 17,
+          "mae": 21.60800990104651,
+          "rmse": 28.93278883285279,
+          "r2": 0.08911762154551317
+        },
+        {
+          "fold": 5,
+          "train_rows": 6720,
+          "test_rows": 1677,
+          "train_studies": 65,
+          "test_studies": 17,
+          "mae": 16.953947622660927,
+          "rmse": 21.985757688435264,
+          "r2": 0.3743093927482122
+        }
+      ]
+    }
+  ],
+  "best_nonbaseline_by_rmse": "extra_trees",
+  "caveats": [
+    "This 2023 workbook has 8,908 raw rows and 82 reference groups; do not confuse it with the distinct 2026 8,715-record, 172-study corpus.",
+    "The 2023 GitHub repository declares no license; do not redistribute the workbook.",
+    "The thermodynamic filter is applied before grouped cross-validation, following the source model code; report both raw and retained row counts.",
+    "Study-level split reduces within-paper leakage but does not establish prospective or plant validation.",
+    "WGS is not methanol synthesis or RWGS; keep reaction family separate.",
+    "Metrics are internal cross-validation results, not Sarv performance."
+  ]
+}

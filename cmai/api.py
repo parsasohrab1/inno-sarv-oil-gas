@@ -28,7 +28,7 @@ USERS = {
     "engineer": "مهندس فرایند",
     "analyst": "کارشناس فنی و اقتصادی",
 }
-TOKEN_TTL_SECONDS = 8 * 60 * 60
+TOKEN_TTL_SECONDS = max(300, int(os.getenv("CMAI_SESSION_TTL_SECONDS", "28800")))
 
 
 class LoginBody(BaseModel):
@@ -81,7 +81,7 @@ app = FastAPI(title="CatalystMind AI", lifespan=lifespan)
 app.include_router(benchmark_router)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4173"],
+    allow_origins=[origin.strip() for origin in os.getenv("CMAI_CORS_ORIGINS", "http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:4173").split(",") if origin.strip()],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -114,6 +114,13 @@ def login(body: LoginBody):
         "role": role,
         "expires_in": TOKEN_TTL_SECONDS,
     }
+
+
+@app.post("/api/logout")
+def logout(authorization: str = Header(default=""), _user=Depends(_auth)):
+    token = authorization.removeprefix("Bearer ").strip()
+    TOKENS.pop(token, None)
+    return {"ok": True}
 
 
 @app.get("/api/overview")

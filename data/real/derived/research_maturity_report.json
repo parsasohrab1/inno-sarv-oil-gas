@@ -1,0 +1,684 @@
+{
+  "generated_utc": "2026-12-20T08:09:20.657949+00:00",
+  "industrial_trl5_claim": false,
+  "datasets": {
+    "TheMeCat": {
+      "file": "TheMeCat_v1.csv",
+      "rows": 779,
+      "doi": "10.5281/zenodo.17085762",
+      "license": "CC BY 4.0",
+      "role": [
+        "twin",
+        "performance",
+        "optimize",
+        "rnd"
+      ],
+      "sha256": "46000f00323ac64a79f63777e54c05634e83d1a6476176c8b6569122bd03dfbd"
+    },
+    "MSR-CSM": {
+      "file": "msr_csm_results.csv",
+      "rows": 4828,
+      "doi": "10.5281/zenodo.16569478",
+      "license": "CC BY 4.0",
+      "role": [
+        "performance",
+        "deactivation",
+        "twin"
+      ],
+      "sha256": "717ee4c92bf235bbbc113b094e0f30acdf56ada9e6d6ea2dca0228c25cfae127"
+    },
+    "Ni-methanation": {
+      "file": "ni_methanation_fig4.csv",
+      "rows": 5028,
+      "doi": "10.5281/zenodo.20543348",
+      "license": "CC BY 4.0",
+      "role": [
+        "performance",
+        "deactivation",
+        "plants"
+      ],
+      "sha256": "293dfe39b458e46ac4204a462230d4927967fcd79d46a7d364ac87b0f532eb49"
+    },
+    "Pd-CeO2-TOS": {
+      "file": "pd_ceo2_tos",
+      "rows": 3677,
+      "doi": "10.4121/f61835a1-eb88-4c77-9f4a-300fd75604e5",
+      "license": "CC BY 4.0",
+      "role": [
+        "deactivation",
+        "plants"
+      ],
+      "sha256": null
+    },
+    "methanol_ml_curated": {
+      "file": "Curated data_1234 datapoints.xlsx",
+      "rows": 1234,
+      "doi_groups": 109,
+      "doi": "10.5281/zenodo.6475435",
+      "license": "CC BY 4.0",
+      "sha256": "73901b99cd1931bf5d4bd48b266e86d395658aebcbc0bc64417f0d64543a4f87",
+      "role": [
+        "performance",
+        "optimize",
+        "rnd",
+        "quality"
+      ],
+      "note": "Observed workbook count is 1,234 rows; do not replace with article-level 1,425 claim."
+    },
+    "dme_berty_type": {
+      "file": "dme_experimental_data_kinetic_studies.csv",
+      "rows": 231,
+      "main_campaign_rows": 181,
+      "supplementary_experimental_rows": 50,
+      "equilibrium_reference_points": 27,
+      "systems": {
+        "DME Synthesis": 73,
+        "Methanol Synthesis": 64,
+        "Direct DME Synthesis (Tandem)": 44
+      },
+      "doi": "10.14279/depositonce-26843",
+      "license": "CC BY 4.0",
+      "sha256": "fc73a5989acdd41a0525e1128a0471886abf388a0d64ea6160abc95d284fc52a",
+      "note": "181 reconciled main-campaign steady-state measurements plus 50 supplementary experimental points; 27 equilibrium references. Not raw instrument readings."
+    },
+    "dme_supplemental": {
+      "files": [
+        "methanol_synthesis_extended_T.csv",
+        "dme_synthesis_extended_T.csv",
+        "tandem_catalyst_configuration_comparison.csv",
+        "tandem_stirrer_speed_effect.csv"
+      ],
+      "rows": 50,
+      "equilibrium_reference_points": 27,
+      "audit_file": "dme_supplemental_audit.json",
+      "training_eligible": false,
+      "note": "Held aside from main model training for sensitivity and thermodynamic consistency checks."
+    },
+    "tep_monitoring": {
+      "file": "tep_python_1year.csv",
+      "rows": 27103,
+      "sha256": "b2d7b4f0246559a2c5c793cc716a70b2e1684417e53b303464659956e3289bc1",
+      "source": "github.com/anasouzac/new_tep_datasets",
+      "license": "redistribution terms require verification",
+      "role": [
+        "plants"
+      ],
+      "note": "The downloaded file contains 27,103 usable rows, while the repository README describes 175,200 rows; this local copy is treated as a partial subset."
+    },
+    "regeneration_literature": {
+      "file": "regeneration_literature_evidence.csv",
+      "rows": 6,
+      "training_eligible": false,
+      "role": [
+        "regen"
+      ],
+      "note": "heterogeneous literature evidence; not pooled for ML"
+    },
+    "catcost": {
+      "files": [
+        {
+          "file": "CatCost_v1-1-1.xlsx",
+          "bytes": 616674,
+          "sha256": "accf5647f5974c7bb330bcae9ae2c0dcbf2167d8ef351e9e4836ebb4901ce635"
+        },
+        {
+          "file": "CatCost_v1-1-1.zip",
+          "bytes": 2854674,
+          "sha256": "e6c2493711b60410ac61dd1ddac219024ac67bf0185fe7e8447e501496314775"
+        }
+      ],
+      "version": "1.1.1",
+      "source": "https://catcost.chemcatbio.org/downloads",
+      "role": [
+        "economics"
+      ],
+      "inventory_file": "catcost_workbook_inventory.json",
+      "inventory": {
+        "sheets": 18,
+        "cells": 71515,
+        "formulas": 15941
+      },
+      "note": "official workbook; OOXML structure inspected where available; no cost outputs recalculated"
+    },
+    "berty_edmond_pending": {
+      "file": null,
+      "rows": 0,
+      "doi": "10.17617/3.ANXNFF",
+      "status": "metadata identified; Edmond API/page returned HTTP 403; raw files not downloaded",
+      "license": "file-level license not verified"
+    },
+    "wgs_8715_pending": {
+      "file": null,
+      "rows": 0,
+      "doi": "10.1016/j.jiec.2026.06.008",
+      "status": "article reports 8,715 records from 172 studies; raw table and redistribution license not obtained",
+      "license": "not verified"
+    },
+    "wgs_chattoraj_2023_local": {
+      "file": "WGS_dataset_Chattoraj_2023.xlsx",
+      "rows": 8397,
+      "raw_rows": 8908,
+      "study_groups": 82,
+      "features": 97,
+      "doi": "10.1021/acscatal.3c04467",
+      "source": "https://github.com/jjchat/ML_FOR_WGS2",
+      "license": "No license declared in GitHub repository; local research copy only; redistribution not authorized.",
+      "sha256": "760f83bf8ebbbb9c3cfc68b0443e0a6ba2fbcc0f31405ef857aee70db89f2549",
+      "role": [
+        "optimize"
+      ],
+      "note": "Separate WGS research dataset; thermodynamic filter applied; not the 2026 8,715-record corpus and not Sarv data."
+    }
+  },
+  "models": {
+    "performance": {
+      "mae": 73.04845790398794,
+      "rmse": 105.86381004946487,
+      "r2": 0.7913486183999623,
+      "spearman": 0.7126077583839644,
+      "n_test": 213,
+      "n_total": 1234,
+      "n_train": 1021,
+      "groups_total": 109,
+      "groups_test": 24,
+      "split": "fixed DOI group holdout; evaluation model fitted on training DOIs only",
+      "benchmark": {
+        "ExtraTrees": {
+          "MAE": 87.23319705632298,
+          "RMSE": 163.63113757973912,
+          "R2": 0.5015080796256468,
+          "n_test": 213,
+          "test_DOIs": 24
+        },
+        "RandomForest": {
+          "MAE": 73.04845790398794,
+          "RMSE": 105.86381004946487,
+          "R2": 0.7913486183999623,
+          "n_test": 213,
+          "test_DOIs": 24
+        },
+        "RandomForest_sqrt": {
+          "MAE": 78.66815007701727,
+          "RMSE": 112.46108105320586,
+          "R2": 0.7645326305013139,
+          "n_test": 213,
+          "test_DOIs": 24
+        }
+      },
+      "selected_model": "RandomForest"
+    },
+    "quality": {
+      "n_test": 213,
+      "mae": 52.060478881447224,
+      "rmse": 82.51596602910864,
+      "r2": 0.20145930043324367,
+      "spearman": 0.1311139627911494,
+      "n_total": 1234,
+      "n_train": 1021,
+      "groups_total": 109,
+      "groups_test": 24,
+      "split": "group holdout by Reference DOI",
+      "target": "BET m2/g",
+      "scope": "BET proxy from composition/preparation descriptors; not full factory QC"
+    },
+    "rnd": {
+      "rows_ranked": 30,
+      "method": "retrospective published-row ranking",
+      "prospective_validation": false
+    },
+    "optimization": {
+      "base_model": "performance",
+      "metrics": {
+        "n_test": 213,
+        "mae": 86.81358303507176,
+        "rmse": 163.59323971595572,
+        "r2": 0.5017389597803088,
+        "spearman": 0.7014910453143902,
+        "n_total": 1234,
+        "n_train": 1021,
+        "groups_total": 109,
+        "groups_test": 24,
+        "split": "group holdout by Reference DOI"
+      },
+      "method": "offline surrogate restricted to observed data support",
+      "gain_claimed": false
+    },
+    "digital_twin": {
+      "training_rows": 181,
+      "test_rows": 40,
+      "split": "stratified 78/22 by reaction system",
+      "targets": {
+        "x_CO2_product": {
+          "n_test": 40,
+          "mae": 0.0015622636021825876,
+          "rmse": 0.002311769560027705,
+          "r2": 0.9992876446091798,
+          "spearman": 0.9901475429766744
+        },
+        "x_MeOH_product": {
+          "n_test": 40,
+          "mae": 0.0005558260373677264,
+          "rmse": 0.000779470773804397,
+          "r2": 0.9010782378366694,
+          "spearman": 0.8252568454384294
+        },
+        "x_DME_product": {
+          "n_test": 40,
+          "mae": 0.00023883214880952391,
+          "rmse": 0.00046735416042634545,
+          "r2": 0.8918014271446528,
+          "spearman": 0.9868195415834232
+        }
+      },
+      "supplementary_audit": {
+        "methanol_extended_temperature": {
+          "rows": 7,
+          "metrics": {
+            "T_C": {
+              "min": 178.46,
+              "max": 279.18,
+              "mean": 232.68714285714282
+            },
+            "X_CO2_pct": {
+              "min": 0.374,
+              "max": 12.301,
+              "mean": 4.864571428571429
+            },
+            "Y_MeOH_pct": {
+              "min": 0.374,
+              "max": 1.537,
+              "mean": 1.1581428571428571
+            },
+            "S_MeOH_pct": {
+              "min": 9.061,
+              "max": 99.965,
+              "mean": 45.84342857142856
+            }
+          },
+          "equilibrium_check": {
+            "n": 7,
+            "exceed_count": 0,
+            "max_observed_minus_equilibrium_pct": -6.196000000000001,
+            "mean_equilibrium_margin_pct": 10.824150000000001
+          }
+        },
+        "dme_extended_temperature": {
+          "rows": 7,
+          "metrics": {
+            "T_C": {
+              "min": 199.86,
+              "max": 281.21,
+              "mean": 236.78
+            },
+            "X_MeOH_pct": {
+              "min": 47.706,
+              "max": 77.059,
+              "mean": 64.31085714285713
+            },
+            "S_DME_pct": {
+              "min": 29.071,
+              "max": 88.691,
+              "mean": 76.01585714285714
+            },
+            "Y_DME_pct": {
+              "min": 22.402,
+              "max": 63.046,
+              "mean": 48.123285714285714
+            }
+          },
+          "equilibrium_check": {
+            "n": 7,
+            "exceed_count": 0,
+            "max_observed_minus_equilibrium_pct": -10.941000000000003,
+            "mean_equilibrium_margin_pct": 25.858785714285712
+          }
+        },
+        "tandem_configuration": {
+          "rows": 15,
+          "metrics": {
+            "T_C": {
+              "min": 226.74,
+              "max": 275.26,
+              "mean": 250.63600000000002
+            },
+            "X_CO2_pct": {
+              "min": 4.032,
+              "max": 13.648,
+              "mean": 8.590866666666665
+            },
+            "Y_DME_pct": {
+              "min": 0.466,
+              "max": 1.068,
+              "mean": 0.8580000000000001
+            },
+            "S_DME_pct": {
+              "min": 3.097,
+              "max": 10.657,
+              "mean": 5.928066666666666
+            }
+          },
+          "by_configuration": {
+            "Granule Mix": {
+              "X_CO2_pct": 9.2518,
+              "Y_DME_pct": 0.9714,
+              "S_DME_pct": 6.4968
+            },
+            "Powder Mix": {
+              "X_CO2_pct": 8.3116,
+              "Y_DME_pct": 0.7838,
+              "S_DME_pct": 5.2416
+            },
+            "Two Beds": {
+              "X_CO2_pct": 8.2092,
+              "Y_DME_pct": 0.8188,
+              "S_DME_pct": 6.0458
+            }
+          },
+          "equilibrium_check": {
+            "n": 15,
+            "exceed_count": 0,
+            "max_observed_minus_equilibrium_pct": -6.600800000000003,
+            "mean_equilibrium_margin_pct": 9.402834
+          }
+        },
+        "tandem_stirrer_speed": {
+          "rows": 21,
+          "metrics": {
+            "Stirrer_Speed_RPM": {
+              "min": 1200.0,
+              "max": 4000.0,
+              "mean": 2542.8571428571427
+            },
+            "X_CO2_pct": {
+              "min": 4.841,
+              "max": 6.195,
+              "mean": 5.602857142857142
+            },
+            "Y_DME_pct": {
+              "min": 0.561,
+              "max": 1.002,
+              "mean": 0.8222857142857142
+            },
+            "S_DME_pct": {
+              "min": 5.554,
+              "max": 10.564,
+              "mean": 7.955666666666666
+            }
+          },
+          "spearman_vs_speed": {
+            "X_CO2_pct": {
+              "rho": -0.07470825549071733,
+              "pvalue": 0.7475718120420634
+            },
+            "Y_DME_pct": {
+              "rho": 0.1848046320033534,
+              "pvalue": 0.4225717155753087
+            },
+            "S_DME_pct": {
+              "rho": 0.35388121021918734,
+              "pvalue": 0.11553109957490869
+            }
+          },
+          "by_speed": {
+            "1200": {
+              "X_CO2_pct": 5.4143,
+              "Y_DME_pct": 0.7397,
+              "S_DME_pct": 7.384
+            },
+            "1600": {
+              "X_CO2_pct": 5.7237,
+              "Y_DME_pct": 0.8,
+              "S_DME_pct": 7.5583
+            },
+            "2000": {
+              "X_CO2_pct": 5.714,
+              "Y_DME_pct": 0.8287,
+              "S_DME_pct": 7.9057
+            },
+            "2500": {
+              "X_CO2_pct": 5.702,
+              "Y_DME_pct": 0.85,
+              "S_DME_pct": 8.0747
+            },
+            "3000": {
+              "X_CO2_pct": 5.725,
+              "Y_DME_pct": 0.8557,
+              "S_DME_pct": 8.0637
+            },
+            "3500": {
+              "X_CO2_pct": 5.5333,
+              "Y_DME_pct": 0.8463,
+              "S_DME_pct": 8.2987
+            },
+            "4000": {
+              "X_CO2_pct": 5.4077,
+              "Y_DME_pct": 0.8357,
+              "S_DME_pct": 8.4047
+            }
+          }
+        }
+      },
+      "limit": "small lab dataset; supplementary sweeps held aside; external reactor validation required"
+    },
+    "deactivation": {
+      "series": 14,
+      "test_points": 3943,
+      "linear_mae_mean": 0.06660315121270041,
+      "persistence_mae_mean": 0.018467712169707624,
+      "series_better_than_persistence": 5,
+      "split": "first 70% train, last 30% future holdout per series",
+      "rul": "not estimated; no consistent run-to-failure endpoint",
+      "status": "linear trend underperformed persistence baseline; no improved predictive deactivation model is accepted"
+    },
+    "plant_monitoring": {
+      "rows": 27103,
+      "features": 52,
+      "classes": 14,
+      "train": 18972,
+      "test": 8131,
+      "split": "chronological 70/30",
+      "accuracy": 0.7020046734718977,
+      "balanced_accuracy": 0.45334170509494925,
+      "macro_f1": 0.2492856398397242,
+      "note": "Partial simulated TEP subset only; no Sarv data or operational inference.",
+      "selected_model": "Original_RF_160_balanced_subsample",
+      "benchmark": {
+        "Original_RF_160_balanced_subsample": {
+          "accuracy": 0.7020046734718977,
+          "balanced_accuracy": 0.45334170509494925,
+          "macro_f1": 0.2492856398397242
+        },
+        "RF_240_balanced_subsample_sqrt": {
+          "accuracy": 0.7028655761898905,
+          "balanced_accuracy": 0.4493248060484474,
+          "macro_f1": 0.24645329665522023
+        },
+        "RF_240_balanced_subsample_08": {
+          "accuracy": 0.7018816873693272,
+          "balanced_accuracy": 0.45819711981476946,
+          "macro_f1": 0.21137334360742374
+        },
+        "ExtraTrees_240_balanced_sqrt": {
+          "accuracy": 0.6637559955725003,
+          "balanced_accuracy": 0.40385112986721367,
+          "macro_f1": 0.22115966898808564
+        }
+      },
+      "selection_metric": "Macro-F1 then balanced accuracy; chronological holdout"
+    },
+    "regeneration": {
+      "status": "literature evidence only",
+      "paired_cycle_samples": 0,
+      "ml_training": false,
+      "reason": "no standardized fresh/spent/regenerated paired dataset"
+    },
+    "wgs_optimization": {
+      "dataset": "wgs_chattoraj_2023_local",
+      "selected_model": "extra_trees",
+      "mae": 20.518438963721543,
+      "rmse": 25.491248842621058,
+      "r2": 0.35112053449592373,
+      "spearman": 0.5822134943835203,
+      "rows": 8397,
+      "raw_rows": 8908,
+      "features": 97,
+      "study_groups": 82,
+      "split": "5-fold GroupKFold grouped by Reference; no rows from a cited study cross train/test within a fold.",
+      "benchmark": {
+        "median_baseline": {
+          "MAE": 28.581174390620664,
+          "RMSE": 32.378647702810696,
+          "R2": -0.046885581703321355,
+          "Spearman": -0.18433418511832975
+        },
+        "random_forest": {
+          "MAE": 20.922763305733593,
+          "RMSE": 27.32234886113173,
+          "R2": 0.2545511139220652,
+          "Spearman": 0.5412674214622635
+        },
+        "extra_trees": {
+          "MAE": 20.518438963721543,
+          "RMSE": 25.491248842621058,
+          "R2": 0.35112053449592373,
+          "Spearman": 0.5822134943835203
+        },
+        "hist_gradient_boosting": {
+          "MAE": 21.10790947630916,
+          "RMSE": 27.83792842757133,
+          "R2": 0.22615205536120253,
+          "Spearman": 0.5453427227017104
+        }
+      },
+      "license_warning": true,
+      "industrial_validation": false,
+      "note": "Research-only WGS benchmark; not transferable to methanol synthesis or Sarv plant without separate validation."
+    },
+    "economics": {
+      "status": "CatCost 1.1.1 workbook structurally inspected; no SARV-specific cost prediction or recalculated outputs",
+      "inputs": [
+        "raw material prices",
+        "batch size and synthesis route",
+        "equipment CapEx",
+        "labor and utilities",
+        "yield/scrap",
+        "regeneration/replacement",
+        "downtime",
+        "spent catalyst recovery/disposal"
+      ],
+      "financial_metrics_computed": false
+    }
+  },
+  "notes": [
+    "Research metrics only; no synthetic records used.",
+    "No industrial customer data or external industrial validation.",
+    "Different reaction/catalyst families are not pooled without transfer validation."
+  ],
+  "module_registry": [
+    {
+      "module": "twin",
+      "research_datasets": [
+        "dme_berty_type",
+        "methanol_ml_curated",
+        "TheMeCat"
+      ],
+      "provisional_research_trl": 3,
+      "assessment": "internal provisional; not certified",
+      "basis": "Berty-type laboratory surrogate"
+    },
+    {
+      "module": "performance",
+      "research_datasets": [
+        "methanol_ml_curated",
+        "TheMeCat",
+        "MSR-CSM",
+        "Ni-methanation"
+      ],
+      "provisional_research_trl": 3,
+      "assessment": "internal provisional; not certified",
+      "basis": "grouped DOI holdout"
+    },
+    {
+      "module": "deactivation",
+      "research_datasets": [
+        "Ni-methanation",
+        "Pd-CeO2-TOS",
+        "MSR-CSM"
+      ],
+      "provisional_research_trl": 2,
+      "assessment": "internal provisional; not certified",
+      "basis": "linear trend did not beat persistence baseline; no RUL"
+    },
+    {
+      "module": "optimize",
+      "research_datasets": [
+        "methanol_ml_curated",
+        "dme_berty_type",
+        "TheMeCat",
+        "wgs_chattoraj_2023_local"
+      ],
+      "provisional_research_trl": 2,
+      "assessment": "internal provisional; not certified",
+      "basis": "surrogate is only moderately predictive; no prospective experiment or gain"
+    },
+    {
+      "module": "rnd",
+      "research_datasets": [
+        "methanol_ml_curated",
+        "TheMeCat"
+      ],
+      "provisional_research_trl": 2,
+      "assessment": "internal provisional; not certified",
+      "basis": "retrospective ranking only; no prospective experiments"
+    },
+    {
+      "module": "quality",
+      "research_datasets": [
+        "methanol_ml_curated"
+      ],
+      "provisional_research_trl": 2,
+      "assessment": "internal provisional; not certified",
+      "basis": "BET proxy; no factory QC labels"
+    },
+    {
+      "module": "regen",
+      "research_datasets": [
+        "regeneration_literature"
+      ],
+      "provisional_research_trl": 2,
+      "assessment": "internal provisional; not certified",
+      "basis": "literature evidence only"
+    },
+    {
+      "module": "plants",
+      "research_datasets": [
+        "tep_monitoring",
+        "Ni-methanation",
+        "Pd-CeO2-TOS"
+      ],
+      "provisional_research_trl": 2,
+      "assessment": "internal provisional; not certified",
+      "basis": "partial TEP subset with weak macro-F1; no SARV data"
+    },
+    {
+      "module": "economics",
+      "research_datasets": [
+        "catcost",
+        "regeneration_literature"
+      ],
+      "provisional_research_trl": 2,
+      "assessment": "internal provisional; not certified",
+      "basis": "CatCost reference; no company cost inputs"
+    }
+  ],
+  "summary": {
+    "modules": 9,
+    "modules_with_research_evidence": 9,
+    "models_or_evidence_reports": 10,
+    "industrial_trl5_claimed": false
+  },
+  "model_benchmark_artifacts": [
+    "model_benchmark_report.json",
+    "tep_model_benchmark.json"
+  ]
+}
